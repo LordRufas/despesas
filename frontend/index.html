@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despesas</title>
+    <link rel="icon" href="img/icon.jpg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<main>
+		<div id="loginDiv">
+			<div>
+				<label for="username">Username:</label>
+				<input type="text" id="username" name="username" required/>
+			</div>
+			<div>
+				<label for="pass">Password</label>
+				<input type="password" id="pass" name="password" required/>
+			</div>
+            <div>
+                <button class="favorite styled" onclick="doLogin()" type="button" id="loginButton">Login</button>
+            </div>
+            <div>
+                <p class="warning" hidden>Wrong username or password</p>
+            </div>
+		</div>
+	</main>
+  <script type="text/javascript" src="script.js"></script>
+</body>
+
+</html>
