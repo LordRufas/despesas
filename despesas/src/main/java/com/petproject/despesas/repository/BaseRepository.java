@@ -1,6 +1,6 @@
-package com.petproject.despesas.repository;
+package com.petproject.despesas.Repository;
 
-import com.petproject.despesas.dto.*;
+import com.petproject.despesas.Dto.*;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.sql.*;

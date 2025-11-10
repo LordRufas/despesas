@@ -111,6 +111,12 @@ END;
 
 
 
+
+
+
+
+
+
 CREATE OR REPLACE PROCEDURE doLogin (
     in_username IN  VARCHAR2,
     statusCode     OUT NUMBER,
@@ -121,7 +127,7 @@ AS
 BEGIN
     SELECT password
     INTO   out_password
-    FROM   AppUsers
+    FROM   utilizadores
     WHERE  username = in_username;
 
     statusCode := 200;

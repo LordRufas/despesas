@@ -1,6 +1,6 @@
-package com.petproject.despesas.dto;
+package com.petproject.despesas.Dto;
 
-import com.petproject.despesas.repository.DatabaseInputType;
+import com.petproject.despesas.Repository.DatabaseInputType;
 
 public class DatabaseInput {
 

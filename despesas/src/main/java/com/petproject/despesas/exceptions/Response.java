@@ -1,6 +1,6 @@
-package com.petproject.despesas.exceptions;
+package com.petproject.despesas.Exceptions;
 
-import com.petproject.despesas.dto.DatabaseResponse;
+import com.petproject.despesas.Dto.DatabaseResponse;
 
 public class Response {
 
@@ -13,12 +13,6 @@ public class Response {
     public static final Response userNotFoundException = new Response(404,"User not found in the database.");
 
     public static final Response invalidPasswordException = new Response(401,"Invalid password");
-
-    public static final Response typeNotFoundException = new Response(404,"Type not found in the database");
-
-    public static final Response userCreated = new Response(200,"User created successfully");
-
-    public static Response petNotFoundException = new Response(404,"Pet not found in the database");
 
     private int code;
 

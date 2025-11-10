@@ -1,12 +1,12 @@
-package com.petproject.despesas.repository;
+package com.petproject.despesas.Repository;
 
-import com.petproject.despesas.dto.*;
-import com.petproject.despesas.exceptions.Response;
+import com.petproject.despesas.Dto.*;
+import com.petproject.despesas.Exceptions.Response;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 
-import static com.petproject.despesas.exceptions.Response.*;
+import static com.petproject.despesas.Exceptions.Response.*;
 
 
 @Repository
@@ -22,24 +22,8 @@ public class AuthRepository extends BaseRepository {
         outputParameters.add(new DatabaseOutput(DatabaseInputType.VARCHAR));
 
         StoreProcedureResponse databaseResponse =  executeSP(query, inputParameters, outputParameters);
-        int statusCode = databaseResponse.getCode();
-        String statusMessage = databaseResponse.getMessage();
-        String out_Password = databaseResponse.getExtraData().get(0);
 
-        if (statusCode == 200) {
-            if (statusMessage.equals("No user found")) {
-                return userNotFoundException;
-            } else {
-                if (!out_Password.equals(pass)) {
-                    return invalidPasswordException;
-                } else {
-                    return loginSuccessful;
-                }
-            }
 
-        } else {
-            return new Response(statusCode,statusMessage);
-        }
-
+        return new Response(databaseResponse.getCode(), databaseResponse.getMessage(), databaseResponse.getExtraData().get(0));
     }
 }
