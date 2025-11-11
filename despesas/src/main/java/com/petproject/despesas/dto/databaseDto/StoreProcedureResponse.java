@@ -1,8 +1,8 @@
-package com.petproject.despesas.Dto;
+package com.petproject.despesas.Dto.databaseDto;
 
 import java.util.ArrayList;
 
-public class StoreProcedureResponse extends DatabaseResponse{
+public class StoreProcedureResponse extends DatabaseResponse {
 
     private ArrayList<String> extraData;
 

@@ -88,33 +88,31 @@ NOCACHE;
 
 
 
+create table sessões(id int not null, UTILIZADOR_ID int not null ,PRIMARY KEY (ID),
+ FOREIGN KEY (utilizador_id) REFERENCES utilizadores(id)
+);
+
+CREATE SEQUENCE sessõesSeq
+START WITH 1
+INCREMENT BY 1
+NOCACHE;
 
 
--------------------------------------------
+ALTER TABLE sessões
+ADD session_id NUMBER;
 
+ALTER TABLE sessões
+ADD creation_date date;
 
-/*
-DECLARE
-    statuscode NUMBER;
-    statusmessage varchar(255);
-BEGIN
-    addType('client',statuscode,statusmessage);
-    DBMS_OUTPUT.PUT_LINE('Status: ' || statuscode || ' Message: ' || statusmessage);
-END;
+ALTER TABLE sessões
+drop column SESSION_ID ;
 
-*/
-
-
-
-
-
-
-
-
-
+ALTER TABLE sessões
+ADD session_id VARCHAR2(40 CHAR);
 
 
 
+-- procedures
 
 
 CREATE OR REPLACE PROCEDURE doLogin (
@@ -144,6 +142,72 @@ EXCEPTION
         statusMessage := 'Error: ' || SQLERRM;
         DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
 END;
+
+
+
+
+CREATE OR REPLACE PROCEDURE saveSession (
+    in_sessionid IN  NUMBER,
+    in_username IN  VARCHAR2,
+    statusCode     OUT NUMBER,
+    statusMessage  OUT VARCHAR2
+)
+AS
+
+user_id number;
+BEGIN
+
+    user_id := -1;
+
+    SELECT id
+    INTO   user_id
+    FROM   utilizadores
+    WHERE  username = in_username;
+
+    IF user_id = -1 then
+
+        statusCode := 200;
+        statusMessage := 'No user found';
+        RETURN;
+    END IF;
+
+    insert into sessões values(sessõesseq.nextval, user_id, in_sessionid,sysdate);
+    commit;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        statusCode := 200;
+        statusMessage := 'No user found';
+    WHEN OTHERS THEN
+        statusCode := 500;
+        statusMessage := 'Error: ' || SQLERRM;
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+
+
+
+
+
+-------------------------------------------
+
+
+/*
+DECLARE
+    statuscode NUMBER;
+    statusmessage varchar(255);
+BEGIN
+    addType('client',statuscode,statusmessage);
+    DBMS_OUTPUT.PUT_LINE('Status: ' || statuscode || ' Message: ' || statusmessage);
+END;
+
+*/
+
+
+
+
+
+
+
 
 
 // types

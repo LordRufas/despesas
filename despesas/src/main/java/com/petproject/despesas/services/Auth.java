@@ -39,6 +39,10 @@ public class Auth {
         }
     }
 
+    public void saveSession(String sessionId, String username) {
+        repository.saveSession(sessionId, username);
+    }
+
 
 
 }

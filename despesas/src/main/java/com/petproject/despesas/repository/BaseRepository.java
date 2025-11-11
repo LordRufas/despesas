@@ -1,6 +1,9 @@
 package com.petproject.despesas.Repository;
 
-import com.petproject.despesas.Dto.*;
+import com.petproject.despesas.Dto.databaseDto.DatabaseInput;
+import com.petproject.despesas.Dto.databaseDto.DatabaseOutput;
+import com.petproject.despesas.Dto.databaseDto.StoreProcedureResponse;
+import com.petproject.despesas.Dto.databaseDto.ViewResponse;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.sql.*;
@@ -105,7 +108,7 @@ public class BaseRepository {
                 System.out.println("Exception: " + e.getMessage());
             }
         }
-    };
+    }
 
     public ViewResponse executeViewQuery(String query){
         Connection conn = null;
@@ -152,6 +155,43 @@ public class BaseRepository {
 
         return null;
 
-    };
+    }
+
+    public void saveLog(String username, String input, String output){
+        Connection conn = null;
+        CallableStatement cstmt = null;
+        try {
+
+            conn = DriverManager.getConnection(this.dbUrl, this.username, this.password);
+
+            cstmt = conn.prepareCall("{call saveLog(?, ?, ?, ?, ?)}");
+
+            cstmt.setString(1, username);
+            cstmt.setString(2, input);
+            cstmt.setString(3, output);
+
+            cstmt.execute();
+
+
+            System.out.println("Save log to the database: Status code - StatusMessage: " + cstmt.getInt(4) + " - " + cstmt.getString(5));
+
+        } catch (Exception e) {
+            System.out.println("Exception when saving logs to the database: " + e.getMessage());
+
+        } finally {
+            try {
+                if(cstmt != null)
+                    cstmt.close();
+                if(conn != null)
+                    conn.close();
+            } catch (SQLException e) {
+                System.out.println("Generic error when saving logs to the database: " + e.getMessage());
+            }
+        }
+
+
+    }
+
+
 
 }

@@ -1,7 +1,5 @@
 package com.petproject.despesas.Exceptions;
 
-import com.petproject.despesas.Dto.DatabaseResponse;
-
 public class Response {
 
     public static final Response genericSuccess = new Response(200,"Success");
