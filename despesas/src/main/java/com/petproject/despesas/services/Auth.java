@@ -1,12 +1,11 @@
 package com.petproject.despesas.Services;
 
-import com.petproject.despesas.Exceptions.Response;
+import com.petproject.despesas.Exceptions.Exceptions;
 import com.petproject.despesas.Repository.AuthRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import static com.petproject.despesas.Exceptions.Response.*;
-import static com.petproject.despesas.Util.Utilities.createJsonResponse;
+import static com.petproject.despesas.Exceptions.Exceptions.*;
 
 @Component
 public class Auth {
@@ -17,8 +16,8 @@ public class Auth {
         this.repository = repository;
     }
 
-    public Response doLogin(String username, String password) {
-        Response response = repository.doLogin(username, password);
+    public Exceptions doLogin(String username, String password) {
+        Exceptions response = repository.doLogin(username, password);
         int statusCode = response.getCode();
         String statusMessage = response.getMessage();
         String out_Password = response.getExtraData();
@@ -35,7 +34,7 @@ public class Auth {
             }
 
         } else {
-            return new Response(statusCode,statusMessage);
+            return new Exceptions(statusCode,statusMessage);
         }
     }
 

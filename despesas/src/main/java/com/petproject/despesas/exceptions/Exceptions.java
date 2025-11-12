@@ -1,16 +1,18 @@
 package com.petproject.despesas.Exceptions;
 
-public class Response {
+public class Exceptions {
 
-    public static final Response genericSuccess = new Response(200,"Success");
+    public static final Exceptions genericSuccess = new Exceptions(200,"Success");
 
-    public static final Response genericError = new Response(500,"Generic Error");
+    public static final Exceptions genericError = new Exceptions(500,"Generic Error");
 
-    public static final Response loginSuccessful = new Response(200,"Login Successful");
+    public static final Exceptions loginSuccessful = new Exceptions(200,"Login Successful");
 
-    public static final Response userNotFoundException = new Response(404,"User not found in the database.");
+    public static final Exceptions userNotFoundException = new Exceptions(404,"Utilizador não existe");
 
-    public static final Response invalidPasswordException = new Response(401,"Invalid password");
+    public static final Exceptions invalidPasswordException = new Exceptions(401,"Password invalida");
+
+    public static final Exceptions missingInputsException = new Exceptions(400,"Inputs em falta");
 
     private int code;
 
@@ -18,12 +20,12 @@ public class Response {
 
     private String extraData;
 
-    public Response(int code, String message) {
+    public Exceptions(int code, String message) {
         this.code = code;
         this.message = message;
     }
 
-    public Response(int code, String message, String extraData) {
+    public Exceptions(int code, String message, String extraData) {
         this.code = code;
         this.message = message;
         this.extraData = extraData;

@@ -1,17 +1,17 @@
 package com.petproject.despesas.Controller;
 
-import com.petproject.despesas.Dto.ControllerDto.LoginBody;
-import com.petproject.despesas.Exceptions.Response;
+import com.petproject.despesas.Model.LoginRequest;
+import com.petproject.despesas.Exceptions.Exceptions;
+import com.petproject.despesas.Model.LoginResponse;
 import com.petproject.despesas.Repository.AuthRepository;
 import com.petproject.despesas.Services.Auth;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import static com.petproject.despesas.Exceptions.Exceptions.*;
 import static com.petproject.despesas.Util.Utilities.*;
 
 @RestController
@@ -27,22 +27,22 @@ public class AuthController implements AuthInterface{
 
     @PostMapping("/doLogin")
     @Override
-    public ResponseEntity<String> doLogin(HttpServletRequest request,HttpServletResponse response,@RequestBody LoginBody input) {
+    public ResponseEntity<LoginResponse> doLogin(HttpServletRequest request,HttpServletResponse response,@RequestBody LoginRequest input) {
         if (input.getUsername() == null || input.getPassword() == null) {
             return ResponseEntity.ok()
-                    .body(createJsonResponse("400", "Username or password is null"));
+                    .body(new LoginResponse(missingInputsException, null));//;createJsonResponse("400", "Username or password is null"));
         }
 
-        Response dbResponse = auth.doLogin(input.getUsername(), input.getPassword());
+        Exceptions dbResponse = auth.doLogin(input.getUsername(), input.getPassword());
         if(dbResponse.getCode() == 200) {
             //generateSessionCookie(response, input.getUsername());
             String sessionid = generateRandomToken();
             auth.saveSession(sessionid, input.getUsername());
             return ResponseEntity.ok()
-                    .body(createLoginJsonResponse(String.valueOf(dbResponse.getCode()), dbResponse.getMessage(),sessionid));
+                    .body(new LoginResponse(dbResponse.getCode(), dbResponse.getMessage(), sessionid));//createLoginJsonResponse(String.valueOf(dbResponse.getCode()), dbResponse.getMessage(),sessionid));
         }
         return ResponseEntity.ok()
-                .body( createJsonResponse(String.valueOf(dbResponse.getCode()), dbResponse.getMessage()));
+                .body(new LoginResponse(dbResponse.getCode(), dbResponse.getMessage(), null));//.body( createJsonResponse(String.valueOf(dbResponse.getCode()), dbResponse.getMessage()));
 
 
     }

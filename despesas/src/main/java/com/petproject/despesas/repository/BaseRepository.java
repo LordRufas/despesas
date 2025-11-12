@@ -1,9 +1,9 @@
 package com.petproject.despesas.Repository;
 
-import com.petproject.despesas.Dto.databaseDto.DatabaseInput;
-import com.petproject.despesas.Dto.databaseDto.DatabaseOutput;
-import com.petproject.despesas.Dto.databaseDto.StoreProcedureResponse;
-import com.petproject.despesas.Dto.databaseDto.ViewResponse;
+import com.petproject.despesas.Dto.DatabaseInput;
+import com.petproject.despesas.Dto.DatabaseOutput;
+import com.petproject.despesas.Dto.StoreProcedureResponse;
+import com.petproject.despesas.Dto.ViewResponse;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.sql.*;

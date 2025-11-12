@@ -1,4 +1,4 @@
-package com.petproject.despesas.Dto.databaseDto;
+package com.petproject.despesas.Dto;
 
 import com.petproject.despesas.Repository.DatabaseInputType;
 

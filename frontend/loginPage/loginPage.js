@@ -28,8 +28,8 @@ async function doLogin() {
     return response.json();
   
   }).then(data => {
-     if(data.statusCode!== "200"){
-        warningMessage.textContent = data.message;
+     if(data.statusCode!== 200){
+        warningMessage.textContent = data.statusMessage;
         warningMessage.hidden = false;
       }
       else{

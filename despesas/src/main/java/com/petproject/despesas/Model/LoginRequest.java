@@ -1,6 +1,6 @@
-package com.petproject.despesas.Dto.ControllerDto;
+package com.petproject.despesas.Model;
 
-public class LoginBody {
+public class LoginRequest {
     private String username;
     private String password;
 

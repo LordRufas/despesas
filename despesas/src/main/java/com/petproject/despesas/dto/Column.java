@@ -1,4 +1,4 @@
-package com.petproject.despesas.Dto.databaseDto;
+package com.petproject.despesas.Dto;
 
 import java.util.ArrayList;
 
