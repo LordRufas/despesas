@@ -39,11 +39,7 @@ public class ViewResponse extends DatabaseResponse {
                 }
             }
             this.columns.add(new Column(header, data) );
-
         }
-
-
-
     }
 
 

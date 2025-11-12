@@ -1,3 +1,5 @@
+--Tabelas e sequencias
+
 create table Utilizadores( id int not null,
 username varchar(255) not null,
 Password varchar(255) not null,
@@ -112,7 +114,7 @@ ADD session_id VARCHAR2(40 CHAR);
 
 
 
--- procedures
+-- Autenticação
 
 
 CREATE OR REPLACE PROCEDURE doLogin (
@@ -185,6 +187,141 @@ EXCEPTION
 END;
 
 
+--Totais
+
+
+CREATE OR REPLACE  VIEW GETTOTAISBYUSER AS
+  select t.id as "total_id" ,u.id as "utilizador_id", nome, valor from totais t left join utilizadores u on t.utilizador_id = u.id;
+
+
+
+create or replace PROCEDURE addTotais (
+    in_username IN  VARCHAR2,
+    in_nome IN VARCHAR2,
+    in_valor IN NUMBER,
+    statusCode     OUT NUMBER,
+    statusMessage  OUT VARCHAR2
+)
+AS
+
+user_id number;
+
+BEGIN
+
+    user_id := -1;
+
+
+    SELECT id
+    INTO   user_id
+    FROM   utilizadores
+    WHERE  username = in_username;
+
+    IF user_id = -1 then
+        statusCode := 200;
+        statusMessage := 'No user found';
+        RETURN;
+    END IF;
+
+    insert into totais values(totaisseq.nextval, user_id, in_nome, in_valor);
+
+    statusCode := 200;
+    statusMessage := 'Sucess';
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        statusCode := 200;
+        statusMessage := 'No total found';
+    WHEN OTHERS THEN
+        statusCode := 500;
+        statusMessage := 'Error: ' || SQLERRM;
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+
+
+
+create or replace PROCEDURE updateTotais (
+    in_id IN  NUMBER,
+    in_nome IN VARCHAR2,
+    in_valor IN NUMBER,
+    statusCode     OUT NUMBER,
+    statusMessage  OUT VARCHAR2
+)
+AS
+
+TotalId number;
+
+BEGIN
+
+    TotalId := -1;
+
+
+    SELECT id
+    INTO   TotalId
+    FROM   totais
+    WHERE  id = in_id;
+
+    IF TotalId = -1 then
+        statusCode := 200;
+        statusMessage := 'No total found';
+        RETURN;
+    END IF;
+
+   update totais set nome = in_nome , valor = in_valor where id = in_id;
+
+    statusCode := 200;
+    statusMessage := 'Sucess';
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        statusCode := 200;
+        statusMessage := 'No total found';
+    WHEN OTHERS THEN
+        statusCode := 500;
+        statusMessage := 'Error: ' || SQLERRM;
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+
+
+create or replace PROCEDURE deleteTotais (
+    in_id IN  NUMBER,
+    statusCode     OUT NUMBER,
+    statusMessage  OUT VARCHAR2
+)
+AS
+
+TotalId number;
+
+BEGIN
+
+    TotalId := -1;
+
+
+    SELECT id
+    INTO   TotalId
+    FROM   totais
+    WHERE  id = in_id;
+
+    IF TotalId = -1 then
+        statusCode := 200;
+        statusMessage := 'No total found';
+        RETURN;
+    END IF;
+
+  delete from totais where id = in_id;
+
+    statusCode := 200;
+    statusMessage := 'Sucess';
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        statusCode := 200;
+        statusMessage := 'No total found';
+    WHEN OTHERS THEN
+        statusCode := 500;
+        statusMessage := 'Error: ' || SQLERRM;
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+
 
 
 
@@ -204,526 +341,3 @@ END;
 
 
 
-
-
-
-
-
-
-// types
-
-
-  CREATE OR REPLACE FORCE EDITIONABLE VIEW "PETCARE_USER"."GETUSERINFO" ("USERNAME", "FIRSTNAME", "LASTNAME", "TYPE") AS
-  select au.username, au.firstname, au.lastname, aut.type from appusers au left join appuserstype aut on aut.id = au.typeid;
-
-
-
-create or replace PROCEDURE addType (
-    in_type IN  VARCHAR2,
-    statusCode     OUT NUMBER,
-    statusMessage  OUT VARCHAR2
-)
-AS
-BEGIN
-   insert into appUserstype values((select NVL((select max(id) + 1 from appUserstype),1) from dual), in_type );
-
-    statusCode := 200;
-    statusMessage := 'Sucess';
-
-EXCEPTION
-    WHEN OTHERS THEN
-        statusCode := 500;
-        statusMessage := 'Error: ' || SQLERRM;
-        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
-END;
-
-
-
-create or replace PROCEDURE deleteType (
-    in_type IN  VARCHAR2,
-    statusCode     OUT NUMBER,
-    statusMessage  OUT VARCHAR2
-)
-AS
-BEGIN
-   delete from appuserstype where type = in_type;
-
-    IF SQL%ROWCOUNT > 0 THEN
-          statusCode := 200;
-          statusMessage := 'Sucess';
-        COMMIT;
-    ELSE
-          statusCode := 200;
-          statusMessage := 'Type not found';
-    END IF;
-
-EXCEPTION
-    WHEN NO_DATA_FOUND THEN
-        statusCode := 200;
-        statusMessage := 'Type not found';
-    WHEN OTHERS THEN
-        statusCode := 500;
-        statusMessage := 'Error: ' || SQLERRM;
-        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
-END;
-
-
-
-
-create or replace PROCEDURE UpdateType (
-    in_type IN  VARCHAR2,
-    in_newType IN  VARCHAR2,
-    statusCode     OUT NUMBER,
-    statusMessage  OUT VARCHAR2
-)
-AS
-BEGIN
-   update appuserstype set type = in_newtype where type = in_type;
-
-     IF SQL%ROWCOUNT > 0 THEN
-          statusCode := 200;
-          statusMessage := 'Sucess';
-        COMMIT;
-    ELSE
-          statusCode := 200;
-          statusMessage := 'Type not found';
-    END IF;
-
-
-
-
-EXCEPTION
-    WHEN NO_DATA_FOUND THEN
-        statusCode := 200;
-        statusMessage := 'Type not found';
-    WHEN OTHERS THEN
-        statusCode := 500;
-        statusMessage := 'Error: ' || SQLERRM;
-        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
-END;
-
-
-
-// Users
-
-
-
-
-  CREATE OR REPLACE FORCE EDITIONABLE VIEW "PETCARE_USER"."GETUSERINFO" ("USERNAME", "FIRSTNAME", "LASTNAME", "TYPE") AS
-  select au.username, au.firstname, au.lastname, aut.type from appusers au left join appuserstype aut on aut.id = au.typeid;
-
-
-
-create or replace PROCEDURE deleteUser (
-    in_username IN  VARCHAR2,
-    statusCode     OUT NUMBER,
-    statusMessage  OUT VARCHAR2
-)
-AS
-BEGIN
-   delete from appusers where username = in_username;
-
-    IF SQL%ROWCOUNT > 0 THEN
-          statusCode := 200;
-          statusMessage := 'Sucess';
-        COMMIT;
-    ELSE
-          statusCode := 200;
-          statusMessage := 'User not found';
-    END IF;
-
-EXCEPTION
-    WHEN NO_DATA_FOUND THEN
-        statusCode := 200;
-        statusMessage := 'User not found';
-    WHEN OTHERS THEN
-        statusCode := 500;
-        statusMessage := 'Error: ' || SQLERRM;
-        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
-END;
-
-
-
-
-create or replace PROCEDURE UpdateUser (
-    in_Username IN  VARCHAR2,
-    in_firstname in varchar2,
-    in_lastname in varchar2,
-    statusCode     OUT NUMBER,
-    statusMessage  OUT VARCHAR2
-)
-AS
-BEGIN
-   update appusers set firstname = in_firstname, lastname = in_lastname where username = in_username;
-
-     IF SQL%ROWCOUNT > 0 THEN
-          statusCode := 200;
-          statusMessage := 'Sucess';
-        COMMIT;
-    ELSE
-          statusCode := 200;
-          statusMessage := 'User not found';
-    END IF;
-
-
-
-
-EXCEPTION
-    WHEN NO_DATA_FOUND THEN
-        statusCode := 200;
-        statusMessage := 'User not found';
-    WHEN OTHERS THEN
-        statusCode := 500;
-        statusMessage := 'Error: ' || SQLERRM;
-        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
-END;
-
-
-
-create or replace PROCEDURE UpdateUserPassword (
-    in_Username IN  VARCHAR2,
-    in_password IN  VARCHAR2,
-    statusCode     OUT NUMBER,
-    statusMessage  OUT VARCHAR2
-)
-AS
-BEGIN
-   update appusers set password = in_password where username = in_username;
-
-     IF SQL%ROWCOUNT > 0 THEN
-          statusCode := 200;
-          statusMessage := 'Sucess';
-        COMMIT;
-    ELSE
-          statusCode := 200;
-          statusMessage := 'User not found';
-    END IF;
-
-
-
-
-EXCEPTION
-    WHEN NO_DATA_FOUND THEN
-        statusCode := 200;
-        statusMessage := 'User not found';
-    WHEN OTHERS THEN
-        statusCode := 500;
-        statusMessage := 'Error: ' || SQLERRM;
-        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
-END;
-
-
-create or replace PROCEDURE addUser (
-    in_username IN  VARCHAR2,
-    in_password IN  VARCHAR2,
-    in_firstname IN  VARCHAR2,
-    in_lastname IN  VARCHAR2,
-    in_typeid IN  NUMBER,
-    statusCode     OUT NUMBER,
-    statusMessage  OUT VARCHAR2
-)
-AS
-BEGIN
-   insert into appUsers values(appusersseq.nextval, in_username, in_password,in_typeid, in_firstname, in_lastname );
-
-    statusCode := 200;
-    statusMessage := 'Sucess';
-
-EXCEPTION
-    WHEN OTHERS THEN
-        statusCode := 500;
-        statusMessage := 'Error: ' || SQLERRM;
-        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
-END;
-
-
-// species
-
-CREATE OR REPLACE VIEW GETSPECIES  AS
-   select * from species ;
-
-
-create or replace PROCEDURE UpdateSpecies (
-    in_id IN  number,
-    in_specie in varchar2,
-    statusCode     OUT NUMBER,
-    statusMessage  OUT VARCHAR2
-)
-AS
-BEGIN
-   update species set specie = in_specie where id = in_id;
-
-     IF SQL%ROWCOUNT > 0 THEN
-          statusCode := 200;
-          statusMessage := 'Sucess';
-        COMMIT;
-    ELSE
-          statusCode := 200;
-          statusMessage := 'Specie not found';
-    END IF;
-
-
-
-
-EXCEPTION
-    WHEN NO_DATA_FOUND THEN
-        statusCode := 200;
-        statusMessage := 'Specie not found';
-    WHEN OTHERS THEN
-        statusCode := 500;
-        statusMessage := 'Error: ' || SQLERRM;
-        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
-END;
-
-
-
-create or replace PROCEDURE addSpecie (
-    in_specie IN  VARCHAR2,
-    statusCode     OUT NUMBER,
-    statusMessage  OUT VARCHAR2
-)
-AS
-BEGIN
-   insert into species values(speciesseq.nextval, in_specie);
-   commit;
-
-    statusCode := 200;
-    statusMessage := 'Sucess';
-
-EXCEPTION
-    WHEN OTHERS THEN
-        statusCode := 500;
-        statusMessage := 'Error: ' || SQLERRM;
-        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
-END;
-
-
-
-
-//PETS
-
-CREATE OR REPLACE FORCE EDITIONABLE VIEW "PETCARE_USER"."GETPETINFO"  AS
-   select p.id, name, age, specie, breed from pets p left join species s on s.id = p.species_id;
-
-
-create or replace PROCEDURE deletePet (
-    in_id IN  number,
-    statusCode     OUT NUMBER,
-    statusMessage  OUT VARCHAR2
-)
-AS
-BEGIN
-   delete from pets where id = in_id ;
-
-    IF SQL%ROWCOUNT > 0 THEN
-          statusCode := 200;
-          statusMessage := 'Sucess';
-        COMMIT;
-    ELSE
-          statusCode := 200;
-          statusMessage := 'Pet not found';
-    END IF;
-
-EXCEPTION
-    WHEN NO_DATA_FOUND THEN
-        statusCode := 200;
-        statusMessage := 'Pet not found';
-    WHEN OTHERS THEN
-        statusCode := 500;
-        statusMessage := 'Error: ' || SQLERRM;
-        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
-END;
-
-
-
-
-create or replace PROCEDURE UpdatePet (
-    in_id IN  number,
-    in_name IN  varchar2,
-    in_age in number,
-    in_breed in varchar2,
-    statusCode     OUT NUMBER,
-    statusMessage  OUT VARCHAR2
-)
-AS
-BEGIN
-   update pets set name = in_name, age = in_age, breed = in_breed  where id = in_id ;
-
-    IF SQL%ROWCOUNT > 0 THEN
-          statusCode := 200;
-          statusMessage := 'Sucess';
-        COMMIT;
-    ELSE
-          statusCode := 200;
-          statusMessage := 'Pet not found';
-    END IF;
-
-EXCEPTION
-    WHEN NO_DATA_FOUND THEN
-        statusCode := 200;
-        statusMessage := 'Pet not found';
-    WHEN OTHERS THEN
-        statusCode := 500;
-        statusMessage := 'Error: ' || SQLERRM;
-        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
-END;
-
-
-
-
-create or replace PROCEDURE CreatePet (
-    in_name IN  varchar2,
-    in_age in number,
-    in_species in number,
-    in_breed in varchar2,
-    statusCode     OUT NUMBER,
-    statusMessage  OUT VARCHAR2
-)
-AS
-BEGIN
-    insert into pets values(PETSSEQ.nextval, in_name,in_age, in_species, in_breed);
-    statusCode := 200;
-    statusMessage := 'Sucess';
-    COMMIT;
-
-EXCEPTION
-    WHEN NO_DATA_FOUND THEN
-        statusCode := 200;
-        statusMessage := 'Pet not found';
-    WHEN OTHERS THEN
-        statusCode := 500;
-        statusMessage := 'Error: ' || SQLERRM;
-        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
-END;
-
-
-
-//Appointments
-
-
-CREATE OR REPLACE FORCE EDITIONABLE VIEW "PETCARE_USER"."GETAPOINTEMENTINFO"  AS
-   select username, name, appointmentdate from appointments a left join appusers ap on ap.id = a.vetid left join pets p on p.id = a.petid;
-
-
-
-create or replace PROCEDURE deleteAppointment (
-    in_petid IN  number,
-    in_vetid IN  number,
-    in_date in date,
-    statusCode     OUT NUMBER,
-    statusMessage  OUT VARCHAR2
-)
-AS
-BEGIN
-   delete from appointments where petid = in_petid and vetid = in_vetid and appointmentdate = in_date ;
-
-    IF SQL%ROWCOUNT > 0 THEN
-          statusCode := 200;
-          statusMessage := 'Sucess';
-        COMMIT;
-    ELSE
-          statusCode := 200;
-          statusMessage := 'Appointment not found';
-    END IF;
-
-EXCEPTION
-    WHEN NO_DATA_FOUND THEN
-        statusCode := 200;
-        statusMessage := 'Appointment not found';
-    WHEN OTHERS THEN
-        statusCode := 500;
-        statusMessage := 'Error: ' || SQLERRM;
-        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
-END;
-
-
-
-
-create or replace PROCEDURE UpdateAppointment (
-    in_petid IN  number,
-    in_vetid IN  number,
-    in_date in date,
-    in_newdate in date,
-    statusCode     OUT NUMBER,
-    statusMessage  OUT VARCHAR2
-)
-AS
-BEGIN
-   update appointments set appointmentdate = in_newdate  where petid = in_petid and vetid = in_vetid and appointmentdate = in_date ;
-
-    IF SQL%ROWCOUNT > 0 THEN
-          statusCode := 200;
-          statusMessage := 'Sucess';
-        COMMIT;
-    ELSE
-          statusCode := 200;
-          statusMessage := 'Appointment not found';
-    END IF;
-
-EXCEPTION
-    WHEN NO_DATA_FOUND THEN
-        statusCode := 200;
-        statusMessage := 'Appointment not found';
-    WHEN OTHERS THEN
-        statusCode := 500;
-        statusMessage := 'Error: ' || SQLERRM;
-        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
-END;
-
-
-
-
-create or replace PROCEDURE CreateAppointment (
-    in_petid IN  number,
-    in_vetid IN  number,
-    in_date in date,
-    statusCode     OUT NUMBER,
-    statusMessage  OUT VARCHAR2
-)
-AS
-BEGIN
-   insert into appointments values(appointmentsseq.nextval,in_vetid, in_petid, in_date );
-
-    statusCode := 200;
-    statusMessage := 'Sucess';
-    COMMIT;
-
-EXCEPTION
-    WHEN NO_DATA_FOUND THEN
-        statusCode := 200;
-        statusMessage := 'Appointment not found';
-    WHEN OTHERS THEN
-        statusCode := 500;
-        statusMessage := 'Error: ' || SQLERRM;
-        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
-END;
-
-
-//vacines
-
-CREATE OR REPLACE FORCE EDITIONABLE VIEW "PETCARE_USER"."GETVACINATIONHISTORYINFO"  AS
-   select p.id, name, age, breed, s.vacine, s.vacination_date from pets p left join vacination_history s on p.id = s.petid;
-
-create or replace PROCEDURE CreateVacine (
-    in_petid IN  number,
-    in_date in date,
-    in_vacine in varchar2,
-    statusCode     OUT NUMBER,
-    statusMessage  OUT VARCHAR2
-)
-AS
-BEGIN
-    insert into vacination_history values(in_petid, in_date,in_vacine);
-    statusCode := 200;
-    statusMessage := 'Sucess';
-    COMMIT;
-
-EXCEPTION
-    WHEN NO_DATA_FOUND THEN
-        statusCode := 200;
-        statusMessage := 'Pet not found';
-    WHEN OTHERS THEN
-        statusCode := 500;
-        statusMessage := 'Error: ' || SQLERRM;
-        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
-END;

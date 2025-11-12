@@ -1,7 +1,7 @@
 package com.petproject.despesas.Controller;
 
-import com.petproject.despesas.Model.LoginRequest;
-import com.petproject.despesas.Model.LoginResponse;
+import com.petproject.despesas.Model.Requests.LoginRequest;
+import com.petproject.despesas.Model.Responses.LoginResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.ResponseEntity;

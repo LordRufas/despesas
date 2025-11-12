@@ -1,4 +1,4 @@
-package com.petproject.despesas.Model;
+package com.petproject.despesas.Model.Requests;
 
 public class LoginRequest {
     private String username;

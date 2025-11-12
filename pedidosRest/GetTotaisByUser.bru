@@ -1,0 +1,20 @@
+meta {
+  name: GetTotaisByUser
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:8080/totais/byUser
+  body: json
+  auth: inherit
+}
+
+body:json {
+  { "user_id" : 1}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,8 +1,8 @@
 package com.petproject.despesas.Controller;
 
-import com.petproject.despesas.Model.LoginRequest;
+import com.petproject.despesas.Model.Requests.LoginRequest;
 import com.petproject.despesas.Exceptions.Exceptions;
-import com.petproject.despesas.Model.LoginResponse;
+import com.petproject.despesas.Model.Responses.LoginResponse;
 import com.petproject.despesas.Repository.AuthRepository;
 import com.petproject.despesas.Services.Auth;
 import jakarta.servlet.http.HttpServletRequest;

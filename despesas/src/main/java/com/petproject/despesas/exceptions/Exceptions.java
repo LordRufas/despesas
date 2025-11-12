@@ -14,6 +14,8 @@ public class Exceptions {
 
     public static final Exceptions missingInputsException = new Exceptions(400,"Inputs em falta");
 
+    public static final Exceptions invalidSession = new Exceptions(403,"Sessão inválida");
+
     private int code;
 
     private String message;
