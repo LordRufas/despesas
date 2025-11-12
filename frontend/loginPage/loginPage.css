@@ -1,6 +1,100 @@
+html, body{
+  display: flex;
+  justify-content: center; /* horizontal center */
+  align-items: center;     /* vertical center */
+  height: 100vh;           /* full viewport height */
+  margin: 2;
+}
+
+body{
+   background-image: url('../img/login_page_background.jpg');
+}
+div {
+  margin-bottom: 20px; /* space between divs */
+}
+
 .warning {
-  color: yellow;
+  color: darkgoldenrod;
 }
 .error{
-    color: tomato;
+    color: darkred;
+}
+
+.input-group {
+  position: relative;
+  margin: 20px 0;
+}
+
+h1{
+  color: #007bff;
+  font-size: 50px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: 0.3s;
+}
+
+label {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  color: #888;
+  pointer-events: none;
+  transition: 0.3s;
+  background: white;
+  padding: 0 4px;
+}
+
+input:focus,
+input:valid {
+  border-color: #007bff;
+}
+
+input:focus + label,
+input:valid + label {
+  top: -8px;
+  font-size: 12px;
+  color: #007bff;
+}
+
+
+.buttonClass {
+  appearance: none;
+  background-color: #FFFFFF;
+  border-radius: 40em;
+  border-style: none;
+  box-shadow: #ADCFFF 0 -12px 6px inset;
+  box-sizing: border-box;
+  color: #000000;
+  cursor: pointer;
+  display: inline-block;
+  font-family: -apple-system,sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -.24px;
+  margin: 0;
+  outline: none;
+  padding: 1rem 1.3rem;
+  quotes: auto;
+  text-align: center;
+  text-decoration: none;
+  transition: all .15s;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.buttonClass:hover {
+  background-image: linear-gradient(#0dccea, #0d70ea);
+  box-shadow: rgba(0, 0, 0, .3) 0 5px 15px;
+  transform: scale(1.125);
+}
+
+.buttonClass:active {
+  transform: scale(1.025);
 }

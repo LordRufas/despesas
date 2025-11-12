@@ -8,23 +8,25 @@
     <link rel="stylesheet" href="loginPage.css">
 </head>
 <body>
-	<main>
-		<div id="loginDiv">
-			<div>
-				<label for="username">Username:</label>
-				<input type="text" id="username" name="username" required/>
-			</div>
-			<div>
-				<label for="pass">Password</label>
-				<input type="password" id="pass" name="password" required/>
-			</div>
+	<main id="mainDiv">
+		<div >
             <div>
-                <button class="favorite styled" onclick="doLogin()" type="button" id="loginButton">Login</button>
+                <h1>Despesas</h1>
             </div>
-            <div>
+			<div class="input-group">
+
+				<input type="text" id="username" required/>
+                <label for="username">Utilizador</label>
+            </div>   
+            <div class="input-group"> 
+				<input type="password" id="pass" required/> 
+                <label for="pass">Password</label>
+            </div>
+                <button class="buttonClass" onclick="doLogin()" type="button" id="loginButton">Login</button>
+
                 <p class="warning" id="LoginWarningMessage" hidden>Wrong username or password</p>
                 <p class="error" id="LoginErrorMessage" hidden>Wrong username or password</p>
-            </div>
+            
 		</div>
 	</main>
   <script type="text/javascript" src="loginPage.js"></script>

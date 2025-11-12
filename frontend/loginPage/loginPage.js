@@ -4,10 +4,16 @@ async function doLogin() {
     const password = document.getElementById("pass").value;
     const warningMessage = document.getElementById("LoginWarningMessage");
     const errorMessage = document.getElementById("LoginErrorMessage");
-
-    //To avoid duplicad messages
+    //To avoid duplicaded messages
     warningMessage.hidden = true;
     errorMessage.hidden = true;
+
+    
+    if(username == "" || password == ""){
+      warningMessage.hidden = false;
+      warningMessage.textContent = "campos invalidos";
+      return;
+    }
 
    fetch('http://localhost:8080/doLogin', {
     method: 'POST',
@@ -31,9 +37,6 @@ async function doLogin() {
         document.cookie = `sessionToken=${data.sessionToken};path=/; max-age=86400; SameSite=Lax`;
         window.location.href = "../mainPage/main.html";
       }
-     console.log("Response body:", data);
-  console.log("Cookies in JS:", document.cookie); 
-      
   }).catch(error => {
      errorMessage.textContent =  error;
      errorMessage.hidden = false;
