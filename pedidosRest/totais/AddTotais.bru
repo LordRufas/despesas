@@ -1,0 +1,24 @@
+meta {
+  name: AddTotais
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/totais/addTotais
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "username": "admin",
+    "valor":2.01,
+    "nome":"cartão1"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

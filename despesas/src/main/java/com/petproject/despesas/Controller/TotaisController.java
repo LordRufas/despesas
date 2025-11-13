@@ -1,16 +1,19 @@
 package com.petproject.despesas.Controller;
 
-import com.petproject.despesas.Exceptions.Exceptions;
+import com.petproject.despesas.Model.Requests.AddTotaisRequest;
+import com.petproject.despesas.Model.Requests.DeleteTotaisRequest;
 import com.petproject.despesas.Model.Requests.TotaisByUserRequest;
+import com.petproject.despesas.Model.Requests.UpdateTotaisRequest;
+import com.petproject.despesas.Model.Responses.AddTotaisResponse;
+import com.petproject.despesas.Model.Responses.DeleteTotaisResponse;
 import com.petproject.despesas.Model.Responses.TotaisByUserResponse;
+import com.petproject.despesas.Model.Responses.UpdateTotaisResponse;
 import com.petproject.despesas.Services.Totais;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import static com.petproject.despesas.Exceptions.Exceptions.*;
 
@@ -34,26 +37,45 @@ public class TotaisController implements TotaisInterface{
                     .body(new TotaisByUserResponse(invalidSession));
 */
         if(input.getUser_id() == 0)
-            return ResponseEntity.ok()
+            return ResponseEntity.badRequest()
                     .body(new TotaisByUserResponse(missingInputsException));
 
         return ResponseEntity.ok()
                     .body( totais.getTotaisByUser(input.getUser_id()));
     }
 
+    @PostMapping("/totais/addTotais")
     @Override
-    public ResponseEntity<TotaisByUserResponse> addTotais(HttpServletRequest request, HttpServletResponse response, TotaisByUserRequest input) {
-        return null;
+    public ResponseEntity<AddTotaisResponse> addTotais(HttpServletRequest request, HttpServletResponse response, @RequestBody AddTotaisRequest input) {
+       if(input.getNome() == null || input.getValor() == null || input.getUsername() == null)
+            return ResponseEntity.badRequest()
+                    .body(new AddTotaisResponse(missingInputsException));
+
+        return ResponseEntity.ok()
+                .body( totais.addTotais(input.getUsername(), input.getNome(), input.getValor()));
     }
 
+    @PostMapping("/totais/updateTotais")
     @Override
-    public ResponseEntity<TotaisByUserResponse> updateTotais(HttpServletRequest request, HttpServletResponse response, TotaisByUserRequest input) {
-        return null;
+    public ResponseEntity<UpdateTotaisResponse> updateTotais(HttpServletRequest request, HttpServletResponse response,@RequestBody  UpdateTotaisRequest input) {
+        if(input.getId() == 0 || input.getNome() == null){
+            return ResponseEntity.badRequest()
+                    .body(new UpdateTotaisResponse(missingInputsException));
+        }
+        return ResponseEntity.ok()
+                .body( totais.updateTotais(input.getId(), input.getNome(), input.getValor()));
     }
 
+    @PostMapping("/totais/deleteTotais")
     @Override
-    public ResponseEntity<TotaisByUserResponse> deleteTotais(HttpServletRequest request, HttpServletResponse response, TotaisByUserRequest input) {
-        return null;
+    public ResponseEntity<DeleteTotaisResponse> deleteTotais(HttpServletRequest request, HttpServletResponse response,@RequestBody  DeleteTotaisRequest input) {
+        if(input.getId() == 0){
+            return ResponseEntity.badRequest()
+                    .body(new DeleteTotaisResponse(missingInputsException));
+        }
+        return ResponseEntity.ok()
+                .body( totais.deleteTotais(input.getId()));
+
     }
 
 

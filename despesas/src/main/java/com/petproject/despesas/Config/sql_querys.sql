@@ -117,16 +117,22 @@ ADD session_id VARCHAR2(40 CHAR);
 -- Autenticação
 
 
-CREATE OR REPLACE PROCEDURE doLogin (
+create or replace PROCEDURE doLogin (
     in_username IN  VARCHAR2,
     statusCode     OUT NUMBER,
     statusMessage  OUT VARCHAR2,
-    out_password        OUT VARCHAR2
+    out_password        OUT VARCHAR2,
+    out_id OUT NUMBER
 )
 AS
 BEGIN
     SELECT password
     INTO   out_password
+    FROM   utilizadores
+    WHERE  username = in_username;
+
+    SELECT id
+    INTO   out_id
     FROM   utilizadores
     WHERE  username = in_username;
 
@@ -136,11 +142,13 @@ BEGIN
 EXCEPTION
     WHEN NO_DATA_FOUND THEN
         out_password := NULL;
+        out_id := -1;
         statusCode := 200;
         statusMessage := 'No user found';
     WHEN OTHERS THEN
         out_password := NULL;
         statusCode := 500;
+        out_id := -1;
         statusMessage := 'Error: ' || SQLERRM;
         DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
 END;
@@ -333,9 +341,10 @@ DECLARE
     statuscode NUMBER;
     statusmessage varchar(255);
 BEGIN
-    addType('client',statuscode,statusmessage);
+    addTotais('admin', 'teste', 1.2,statuscode,statusmessage);
     DBMS_OUTPUT.PUT_LINE('Status: ' || statuscode || ' Message: ' || statusmessage);
 END;
+
 
 */
 

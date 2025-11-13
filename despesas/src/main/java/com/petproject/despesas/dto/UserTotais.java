@@ -2,6 +2,8 @@ package com.petproject.despesas.Dto;
 
 public class UserTotais {
 
+    private int id;
+
     private String nome;
 
     private double valor;
@@ -10,7 +12,8 @@ public class UserTotais {
 
     }
 
-    public UserTotais(String nome, double valor){
+    public UserTotais(int id,String nome, double valor){
+        this.id = id;
         this.nome = nome;
         this.valor = valor;
     }
@@ -27,6 +30,14 @@ public class UserTotais {
     }
     public void setValor(double valor) {
         this.valor = valor;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
 }

@@ -1,9 +1,6 @@
 package com.petproject.despesas.Repository;
 
-import com.petproject.despesas.Dto.DatabaseInput;
-import com.petproject.despesas.Dto.DatabaseOutput;
-import com.petproject.despesas.Dto.StoreProcedureResponse;
-import com.petproject.despesas.Dto.ViewResponse;
+import com.petproject.despesas.Dto.Generic.*;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.sql.*;
@@ -46,6 +43,10 @@ public class BaseRepository {
                         cstmt.setDate(index +1, (Date) input.getValue());
                         index ++;
                         break;
+                    case DatabaseInputType.DOUBLE:
+                        cstmt.setDouble(index +1, (Double) input.getValue());
+                        index ++;
+                        break;
                     default:
                         break;
 
@@ -69,6 +70,14 @@ public class BaseRepository {
                             break;
                         case DatabaseInputType.NUMBER:
                             cstmt.registerOutParameter(index +1, Types.NUMERIC);
+                            index ++;
+                            break;
+                        case DatabaseInputType.DOUBLE:
+                            cstmt.registerOutParameter(index +1, Types.DOUBLE);
+                            index ++;
+                            break;
+                        case DatabaseInputType.DATE:
+                            cstmt.registerOutParameter(index +1, Types.DATE);
                             index ++;
                             break;
                         default:
@@ -97,7 +106,7 @@ public class BaseRepository {
 
         } catch (Exception e) {
             System.out.println("Exception: " + e.getMessage());
-            return null;
+            return new StoreProcedureResponse(500, "Internal Server Error: " + e.getMessage());
         } finally {
             try {
                 if(cstmt != null)
@@ -110,7 +119,12 @@ public class BaseRepository {
         }
     }
 
-    public ViewResponse executeViewQuery(String query){
+    public ArrayList<Row> executeViewAndReturnRows(String query){
+        return ConvertResponseToRows(executeViewAndReturnColumns(query).getColumns());
+    }
+
+
+    public ViewResponse executeViewAndReturnColumns(String query){
         Connection conn = null;
         CallableStatement cstmt = null;
         ViewResponse response = new ViewResponse();
@@ -172,9 +186,6 @@ public class BaseRepository {
 
             cstmt.execute();
 
-
-            System.out.println("Save log to the database: Status code - StatusMessage: " + cstmt.getInt(4) + " - " + cstmt.getString(5));
-
         } catch (Exception e) {
             System.out.println("Exception when saving logs to the database: " + e.getMessage());
 
@@ -193,5 +204,25 @@ public class BaseRepository {
     }
 
 
+    private ArrayList<Row> ConvertResponseToRows(ArrayList<Column> columns){
+        ArrayList<Row> rows = new ArrayList<>();
 
+        if(columns == null || columns.size() == 0)
+            return rows;
+
+        for(int i = 0; i< columns.get(0).getData().size(); i++){
+            Row row = new Row();
+            for(Column col : columns){
+                Cell cell = col.getData().get(i) != null ?
+                        new Cell(col.getData().get(i)) : new Cell(null);
+                row.addCell(cell);
+            }
+            rows.add(row);
+
+        }
+
+
+
+        return rows;
+    }
 }

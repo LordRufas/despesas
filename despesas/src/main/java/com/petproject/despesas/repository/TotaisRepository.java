@@ -1,15 +1,10 @@
 package com.petproject.despesas.Repository;
 
-import com.petproject.despesas.Dto.Column;
-import com.petproject.despesas.Dto.Row;
-import com.petproject.despesas.Dto.ViewResponse;
-import com.petproject.despesas.Exceptions.Exceptions;
+import com.petproject.despesas.Dto.Generic.*;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 
-import static com.petproject.despesas.Exceptions.Exceptions.genericError;
-import static com.petproject.despesas.Util.Utilities.ConvertResponseToRows;
 
 @Repository
 public class TotaisRepository extends BaseRepository{
@@ -17,10 +12,46 @@ public class TotaisRepository extends BaseRepository{
 
     public ArrayList<Row> getTotaisByUser(int user_id) {
         String query = "select * from getTotaisByUser where \"utilizador_id\" = " + user_id + " ORDER BY \"total_id\" ";
-        return ConvertResponseToRows(executeViewQuery(query).getColumns());
+        return executeViewAndReturnRows(query);
     }
 
-    private boolean CallWasSuccessful(ViewResponse databaseResponse){
-        return databaseResponse.getCode() == 200 && databaseResponse.getMessage() == "Success";
+
+    public StoreProcedureResponse addTotais(String username, String nome, Double valor){
+        String query = "{call addTotais(?,?,?,?,?)}";
+
+        ArrayList<DatabaseInput> inputParameters = new ArrayList<>();
+        inputParameters.add(new DatabaseInput(username, DatabaseInputType.VARCHAR));
+        inputParameters.add(new DatabaseInput(nome, DatabaseInputType.VARCHAR));
+        inputParameters.add(new DatabaseInput(valor, DatabaseInputType.DOUBLE));
+
+        ArrayList<DatabaseOutput> outputParameters = new ArrayList<>();
+
+        return executeSP(query, inputParameters, outputParameters);
+
+    }
+
+    public StoreProcedureResponse updateTotais(int id, String nome, Double valor) {
+        String query = "{call updateTotais(?,?,?,?,?)}";
+
+        ArrayList<DatabaseInput> inputParameters = new ArrayList<>();
+        inputParameters.add(new DatabaseInput(id, DatabaseInputType.NUMBER));
+        inputParameters.add(new DatabaseInput(nome, DatabaseInputType.VARCHAR));
+        inputParameters.add(new DatabaseInput(valor, DatabaseInputType.DOUBLE));
+
+        ArrayList<DatabaseOutput> outputParameters = new ArrayList<>();
+
+        return executeSP(query, inputParameters, outputParameters);
+
+    }
+
+    public StoreProcedureResponse deleteTotais(int id) {
+        String query = "{call deleteTotais(?,?,?)}";
+
+        ArrayList<DatabaseInput> inputParameters = new ArrayList<>();
+        inputParameters.add(new DatabaseInput(id, DatabaseInputType.NUMBER));
+
+        ArrayList<DatabaseOutput> outputParameters = new ArrayList<>();
+
+        return executeSP(query, inputParameters, outputParameters);
     }
 }

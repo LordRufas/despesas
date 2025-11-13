@@ -1,8 +1,8 @@
 package com.petproject.despesas.Repository;
 
-import com.petproject.despesas.Dto.DatabaseInput;
-import com.petproject.despesas.Dto.DatabaseOutput;
-import com.petproject.despesas.Dto.StoreProcedureResponse;
+import com.petproject.despesas.Dto.Generic.DatabaseInput;
+import com.petproject.despesas.Dto.Generic.DatabaseOutput;
+import com.petproject.despesas.Dto.Generic.StoreProcedureResponse;
 import com.petproject.despesas.Exceptions.Exceptions;
 import org.springframework.stereotype.Repository;
 
@@ -12,19 +12,17 @@ import java.util.ArrayList;
 @Repository
 public class AuthRepository extends BaseRepository {
 
-    public Exceptions doLogin(String user, String pass) {
-        String query = "{call doLogin(?,?,?,?)}";
+    public StoreProcedureResponse doLogin(String user, String pass) {
+        String query = "{call doLogin(?,?,?,?,?)}";
 
         ArrayList<DatabaseInput> inputParameters = new ArrayList<>();
         inputParameters.add(new DatabaseInput(user, DatabaseInputType.VARCHAR));
 
         ArrayList<DatabaseOutput> outputParameters = new ArrayList<>();
         outputParameters.add(new DatabaseOutput(DatabaseInputType.VARCHAR));
+        outputParameters.add(new DatabaseOutput(DatabaseInputType.NUMBER));
 
-        StoreProcedureResponse databaseResponse =  executeSP(query, inputParameters, outputParameters);
-
-
-        return new Exceptions(databaseResponse.getCode(), databaseResponse.getMessage(), databaseResponse.getExtraData().get(0));
+        return executeSP(query, inputParameters, outputParameters);
     }
 
     public void saveSession(String sessionId, String username) {
@@ -38,7 +36,7 @@ public class AuthRepository extends BaseRepository {
 
             ArrayList<DatabaseOutput> outputParameters = new ArrayList<>();
 
-            StoreProcedureResponse databaseResponse = executeSP(query, inputParameters, outputParameters);
+            executeSP(query, inputParameters, outputParameters);
 
         } catch (Exception e) {
             System.out.println("Internal Server Error: " + e.getMessage());

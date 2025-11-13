@@ -16,6 +16,12 @@ public class Exceptions {
 
     public static final Exceptions invalidSession = new Exceptions(403,"Sessão inválida");
 
+    public static final Exceptions totaisAddedSuccessfully = new Exceptions(200,"Total adicionado com sucesso");
+
+    public static final Exceptions totaisUpdateSuccessfully = new Exceptions(200,"Total atualizado com sucesso");
+
+    public static final Exceptions totaisDeletedSuccessfully = new Exceptions(200,"Total apagado com sucesso");
+
     private int code;
 
     private String message;

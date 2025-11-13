@@ -1,48 +1,38 @@
 package com.petproject.despesas.Model.Responses;
 
 import com.petproject.despesas.Exceptions.Exceptions;
+import com.petproject.despesas.Model.BaseResponse;
 
-public class LoginResponse {
-
-    private int statusCode;
-
-    private String statusMessage;
-
+public class LoginResponse extends BaseResponse {
     private String sessionId;
 
-    public LoginResponse(int statusCode, String statusMessage, String sessionId) {
-        this.statusCode = statusCode;
-        this.statusMessage = statusMessage;
+    private int id;
+
+    public LoginResponse(int statusCode, String statusMessage, String sessionId, int id) {
+        super(statusCode, statusMessage);
         this.sessionId = sessionId;
+        this.id = id;
     }
 
     public LoginResponse(Exceptions exceptions, String sessionId) {
-        this.statusCode = exceptions.getCode();
-        this.statusMessage = exceptions.getMessage();
+        super(exceptions);
         this.sessionId = null;
-    }
-
-    public int getStatusCode() {
-        return statusCode;
-    }
-
-    public String getStatusMessage() {
-        return statusMessage;
+        this.id = -1;
     }
 
     public String getSessionId() {
         return sessionId;
     }
 
-    public void setStatusCode(int statusCode) {
-        this.statusCode = statusCode;
-    }
-
-    public void setStatusMessage(String statusMessage) {
-        this.statusMessage = statusMessage;
-    }
-
     public void setSessionId(String sessionId) {
         this.sessionId = sessionId;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 }

@@ -29,20 +29,20 @@ public class AuthController implements AuthInterface{
     @Override
     public ResponseEntity<LoginResponse> doLogin(HttpServletRequest request,HttpServletResponse response,@RequestBody LoginRequest input) {
         if (input.getUsername() == null || input.getPassword() == null) {
-            return ResponseEntity.ok()
+            return ResponseEntity.badRequest()
                     .body(new LoginResponse(missingInputsException, null));//;createJsonResponse("400", "Username or password is null"));
         }
 
-        Exceptions dbResponse = auth.doLogin(input.getUsername(), input.getPassword());
-        if(dbResponse.getCode() == 200) {
-            //generateSessionCookie(response, input.getUsername());
+        LoginResponse dbResponse = auth.doLogin(input.getUsername(), input.getPassword());
+        if(dbResponse.getStatusCode() == 200) {
+
             String sessionid = generateRandomToken();
             auth.saveSession(sessionid, input.getUsername());
             return ResponseEntity.ok()
-                    .body(new LoginResponse(dbResponse.getCode(), dbResponse.getMessage(), sessionid));//createLoginJsonResponse(String.valueOf(dbResponse.getCode()), dbResponse.getMessage(),sessionid));
+                    .body(new LoginResponse(dbResponse.getStatusCode(), dbResponse.getStatusMessage(), dbResponse.getSessionId(), dbResponse.getId()));
         }
         return ResponseEntity.ok()
-                .body(new LoginResponse(dbResponse.getCode(), dbResponse.getMessage(), null));//.body( createJsonResponse(String.valueOf(dbResponse.getCode()), dbResponse.getMessage()));
+                .body(new LoginResponse(dbResponse.getStatusCode(), dbResponse.getStatusMessage(), null,-1));
 
 
     }

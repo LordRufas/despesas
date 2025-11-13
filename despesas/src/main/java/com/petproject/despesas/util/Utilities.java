@@ -1,12 +1,7 @@
 package com.petproject.despesas.Util;
 
-import com.petproject.despesas.Dto.Cell;
-import com.petproject.despesas.Dto.Column;
-import com.petproject.despesas.Dto.Row;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
-
-import java.util.ArrayList;
 
 public class Utilities {
     public static String createJsonResponse(String statusCode, String message) {
@@ -45,25 +40,5 @@ public class Utilities {
 
 
 
-    public static ArrayList<Row> ConvertResponseToRows(ArrayList<Column> columns){
-        ArrayList<Row> rows = new ArrayList<>();
 
-        if(columns == null || columns.size() == 0)
-            return rows;
-
-        for(int i = 0; i< columns.get(0).getData().size(); i++){
-            Row row = new Row();
-            for(Column col : columns){
-                Cell cell = col.getData().get(i) != null ?
-                        new Cell(col.getData().get(i)) : new Cell(null);
-                row.addCell(cell);
-            }
-            rows.add(row);
-
-        }
-
-
-
-        return rows;
-    }
 }

@@ -1,4 +1,4 @@
-package com.petproject.despesas.Dto;
+package com.petproject.despesas.Dto.Generic;
 
 public class Cell {
 

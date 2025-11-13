@@ -1,4 +1,7 @@
-package com.petproject.despesas.Dto;
+package com.petproject.despesas.Dto.Generic;
+
+import com.petproject.despesas.Dto.Generic.Column;
+import com.petproject.despesas.Dto.Generic.DatabaseResponse;
 
 import java.util.ArrayList;
 

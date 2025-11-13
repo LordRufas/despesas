@@ -34,7 +34,7 @@ async function doLogin() {
       }
       else{
         document.cookie = `username=${username};path=/; max-age=86400; SameSite=Lax`;
-        document.cookie = `sessionToken=${data.sessionToken};path=/; max-age=86400; SameSite=Lax`;
+        document.cookie = `sessionToken=${data.sessionId};path=/; max-age=86400; SameSite=Lax`;
         window.location.href = "../mainPage/main.html";
       }
   }).catch(error => {
