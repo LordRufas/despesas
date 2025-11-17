@@ -330,6 +330,319 @@ EXCEPTION
         DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
 END;
 
+--Transação
+
+
+create or replace PROCEDURE addDespesa (
+    in_userid IN  NUMBER,
+    in_data IN DATE,
+    in_typeID IN NUMBER,
+    in_valor in NUMBER,
+    statusCode     OUT NUMBER,
+    statusMessage  OUT VARCHAR2
+)
+AS
+
+user_id number;
+type_id number;
+BEGIN
+
+    user_id := -1;
+    type_id := -1;
+
+
+    SELECT id
+    INTO   user_id
+    FROM   utilizadores
+    WHERE  id = in_userid;
+
+    SELECT id
+    INTO   type_id
+    FROM   tipo
+    WHERE  id = in_typeID;
+
+    IF user_id = -1 then
+        statusCode := 200;
+        statusMessage := 'No user found';
+        RETURN;
+    END IF;
+
+    IF type_id = -1 then
+        statusCode := 200;
+        statusMessage := 'No type found';
+        RETURN;
+    END IF;
+
+    insert into despesas values(despesasseq.nextval, in_userid,in_data,in_typeID, in_valor);
+
+    statusCode := 200;
+    statusMessage := 'Sucess';
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        statusCode := 200;
+        statusMessage := 'No data found';
+    WHEN OTHERS THEN
+        statusCode := 500;
+        statusMessage := 'Error: ' || SQLERRM;
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+
+
+
+
+create or replace PROCEDURE addReceita (
+    in_userid IN  NUMBER,
+    in_data IN DATE,
+    in_typeID IN NUMBER,
+    in_valor in NUMBER,
+    statusCode     OUT NUMBER,
+    statusMessage  OUT VARCHAR2
+)
+AS
+
+user_id number;
+type_id number;
+BEGIN
+
+    user_id := -1;
+    type_id := -1;
+
+
+    SELECT id
+    INTO   user_id
+    FROM   utilizadores
+    WHERE  id = in_userid;
+
+    SELECT id
+    INTO   type_id
+    FROM   tipo
+    WHERE  id = in_typeID;
+
+    IF user_id = -1 then
+        statusCode := 200;
+        statusMessage := 'No user found';
+        RETURN;
+    END IF;
+
+    IF type_id = -1 then
+        statusCode := 200;
+        statusMessage := 'No type found';
+        RETURN;
+    END IF;
+
+    insert into receitas values(receitasseq.nextval, in_userid,in_data,in_typeID, in_valor);
+
+    statusCode := 200;
+    statusMessage := 'Sucess';
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        statusCode := 200;
+        statusMessage := 'No data found';
+    WHEN OTHERS THEN
+        statusCode := 500;
+        statusMessage := 'Error: ' || SQLERRM;
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+
+
+create or replace PROCEDURE updateReceita (
+    in_id IN  NUMBER,
+    in_data IN DATE,
+    in_typeID IN NUMBER,
+    in_valor in NUMBER,
+    statusCode     OUT NUMBER,
+    statusMessage  OUT VARCHAR2
+)
+AS
+
+checkid number;
+BEGIN
+
+    checkid := -1;
+
+
+    SELECT id
+    INTO   checkid
+    FROM   receitas
+    WHERE  id = in_id;
+
+
+
+
+    IF checkid = -1 then
+        statusCode := 200;
+        statusMessage := 'No data found';
+        RETURN;
+    END IF;
+
+
+    update receitas set data = in_data, tipo_id = in_typeId, valor = in_valor
+    where id = checkid;
+
+    statusCode := 200;
+    statusMessage := 'Sucess';
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        statusCode := 200;
+        statusMessage := 'No data found';
+    WHEN OTHERS THEN
+        statusCode := 500;
+        statusMessage := 'Error: ' || SQLERRM;
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+
+
+
+create or replace PROCEDURE updateDespesa (
+    in_id IN  NUMBER,
+    in_data IN DATE,
+    in_typeID IN NUMBER,
+    in_valor in NUMBER,
+    statusCode     OUT NUMBER,
+    statusMessage  OUT VARCHAR2
+)
+AS
+
+checkid number;
+BEGIN
+
+    checkid := -1;
+
+
+    SELECT id
+    INTO   checkid
+    FROM   Despesas
+    WHERE  id = in_id;
+
+
+
+
+    IF checkid = -1 then
+        statusCode := 200;
+        statusMessage := 'No data found';
+        RETURN;
+    END IF;
+
+
+    update Despesas set data = in_data, tipo_id = in_typeId, valor = in_valor
+    where id = checkid;
+
+    statusCode := 200;
+    statusMessage := 'Sucess';
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        statusCode := 200;
+        statusMessage := 'No data found';
+    WHEN OTHERS THEN
+        statusCode := 500;
+        statusMessage := 'Error: ' || SQLERRM;
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+
+
+
+create or replace PROCEDURE deleteReceita (
+    in_id IN  NUMBER,
+    statusCode     OUT NUMBER,
+    statusMessage  OUT VARCHAR2
+)
+AS
+
+checkid number;
+BEGIN
+
+    checkid := -1;
+
+
+    SELECT id
+    INTO   checkid
+    FROM   Receitas
+    WHERE  id = in_id;
+
+
+
+
+    IF checkid = -1 then
+        statusCode := 200;
+        statusMessage := 'No data found';
+        RETURN;
+    END IF;
+
+
+    delete from Receitas
+    where id = checkid;
+
+    statusCode := 200;
+    statusMessage := 'Sucess';
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        statusCode := 200;
+        statusMessage := 'No data found';
+    WHEN OTHERS THEN
+        statusCode := 500;
+        statusMessage := 'Error: ' || SQLERRM;
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+
+
+
+
+create or replace PROCEDURE deleteDespesa (
+    in_id IN  NUMBER,
+    statusCode     OUT NUMBER,
+    statusMessage  OUT VARCHAR2
+)
+AS
+
+checkid number;
+BEGIN
+
+    checkid := -1;
+
+
+    SELECT id
+    INTO   checkid
+    FROM   Despesas
+    WHERE  id = in_id;
+
+
+
+
+    IF checkid = -1 then
+        statusCode := 200;
+        statusMessage := 'No data found';
+        RETURN;
+    END IF;
+
+
+    delete from Despesas
+    where id = checkid;
+
+    statusCode := 200;
+    statusMessage := 'Sucess';
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        statusCode := 200;
+        statusMessage := 'No data found';
+    WHEN OTHERS THEN
+        statusCode := 500;
+        statusMessage := 'Error: ' || SQLERRM;
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+
+
+
+CREATE OR REPLACE  VIEW GETDespesas AS
+  select d.id, d.valor, d.data, t.nome, u.username from despesas d left join utilizadores u on u.id = d.utilizador_id left join tipo t on t.id = d.tipo_id
+
+CREATE OR REPLACE  VIEW GETReceitas AS
+  select d.id, d.valor, d.data, t.nome, u.username from receitas d left join utilizadores u on u.id = d.utilizador_id left join tipo t on t.id = d.tipo_id
 
 
 
