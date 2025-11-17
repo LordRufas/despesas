@@ -637,12 +637,11 @@ EXCEPTION
 END;
 
 
-
 CREATE OR REPLACE  VIEW GETDespesas AS
-  select d.id, d.valor, d.data, t.nome, u.username from despesas d left join utilizadores u on u.id = d.utilizador_id left join tipo t on t.id = d.tipo_id
+  select d.id, d.valor, d.data, t.nome, u.id as "user_id" from despesas d left join utilizadores u on u.id = d.utilizador_id left join tipo t on t.id = d.tipo_id
 
 CREATE OR REPLACE  VIEW GETReceitas AS
-  select d.id, d.valor, d.data, t.nome, u.username from receitas d left join utilizadores u on u.id = d.utilizador_id left join tipo t on t.id = d.tipo_id
+  select d.id, d.valor, d.data, t.nome,  u.id as "user_id" from receitas d left join utilizadores u on u.id = d.utilizador_id left join tipo t on t.id = d.tipo_id
 
 
 

@@ -22,6 +22,20 @@ public class Exceptions {
 
     public static final Exceptions totaisDeletedSuccessfully = new Exceptions(200,"Total apagado com sucesso");
 
+    public static final Exceptions ReceitaAddedSuccessfully = new Exceptions(200,"Receita adicionada com sucesso");
+
+    public static final Exceptions ReceitaUpdateSuccessfully = new Exceptions(200,"Receita atualizada com sucesso");
+
+    public static final Exceptions ReceitaDeletedSuccessfully = new Exceptions(200,"Receita apagada com sucesso");
+
+    public static final Exceptions DespesaAddedSuccessfully = new Exceptions(200,"Despesa adicionada com sucesso");
+
+    public static final Exceptions DespesaUpdateSuccessfully = new Exceptions(200,"Despesa atualizada com sucesso");
+
+    public static final Exceptions DespesaDeletedSuccessfully = new Exceptions(200,"Despesa apagada com sucesso");
+
+
+
     private int code;
 
     private String message;
