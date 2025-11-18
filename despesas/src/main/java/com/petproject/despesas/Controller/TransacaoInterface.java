@@ -10,12 +10,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 public interface TransacaoInterface {
 
-    ResponseEntity<getTransacaoResponse> getTransacaoByUser(HttpServletRequest request, HttpServletResponse response, @RequestBody getTransacaoRequest input);
+    ResponseEntity<getTransacaoResponse> getTransacaoByUser(HttpServletRequest request, HttpServletResponse response, @RequestBody GetTransacaoRequest input);
 
-    ResponseEntity<updateTransacaoResponse> updateTrancacao(HttpServletRequest request, HttpServletResponse response, @RequestBody updateTransacaoRequest input);
+    ResponseEntity<updateTransacaoResponse> updateTrancacao(HttpServletRequest request, HttpServletResponse response, @RequestBody UpdateTransacaoRequest input);
 
-    ResponseEntity<deleteTransacaoResponse> deleteTransacao(HttpServletRequest request, HttpServletResponse response, @RequestBody deleteTransacaoRequest input);
+    ResponseEntity<deleteTransacaoResponse> deleteTransacao(HttpServletRequest request, HttpServletResponse response, @RequestBody DeleteTransacaoRequest input);
 
-    ResponseEntity<createTransacaoResponse> createTransacao(HttpServletRequest request, HttpServletResponse response, @RequestBody createTransacaoRequest input);
+    ResponseEntity<createTransacaoResponse> createTransacao(HttpServletRequest request, HttpServletResponse response, @RequestBody CreateTransacaoRequest input);
 
 }

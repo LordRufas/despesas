@@ -1,0 +1,27 @@
+meta {
+  name: updateTransacao
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/transacao/updateTransacao
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "id": 2,
+    "date": "2025-11-10 00:00:00",
+    "typeId": 2,
+    "value":11.2,
+    "receita":true  
+    
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

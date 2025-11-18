@@ -1,18 +1,16 @@
 package com.petproject.despesas.Model.Requests;
 
-import java.sql.Date;
-
-public class createTransacaoRequest {
+public class CreateTransacaoRequest {
 
 
     private int userId;
-    private Date date;
+    private String date;
 
     private int typeId;
 
     private double value;
 
-    private boolean isReceita;
+    private boolean receita;
 
 
 
@@ -24,11 +22,11 @@ public class createTransacaoRequest {
         this.userId = userId;
     }
 
-    public Date getDate() {
+    public String getDate() {
         return date;
     }
 
-    public void setDate(Date date) {
+    public void setDate(String date) {
         this.date = date;
     }
 
@@ -49,10 +47,10 @@ public class createTransacaoRequest {
     }
 
     public boolean isReceita() {
-        return isReceita;
+        return receita;
     }
 
     public void setReceita(boolean receita) {
-        isReceita = receita;
+        this.receita = receita;
     }
 }

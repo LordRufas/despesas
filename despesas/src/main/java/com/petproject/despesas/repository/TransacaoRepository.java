@@ -10,6 +10,8 @@ import org.springframework.stereotype.Repository;
 import java.sql.Date;
 import java.util.ArrayList;
 
+import static com.petproject.despesas.Util.Utilities.transformStringToDate;
+
 @Repository
 public class TransacaoRepository extends BaseRepository{
 
@@ -25,12 +27,12 @@ public class TransacaoRepository extends BaseRepository{
 
     }
 
-    public StoreProcedureResponse updateReceita(int id, Date data, int typeId, double value){
+    public StoreProcedureResponse updateReceita(int id, String data, int typeId, double value){
         String query = "{call updateReceita(?,?,?,?,?,?)}";
 
         ArrayList<DatabaseInput> inputParameters = new ArrayList<>();
         inputParameters.add(new DatabaseInput(id, DatabaseInputType.NUMBER));
-        inputParameters.add(new DatabaseInput(data, DatabaseInputType.DATE));
+        inputParameters.add(new DatabaseInput(transformStringToDate(data), DatabaseInputType.DATE));
         inputParameters.add(new DatabaseInput(typeId, DatabaseInputType.NUMBER));
         inputParameters.add(new DatabaseInput(value, DatabaseInputType.DOUBLE));
 
@@ -40,12 +42,12 @@ public class TransacaoRepository extends BaseRepository{
 
     }
 
-    public StoreProcedureResponse updateDespesa(int id, Date data, int typeId, double value){
+    public StoreProcedureResponse updateDespesa(int id, String data, int typeId, double value){
         String query = "{call updateDespesa(?,?,?,?,?,?)}";
 
         ArrayList<DatabaseInput> inputParameters = new ArrayList<>();
         inputParameters.add(new DatabaseInput(id, DatabaseInputType.NUMBER));
-        inputParameters.add(new DatabaseInput(data, DatabaseInputType.DATE));
+        inputParameters.add(new DatabaseInput(transformStringToDate(data), DatabaseInputType.DATE));
         inputParameters.add(new DatabaseInput(typeId, DatabaseInputType.NUMBER));
         inputParameters.add(new DatabaseInput(value, DatabaseInputType.DOUBLE));
 
@@ -55,12 +57,12 @@ public class TransacaoRepository extends BaseRepository{
 
     }
 
-    public StoreProcedureResponse addDespesa(int userId, Date data, int typeId, double value){
+    public StoreProcedureResponse addDespesa(int userId, String data, int typeId, double value){
         String query = "{call addDespesa(?,?,?,?,?,?)}";
 
         ArrayList<DatabaseInput> inputParameters = new ArrayList<>();
         inputParameters.add(new DatabaseInput(userId, DatabaseInputType.NUMBER));
-        inputParameters.add(new DatabaseInput(data, DatabaseInputType.DATE));
+        inputParameters.add(new DatabaseInput(transformStringToDate(data), DatabaseInputType.DATE));
         inputParameters.add(new DatabaseInput(typeId, DatabaseInputType.NUMBER));
         inputParameters.add(new DatabaseInput(value, DatabaseInputType.DOUBLE));
 
@@ -70,12 +72,12 @@ public class TransacaoRepository extends BaseRepository{
 
     }
 
-    public StoreProcedureResponse addReceita(int userId, Date data, int typeId, double value){
+    public StoreProcedureResponse addReceita(int userId, String data, int typeId, double value){
         String query = "{call addReceita(?,?,?,?,?,?)}";
 
         ArrayList<DatabaseInput> inputParameters = new ArrayList<>();
         inputParameters.add(new DatabaseInput(userId, DatabaseInputType.NUMBER));
-        inputParameters.add(new DatabaseInput(data, DatabaseInputType.DATE));
+        inputParameters.add(new DatabaseInput(transformStringToDate(data), DatabaseInputType.DATE));
         inputParameters.add(new DatabaseInput(typeId, DatabaseInputType.NUMBER));
         inputParameters.add(new DatabaseInput(value, DatabaseInputType.DOUBLE));
 
@@ -98,7 +100,7 @@ public class TransacaoRepository extends BaseRepository{
     }
 
     public StoreProcedureResponse deleteReceita(int id){
-        String query = "{call deleteDespesa(?,?,?)}";
+        String query = "{call deleteReceita(?,?,?)}";
 
         ArrayList<DatabaseInput> inputParameters = new ArrayList<>();
         inputParameters.add(new DatabaseInput(id, DatabaseInputType.NUMBER));

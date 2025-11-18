@@ -1,17 +1,17 @@
 package com.petproject.despesas.Model.Requests;
 
-public class getTransacaoRequest {
+public class GetTransacaoRequest {
 
     private int userId;
 
-    private boolean isReceita;
+    private boolean receita;
 
     public boolean isReceita() {
-        return isReceita;
+        return receita;
     }
 
     public void setReceita(boolean receita) {
-        isReceita = receita;
+        this.receita = receita;
     }
 
     public int getUserId() {

@@ -1,15 +1,10 @@
 package com.petproject.despesas.Model.Requests;
 
-import java.sql.Date;
-
-public class deleteTransacaoRequest {
-
-
-
+public class DeleteTransacaoRequest {
 
     private int id;
 
-    private boolean isReceita;
+    private boolean receita;
 
     public int getId() {
         return id;
@@ -20,11 +15,11 @@ public class deleteTransacaoRequest {
     }
 
     public boolean isReceita() {
-        return isReceita;
+        return receita;
     }
 
     public void setReceita(boolean receita) {
-        isReceita = receita;
+        this.receita = receita;
     }
 
 }

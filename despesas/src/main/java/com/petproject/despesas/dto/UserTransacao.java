@@ -8,14 +8,14 @@ public class UserTransacao {
 
     private double valor;
 
-    private Date data;
+    private String data;
 
     private String nome;
 
     public UserTransacao() {
     }
 
-    public UserTransacao(int id, double valor, Date data, String nome) {
+    public UserTransacao(int id, double valor, String data, String nome) {
         this.id = id;
         this.valor = valor;
         this.data = data;
@@ -34,10 +34,10 @@ public class UserTransacao {
     public void setValor(double valor) {
         this.valor = valor;
     }
-    public Date getData() {
+    public String getData() {
         return data;
     }
-    public void setData(Date data) {
+    public void setData(String data) {
         this.data = data;
     }
     public String getNome() {

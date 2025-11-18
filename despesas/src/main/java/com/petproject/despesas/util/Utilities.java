@@ -3,6 +3,10 @@ package com.petproject.despesas.Util;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 
+import java.sql.Date;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 public class Utilities {
     public static String createJsonResponse(String statusCode, String message) {
         return "{ \"statusCode\": \"" + statusCode + "\", \"message\": \"" + message + "\" }";
@@ -32,6 +36,12 @@ public class Utilities {
         response.setHeader("Set-Cookie", "username=" + username + "; Path=/; Max-Age=86400; SameSite=None; Secure");
         response.setHeader("Set-Cookie", "sessionId=" + sessionCookie.getValue() + "; Path=/; Max-Age=86400; SameSite=None; Secure");
 
+    }
+
+    public static Date transformStringToDate(String data){
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        LocalDateTime localDateTime = LocalDateTime.parse(data, formatter);
+        return Date.valueOf(localDateTime.toLocalDate());
     }
 
     public static String generateRandomToken() {

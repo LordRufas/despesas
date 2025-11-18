@@ -1,0 +1,20 @@
+meta {
+  name: getTransacao
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:8080/transacao/byUser
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {"userId":1,"receita":true}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

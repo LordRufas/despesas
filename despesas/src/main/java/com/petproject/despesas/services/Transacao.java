@@ -14,6 +14,7 @@ import org.springframework.stereotype.Component;
 
 import java.sql.Date;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
@@ -24,7 +25,9 @@ public class Transacao {
 
     private TransacaoRepository repository;
 
-    private String datePattern = "dd-mm-yyyy";
+    private String inputdatePattern = "yyyy-MM-dd HH:mm:ss";
+
+    private String outputdatePattern = "dd-MM-yyyy";
 
     @Autowired
     public Transacao(TransacaoRepository repository) {
@@ -32,6 +35,8 @@ public class Transacao {
     }
 
     public getTransacaoResponse getTransacaoByUser(int userId, boolean receita) {
+
+        System.out.println("Getting transactions for user ID: " + userId + ", receita: " + receita);
         ArrayList<Row> result;
         if(receita)
             result = repository.getReceitasByUserId(userId);
@@ -45,29 +50,32 @@ public class Transacao {
 
             UserTransacao transacao = new UserTransacao();
 
-            if(r.getCells().get(0) != null)
+            if(r.getCells().get(0).getData() != null)
                 transacao.setId(Integer.parseInt((String) r.getCells().get(0).getData()));
             else
                 transacao.setId(-1);
-            if(r.getCells().get(1) != null)
+            if(r.getCells().get(1).getData() != null)
                 transacao.setValor(Double.parseDouble((String) r.getCells().get(1).getData()));
             else
                 transacao.setValor(-1);
-            if(r.getCells().get(1) != null)
-                 transacao.setData(Date.valueOf(LocalDate.parse((String)r.getCells().get(1).getData(), DateTimeFormatter.ofPattern(datePattern))));
-            else
-                transacao.setData(new Date(0,0,0));
-            if(r.getCells().get(2) != null)
-                transacao.setNome((String)r.getCells().get(2).getData());
+            if(r.getCells().get(2).getData() != null) {
+                LocalDateTime dateTime1 = LocalDateTime.parse((String)r.getCells().get(2).getData(), DateTimeFormatter.ofPattern(inputdatePattern));
+                transacao.setData(dateTime1.format(DateTimeFormatter.ofPattern(outputdatePattern)) );
+            } else
+                transacao.setData("");
+            if(r.getCells().get(3).getData() != null)
+                transacao.setNome((String)r.getCells().get(3).getData());
             else
                 transacao.setNome("N/A");
+
+            transacoes.add(transacao);
 
         }
 
         return new getTransacaoResponse(0, "Success", transacoes);
     }
 
-    public updateTransacaoResponse updateTrancacao(int id, Date date, int typeId, double value, boolean receita) {
+    public updateTransacaoResponse updateTrancacao(int id, String date, int typeId, double value, boolean receita) {
         StoreProcedureResponse response ;
         if(receita)
             response = repository.updateReceita(id, date, typeId, value);
@@ -102,7 +110,7 @@ public class Transacao {
             return new deleteTransacaoResponse(new Exceptions(response.getCode(), response.getMessage()));
         }
     }
-    public createTransacaoResponse createTransacao(int userId, Date date, int typeId, double value, boolean receita) {
+    public createTransacaoResponse createTransacao(int userId, String date, int typeId, double value, boolean receita) {
         StoreProcedureResponse response ;
         if(receita)
             response = repository.addReceita(userId, date, typeId,value);
