@@ -3,7 +3,7 @@ package com.petproject.despesas.Services;
 import com.petproject.despesas.Dto.Generic.StoreProcedureResponse;
 import com.petproject.despesas.Model.Responses.LoginResponse;
 import com.petproject.despesas.Repository.database.AuthRepository;
-import com.petproject.despesas.Repository.excel.AuthExcelRepository;
+import com.petproject.despesas.Repository.excel.ExcelRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -19,10 +19,10 @@ public class Auth {
 
     private final AuthRepository repository;
 
-    private final AuthExcelRepository excelRepository;
+    private final ExcelRepository excelRepository;
 
     @Autowired
-    public Auth(AuthRepository repository, AuthExcelRepository excelRepository) {
+    public Auth(AuthRepository repository, ExcelRepository excelRepository) {
         this.repository = repository;
         this.excelRepository = excelRepository;
     }
@@ -38,8 +38,7 @@ public class Auth {
     }
 
     private LoginResponse doLoginViaExcel(String username, String password) {
-
-
+        return null;
     }
 
     public LoginResponse doLoginViaDB(String username, String password) {
@@ -71,5 +70,20 @@ public class Auth {
     }
 
 
+    public LoginResponse createUser(String username, String password) {
+        if(enabledExcel)
+            return createUsernameViaExcel(username, password);
+        else
+            return createUsernameViaDB(username, password);
 
+    }
+
+    private LoginResponse createUsernameViaExcel(String username, String password) {
+        excelRepository.createUser(username, password);
+        return new LoginResponse(200, "User created successfully", null,-1);
+    }
+
+    private LoginResponse createUsernameViaDB(String username, String password) {
+        return null;
+    }
 }
