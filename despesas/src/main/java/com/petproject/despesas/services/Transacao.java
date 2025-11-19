@@ -35,8 +35,6 @@ public class Transacao {
     }
 
     public getTransacaoResponse getTransacaoByUser(int userId, boolean receita) {
-
-        System.out.println("Getting transactions for user ID: " + userId + ", receita: " + receita);
         ArrayList<Row> result;
         if(receita)
             result = repository.getReceitasByUserId(userId);
@@ -104,7 +102,7 @@ public class Transacao {
             if (receita)
                 return new deleteTransacaoResponse(ReceitaDeletedSuccessfully);
             else
-                return new deleteTransacaoResponse(DespesaUpdateSuccessfully);
+                return new deleteTransacaoResponse(DespesaDeletedSuccessfully);
         }
         else {
             return new deleteTransacaoResponse(new Exceptions(response.getCode(), response.getMessage()));

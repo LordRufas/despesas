@@ -1,0 +1,20 @@
+meta {
+  name: addTipo
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/tipo/add
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {"nome":"teste"}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

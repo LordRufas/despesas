@@ -1,0 +1,20 @@
+meta {
+  name: updateTipo
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/tipo/update
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {"id":6,"nome":"teste1"}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

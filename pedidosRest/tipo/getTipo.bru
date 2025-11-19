@@ -1,0 +1,20 @@
+meta {
+  name: getTipo
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:8080/tipo/get
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

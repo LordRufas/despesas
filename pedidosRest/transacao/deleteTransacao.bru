@@ -5,11 +5,16 @@ meta {
 }
 
 post {
-  url: 
-  body: none
+  url: http://localhost:8080/transacao/deleteTransacao
+  body: json
   auth: inherit
+}
+
+body:json {
+  {"id":3,"receita":true}
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

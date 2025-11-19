@@ -34,6 +34,13 @@ public class Exceptions {
 
     public static final Exceptions DespesaDeletedSuccessfully = new Exceptions(200,"Despesa apagada com sucesso");
 
+    public static final Exceptions tipoAddedSuccessfully = new Exceptions(200,"Tipo adicionado com sucesso");
+
+    public static final Exceptions tipoUpdateSuccessfully = new Exceptions(200,"Tipo atualizado com sucesso");
+
+    public static final Exceptions tipoDeletedSuccessfully = new Exceptions(200,"Tipo apagado com sucesso");
+
+
 
 
     private int code;

@@ -645,6 +645,130 @@ CREATE OR REPLACE  VIEW GETReceitas AS
 
 
 
+--Tipo
+
+CREATE OR REPLACE  VIEW GetTipos AS
+  select id, nome from tipo;
+
+
+
+create or replace PROCEDURE deleteTipo (
+    in_id IN  NUMBER,
+    statusCode     OUT NUMBER,
+    statusMessage  OUT VARCHAR2
+)
+AS
+
+checkid number;
+BEGIN
+
+    checkid := -1;
+
+
+    SELECT id
+    INTO   checkid
+    FROM   tipo
+    WHERE  id = in_id;
+
+
+
+
+    IF checkid = -1 then
+        statusCode := 200;
+        statusMessage := 'No data found';
+        RETURN;
+    END IF;
+
+
+    delete from tipo
+    where id = in_id;
+
+    statusCode := 200;
+    statusMessage := 'Sucess';
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        statusCode := 200;
+        statusMessage := 'No data found';
+    WHEN OTHERS THEN
+        statusCode := 500;
+        statusMessage := 'Error: ' || SQLERRM;
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+
+
+
+
+
+create or replace PROCEDURE updateTipo (
+    in_id IN  NUMBER,
+    in_nome IN VARCHAR,
+    statusCode     OUT NUMBER,
+    statusMessage  OUT VARCHAR2
+)
+AS
+
+checkid number;
+BEGIN
+
+    checkid := -1;
+
+
+    SELECT id
+    INTO   checkid
+    FROM   tipo
+    WHERE  id = in_id;
+
+
+
+
+    IF checkid = -1 then
+        statusCode := 200;
+        statusMessage := 'No data found';
+        RETURN;
+    END IF;
+
+
+    update tipo set nome = in_nome
+    where id = in_id;
+
+    statusCode := 200;
+    statusMessage := 'Sucess';
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        statusCode := 200;
+        statusMessage := 'No data found';
+    WHEN OTHERS THEN
+        statusCode := 500;
+        statusMessage := 'Error: ' || SQLERRM;
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+
+
+create or replace PROCEDURE createTipo (
+    in_nome IN VARCHAR,
+    statusCode     OUT NUMBER,
+    statusMessage  OUT VARCHAR2
+)
+AS
+
+BEGIN
+
+    insert into tipo values(tiposeq.nextval, in_nome);
+    statusCode := 200;
+    statusMessage := 'Sucess';
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        statusCode := 200;
+        statusMessage := 'No data found';
+    WHEN OTHERS THEN
+        statusCode := 500;
+        statusMessage := 'Error: ' || SQLERRM;
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+
 -------------------------------------------
 
 
