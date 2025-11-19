@@ -1,9 +1,8 @@
-package com.petproject.despesas.Repository;
+package com.petproject.despesas.Repository.database;
 
 import com.petproject.despesas.Dto.Generic.DatabaseInput;
 import com.petproject.despesas.Dto.Generic.DatabaseOutput;
 import com.petproject.despesas.Dto.Generic.StoreProcedureResponse;
-import com.petproject.despesas.Exceptions.Exceptions;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;

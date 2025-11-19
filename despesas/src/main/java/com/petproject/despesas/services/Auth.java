@@ -1,10 +1,11 @@
 package com.petproject.despesas.Services;
 
 import com.petproject.despesas.Dto.Generic.StoreProcedureResponse;
-import com.petproject.despesas.Exceptions.Exceptions;
 import com.petproject.despesas.Model.Responses.LoginResponse;
-import com.petproject.despesas.Repository.AuthRepository;
+import com.petproject.despesas.Repository.database.AuthRepository;
+import com.petproject.despesas.Repository.excel.AuthExcelRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import static com.petproject.despesas.Exceptions.Exceptions.*;
@@ -12,13 +13,36 @@ import static com.petproject.despesas.Exceptions.Exceptions.*;
 @Component
 public class Auth {
 
+    @Value("${app.feature.enabledExcel}")
+    private boolean enabledExcel;
+
+
     private final AuthRepository repository;
+
+    private final AuthExcelRepository excelRepository;
+
     @Autowired
-    public Auth(AuthRepository repository) {
+    public Auth(AuthRepository repository, AuthExcelRepository excelRepository) {
         this.repository = repository;
+        this.excelRepository = excelRepository;
     }
 
+
     public LoginResponse doLogin(String username, String password) {
+
+        if(enabledExcel)
+            return doLoginViaExcel(username, password);
+        else
+            return doLoginViaDB(username, password);
+
+    }
+
+    private LoginResponse doLoginViaExcel(String username, String password) {
+
+
+    }
+
+    public LoginResponse doLoginViaDB(String username, String password) {
         StoreProcedureResponse response = repository.doLogin(username, password);
         int statusCode = response.getCode();
         String statusMessage = response.getMessage();

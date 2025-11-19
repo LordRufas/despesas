@@ -20,6 +20,8 @@ import static com.petproject.despesas.Exceptions.Exceptions.missingInputsExcepti
 @RestController
 @CrossOrigin(origins = "http://127.0.0.1:5500", allowCredentials = "true")
 public class TipoController {
+
+    @Autowired
     private Tipo tipo;
 
     @Autowired

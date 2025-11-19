@@ -8,7 +8,7 @@ import com.petproject.despesas.Model.Responses.AddTotaisResponse;
 import com.petproject.despesas.Model.Responses.DeleteTotaisResponse;
 import com.petproject.despesas.Model.Responses.TotaisByUserResponse;
 import com.petproject.despesas.Model.Responses.UpdateTotaisResponse;
-import com.petproject.despesas.Repository.TotaisRepository;
+import com.petproject.despesas.Repository.database.TotaisRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 

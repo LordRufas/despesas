@@ -1,4 +1,4 @@
-package com.petproject.despesas.Repository;
+package com.petproject.despesas.Repository.database;
 
 public enum DatabaseInputType {
     VARCHAR,

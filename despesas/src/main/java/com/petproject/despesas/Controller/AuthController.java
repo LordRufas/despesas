@@ -1,9 +1,8 @@
 package com.petproject.despesas.Controller;
 
 import com.petproject.despesas.Model.Requests.LoginRequest;
-import com.petproject.despesas.Exceptions.Exceptions;
 import com.petproject.despesas.Model.Responses.LoginResponse;
-import com.petproject.despesas.Repository.AuthRepository;
+import com.petproject.despesas.Repository.database.AuthRepository;
 import com.petproject.despesas.Services.Auth;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -18,11 +17,12 @@ import static com.petproject.despesas.Util.Utilities.*;
 @CrossOrigin(origins = "http://127.0.0.1:5500", allowCredentials = "true")
 public class AuthController implements AuthInterface{
 
+    @Autowired
     private final Auth auth;
 
     @Autowired
     public AuthController(AuthRepository repository) {
-        this.auth = new Auth(repository);
+        this.auth = new Auth(repository, excelRepository);
     }
 
     @PostMapping("/doLogin")

@@ -1,6 +1,6 @@
 package com.petproject.despesas.Dto.Generic;
 
-import com.petproject.despesas.Repository.DatabaseInputType;
+import com.petproject.despesas.Repository.database.DatabaseInputType;
 
 public class DatabaseOutput {
 

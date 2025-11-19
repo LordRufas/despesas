@@ -1,4 +1,4 @@
-package com.petproject.despesas.Repository;
+package com.petproject.despesas.Repository.database;
 
 
 import com.petproject.despesas.Dto.Generic.DatabaseInput;
@@ -7,7 +7,6 @@ import com.petproject.despesas.Dto.Generic.Row;
 import com.petproject.despesas.Dto.Generic.StoreProcedureResponse;
 import org.springframework.stereotype.Repository;
 
-import java.sql.Date;
 import java.util.ArrayList;
 
 import static com.petproject.despesas.Util.Utilities.transformStringToDate;

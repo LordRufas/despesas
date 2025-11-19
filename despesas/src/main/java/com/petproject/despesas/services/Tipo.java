@@ -1,15 +1,13 @@
 package com.petproject.despesas.Services;
 
-import com.petproject.despesas.Dto.Generic.Column;
 import com.petproject.despesas.Dto.Generic.Row;
 import com.petproject.despesas.Dto.Generic.StoreProcedureResponse;
 import com.petproject.despesas.Exceptions.Exceptions;
-import com.petproject.despesas.Model.Requests.getTipoRequest;
 import com.petproject.despesas.Model.Responses.addTipoResponse;
 import com.petproject.despesas.Model.Responses.deleteTipoResponse;
 import com.petproject.despesas.Model.Responses.getTipoResponse;
 import com.petproject.despesas.Model.Responses.updateTipoResponse;
-import com.petproject.despesas.Repository.TipoRepository;
+import com.petproject.despesas.Repository.database.TipoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 

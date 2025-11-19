@@ -8,12 +8,10 @@ import com.petproject.despesas.Model.Responses.createTransacaoResponse;
 import com.petproject.despesas.Model.Responses.deleteTransacaoResponse;
 import com.petproject.despesas.Model.Responses.getTransacaoResponse;
 import com.petproject.despesas.Model.Responses.updateTransacaoResponse;
-import com.petproject.despesas.Repository.TransacaoRepository;
+import com.petproject.despesas.Repository.database.TransacaoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.sql.Date;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;

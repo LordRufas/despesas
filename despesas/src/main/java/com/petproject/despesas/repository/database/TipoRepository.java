@@ -1,4 +1,4 @@
-package com.petproject.despesas.Repository;
+package com.petproject.despesas.Repository.database;
 
 import com.petproject.despesas.Dto.Generic.*;
 import org.springframework.stereotype.Repository;

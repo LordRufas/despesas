@@ -1,4 +1,4 @@
-package com.petproject.despesas.Repository;
+package com.petproject.despesas.Repository.database;
 
 import com.petproject.despesas.Dto.Generic.*;
 import org.springframework.beans.factory.annotation.Value;
@@ -31,19 +31,19 @@ public class BaseRepository {
 
             for(DatabaseInput input : inputParameters){
                 switch(input.getType()){
-                    case DatabaseInputType.VARCHAR:
+                    case VARCHAR:
                         cstmt.setString(index +1, input.getValue().toString());
                         index ++;
                         break;
-                    case DatabaseInputType.NUMBER:
+                    case NUMBER:
                         cstmt.setInt(index +1, Integer.parseInt(input.getValue().toString()));
                         index ++;
                         break;
-                    case DatabaseInputType.DATE:
+                    case DATE:
                         cstmt.setDate(index +1, (Date) input.getValue());
                         index ++;
                         break;
-                    case DatabaseInputType.DOUBLE:
+                    case DOUBLE:
                         cstmt.setDouble(index +1, (Double) input.getValue());
                         index ++;
                         break;
@@ -64,19 +64,19 @@ public class BaseRepository {
             if(!outputParameters.isEmpty()){
                 for(DatabaseOutput output : outputParameters){
                     switch(output.getType()){
-                        case DatabaseInputType.VARCHAR:
+                        case VARCHAR:
                             cstmt.registerOutParameter(index +1, Types.VARCHAR);
                             index ++;
                             break;
-                        case DatabaseInputType.NUMBER:
+                        case NUMBER:
                             cstmt.registerOutParameter(index +1, Types.NUMERIC);
                             index ++;
                             break;
-                        case DatabaseInputType.DOUBLE:
+                        case DOUBLE:
                             cstmt.registerOutParameter(index +1, Types.DOUBLE);
                             index ++;
                             break;
-                        case DatabaseInputType.DATE:
+                        case DATE:
                             cstmt.registerOutParameter(index +1, Types.DATE);
                             index ++;
                             break;

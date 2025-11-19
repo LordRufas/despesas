@@ -21,6 +21,7 @@ import static com.petproject.despesas.Exceptions.Exceptions.*;
 @CrossOrigin(origins = "http://127.0.0.1:5500", allowCredentials = "true")
 public class TotaisController implements TotaisInterface{
 
+    @Autowired
     private final Totais totais;
 
     @Autowired
