@@ -32,16 +32,16 @@ public class AuthController implements AuthInterface{
     public ResponseEntity<LoginResponse> doLogin(HttpServletRequest request,HttpServletResponse response,@RequestBody LoginRequest input) {
         if (input.getUsername() == null || input.getPassword() == null) {
             return ResponseEntity.badRequest()
-                    .body(new LoginResponse(missingInputsException, null));//;createJsonResponse("400", "Username or password is null"));
+                    .body(new LoginResponse(missingInputsException));
         }
 
         LoginResponse dbResponse = auth.doLogin(input.getUsername(), input.getPassword());
         if(dbResponse.getStatusCode() == 200) {
             return ResponseEntity.ok()
-                    .body(new LoginResponse(dbResponse.getStatusCode(), dbResponse.getStatusMessage(), dbResponse.getSessionId(), dbResponse.getId()));
+                    .body(new LoginResponse(dbResponse.getStatusCode(), dbResponse.getStatusMessage(), input.getUsername()));
         }
         return ResponseEntity.ok()
-                .body(new LoginResponse(dbResponse.getStatusCode(), dbResponse.getStatusMessage(), null,-1));
+                .body(new LoginResponse(dbResponse.getStatusCode(), dbResponse.getStatusMessage(),"N/A"));
 
 
     }
@@ -51,16 +51,16 @@ public class AuthController implements AuthInterface{
     public ResponseEntity<LoginResponse> createUser(HttpServletRequest request,HttpServletResponse response,@RequestBody UserRequest input) {
         if (input.getUsername() == null || input.getPassword() == null) {
             return ResponseEntity.badRequest()
-                    .body(new LoginResponse(missingInputsException, null));
+                    .body(new LoginResponse(missingInputsException));
         }
 
         LoginResponse dbResponse = auth.createUser(input.getUsername(), input.getPassword());
         if(dbResponse.getStatusCode() == 200) {
             return ResponseEntity.ok()
-                    .body(new LoginResponse(dbResponse.getStatusCode(), dbResponse.getStatusMessage(), dbResponse.getSessionId(), dbResponse.getId()));
+                    .body(new LoginResponse(dbResponse.getStatusCode(), dbResponse.getStatusMessage(), input.getUsername()));
         }
         return ResponseEntity.ok()
-                .body(new LoginResponse(dbResponse.getStatusCode(), dbResponse.getStatusMessage(), null,-1));
+                .body(new LoginResponse(dbResponse.getStatusCode(), dbResponse.getStatusMessage(),"N/A"));
 
 
     }

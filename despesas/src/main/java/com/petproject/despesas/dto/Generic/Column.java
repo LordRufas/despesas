@@ -9,7 +9,7 @@ public class Column {
     private ArrayList<String> data;
 
     public Column() {
-
+        data = new ArrayList<String>();
     }
 
     public Column(String header, String data) {

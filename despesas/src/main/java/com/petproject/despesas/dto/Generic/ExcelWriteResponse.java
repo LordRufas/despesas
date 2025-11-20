@@ -1,24 +1,24 @@
 package com.petproject.despesas.Dto.Generic;
 
-public class ExcelResponse {
+public class ExcelWriteResponse {
 
-    private String statusCode;
+    private int statusCode;
 
     private String statusMessage;
 
-    public ExcelResponse() {
+    public ExcelWriteResponse() {
     }
 
-    public ExcelResponse(String statusCode, String statusMessage) {
+    public ExcelWriteResponse(int statusCode, String statusMessage) {
         this.statusCode = statusCode;
         this.statusMessage = statusMessage;
     }
 
-    public String getStatusCode() {
+    public int getStatusCode() {
         return statusCode;
     }
 
-    public void setStatusCode(String statusCode) {
+    public void setStatusCode(int statusCode) {
         this.statusCode = statusCode;
     }
 

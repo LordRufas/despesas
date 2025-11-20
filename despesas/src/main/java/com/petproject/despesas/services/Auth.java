@@ -1,5 +1,7 @@
 package com.petproject.despesas.Services;
 
+import com.petproject.despesas.Dto.Generic.ExcelReadResponse;
+import com.petproject.despesas.Dto.Generic.ExcelWriteResponse;
 import com.petproject.despesas.Dto.Generic.StoreProcedureResponse;
 import com.petproject.despesas.Model.Responses.LoginResponse;
 import com.petproject.despesas.Repository.database.AuthRepository;
@@ -38,7 +40,19 @@ public class Auth {
     }
 
     private LoginResponse doLoginViaExcel(String username, String password) {
-        return null;
+        ExcelReadResponse response = excelRepository.doLogin(username);
+
+        if(response.getStatusCode() != 200){
+            return new LoginResponse(response.getStatusCode(), response.getStatusMessage(),"N/A");
+        }
+
+        String excelPassword = (String)response.getColumns().get(0).getData().get(0);
+
+        if(!excelPassword.equals(password)){
+            return new LoginResponse(invalidPasswordException);
+        }
+        else
+            return new LoginResponse(loginSuccessful);
     }
 
     public LoginResponse doLoginViaDB(String username, String password) {
@@ -50,18 +64,17 @@ public class Auth {
 
         if (statusCode == 200) {
             if (statusMessage.equals("No user found")) {
-                return new LoginResponse(userNotFoundException, null);
+                return new LoginResponse(userNotFoundException);
             } else {
                 if (!out_Password.equals(password)) {
-                    return new LoginResponse(invalidPasswordException, null);
+                    return new LoginResponse(invalidPasswordException);
                 } else {
-                    return new LoginResponse(response.getCode(), response.getMessage(),
-                            response.getExtraData().get(0),Integer.parseInt(response.getExtraData().get(1)) );
+                    return new LoginResponse(response.getCode(), response.getMessage(), username );
                 }
             }
 
         } else {
-            return new LoginResponse(response.getCode(),response.getMessage(), null,-1);
+            return new LoginResponse(response.getCode(),response.getMessage(),"N/A");
         }
     }
 
@@ -79,8 +92,8 @@ public class Auth {
     }
 
     private LoginResponse createUsernameViaExcel(String username, String password) {
-        excelRepository.createUser(username, password);
-        return new LoginResponse(200, "User created successfully", null,-1);
+        ExcelWriteResponse response = excelRepository.createUser(username, password);
+        return new LoginResponse(response.getStatusCode(), response.getStatusMessage(), username);
     }
 
     private LoginResponse createUsernameViaDB(String username, String password) {

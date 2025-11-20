@@ -4,35 +4,24 @@ import com.petproject.despesas.Exceptions.Exceptions;
 import com.petproject.despesas.Model.BaseResponse;
 
 public class LoginResponse extends BaseResponse {
-    private String sessionId;
+   private String username;
 
-    private int id;
-
-    public LoginResponse(int statusCode, String statusMessage, String sessionId, int id) {
+    public LoginResponse(int statusCode, String statusMessage, String username) {
         super(statusCode, statusMessage);
-        this.sessionId = sessionId;
-        this.id = id;
+        this.username = username;
     }
 
-    public LoginResponse(Exceptions exceptions, String sessionId) {
+    public LoginResponse(Exceptions exceptions) {
         super(exceptions);
-        this.sessionId = null;
-        this.id = -1;
+        this.username = "N/A";
     }
 
-    public String getSessionId() {
-        return sessionId;
+
+    public String getUsername() {
+        return username;
     }
 
-    public void setSessionId(String sessionId) {
-        this.sessionId = sessionId;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
+    public void setUsername(String username) {
+        this.username = username;
     }
 }
