@@ -78,14 +78,4 @@ public class TotaisController implements TotaisInterface{
                 .body( totais.deleteTotais(input.getId()));
 
     }
-
-
-    private boolean isSessionInvalid(HttpServletRequest request){
-        if(request.getAttribute("sessionId") == null)
-            return true;
-        else {
-            //TODO
-            return false;
-        }
-    }
 }

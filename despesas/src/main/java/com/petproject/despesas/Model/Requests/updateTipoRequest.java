@@ -3,7 +3,17 @@ package com.petproject.despesas.Model.Requests;
 public class updateTipoRequest {
 
     private int id;
-    private String nome;
+    private String oldName;
+    private String newName;
+    private String username;
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
 
     public int getId() {
         return id;
@@ -13,11 +23,19 @@ public class updateTipoRequest {
         this.id = id;
     }
 
-    public String getNome() {
-        return nome;
+    public String getOldName() {
+        return oldName;
     }
 
-    public void setNome(String nome) {
-        this.nome = nome;
+    public void setOldName(String nome) {
+        this.oldName = nome;
+    }
+
+    public String getNewName() {
+        return newName;
+    }
+
+    public void setNewName(String newName) {
+        this.newName = newName;
     }
 }

@@ -31,8 +31,11 @@ public class TipoController {
 
     @GetMapping("tipo/get")
     public ResponseEntity<getTipoResponse> getTipo(HttpServletRequest request, HttpServletResponse response, @RequestBody getTipoRequest input){
+        if(input.getUsername() == null)
+            return ResponseEntity.badRequest()
+                    .body(new getTipoResponse(missingInputsException));
         return ResponseEntity.ok()
-                .body(tipo.getTipo());
+                .body(tipo.getTipo(input.getUsername()));
     }
 
     @PostMapping("tipo/add")
@@ -41,25 +44,25 @@ public class TipoController {
             return ResponseEntity.badRequest()
                     .body(new addTipoResponse(missingInputsException));
         return ResponseEntity.ok()
-                .body(tipo.addTipo(input.getNome()));
+                .body(tipo.addTipo(input.getUsername(), input.getNome()));
     }
 
     @PostMapping("tipo/update")
     public ResponseEntity<updateTipoResponse> updateTipo(HttpServletRequest request, HttpServletResponse response, @RequestBody updateTipoRequest input){
-        if(input.getNome() == null || input.getId() == 0)
+        if(input.getOldName() == null || input.getNewName() == null)
             return ResponseEntity.badRequest()
                     .body(new updateTipoResponse(missingInputsException));
         return ResponseEntity.ok()
-                .body(tipo.updateTipo(input.getId(), input.getNome()));
+                .body(tipo.updateTipo(input.getUsername(),input.getId(), input.getOldName(), input.getNewName()));
     }
 
     @PostMapping("tipo/delete")
     public ResponseEntity<deleteTipoResponse> deleteTipo(HttpServletRequest request, HttpServletResponse response, @RequestBody deleteTipoRequest input){
-        if(input.getId() == 0)
+        if(input.getNome() == null)
             return ResponseEntity.badRequest()
                     .body(new deleteTipoResponse(missingInputsException));
         return ResponseEntity.ok()
-                .body(tipo.deleteTipo(input.getId()));
+                .body(tipo.deleteTipo(input.getId(),input.getUsername(),input.getNome()));
     }
 
 

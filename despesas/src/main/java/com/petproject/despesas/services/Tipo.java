@@ -1,14 +1,15 @@
 package com.petproject.despesas.Services;
 
-import com.petproject.despesas.Dto.Generic.Row;
-import com.petproject.despesas.Dto.Generic.StoreProcedureResponse;
+import com.petproject.despesas.Dto.Generic.*;
 import com.petproject.despesas.Exceptions.Exceptions;
 import com.petproject.despesas.Model.Responses.addTipoResponse;
 import com.petproject.despesas.Model.Responses.deleteTipoResponse;
 import com.petproject.despesas.Model.Responses.getTipoResponse;
 import com.petproject.despesas.Model.Responses.updateTipoResponse;
 import com.petproject.despesas.Repository.database.TipoRepository;
+import com.petproject.despesas.Repository.excel.ExcelRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -18,14 +19,41 @@ import static com.petproject.despesas.Exceptions.Exceptions.*;
 @Component
 public class Tipo {
 
+    @Value("${app.feature.enabledExcel}")
+    private boolean enabledExcel;
+
     private TipoRepository repository;
 
+    private ExcelRepository excelRepository;
+
     @Autowired
-    public Tipo(TipoRepository repository) {
+    public Tipo(TipoRepository repository, ExcelRepository excelRepository) {
+        this.excelRepository = excelRepository;
         this.repository = repository;
     }
 
-    public getTipoResponse getTipo() {
+    public getTipoResponse getTipo(String username) {
+        if(enabledExcel)
+            return getTipoViaExcel(username);
+        else
+            return getTipoViaDb();
+    }
+    public getTipoResponse getTipoViaExcel(String username) {
+        ExcelReadResponse response = excelRepository.getTipo(username);
+        ArrayList<com.petproject.despesas.Dto.Tipo> tipos = new ArrayList<>();
+        if(response.getColumns().isEmpty())
+            return new getTipoResponse(200, "Success", tipos);
+
+        for(String data : response.getColumns().getFirst().getData()){
+            com.petproject.despesas.Dto.Tipo tipo = new com.petproject.despesas.Dto.Tipo();
+            tipo.setId(-1);
+            tipo.setNome(data);
+            tipos.add(tipo);
+        }
+        return new getTipoResponse(200, "Success", tipos);
+    }
+
+    public getTipoResponse getTipoViaDb() {
         ArrayList<Row> result = repository.getTipo();
         ArrayList<com.petproject.despesas.Dto.Tipo> tipos = new ArrayList<>();
         for(Row r: result){
@@ -43,7 +71,24 @@ public class Tipo {
         return new getTipoResponse(200, "Success", tipos);
     }
 
-    public addTipoResponse addTipo(String nome) {
+    public addTipoResponse addTipo(String username,String nome) {
+        if(enabledExcel)
+            return addTipoViaExcel(username, nome);
+        else
+            return addTipoViaDb(nome);
+
+    }
+    public addTipoResponse addTipoViaExcel(String username, String nome) {
+        ExcelWriteResponse response = excelRepository.addTipoViaExcel(username, nome);
+        if(response.getStatusCode() == 200 && response.getStatusMessage() == "Success"){
+            return new addTipoResponse(tipoAddedSuccessfully);
+
+        }
+        return new addTipoResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
+
+    }
+
+    public addTipoResponse addTipoViaDb(String nome) {
         StoreProcedureResponse response = repository.addTipo(nome);
         if(response.getCode() == 200 && response.getMessage() == "Success"){
             return new addTipoResponse(tipoAddedSuccessfully);
@@ -52,7 +97,25 @@ public class Tipo {
         return new addTipoResponse(new Exceptions(response.getCode(), response.getMessage()));
     }
 
-    public updateTipoResponse updateTipo(int id, String nome) {
+    public updateTipoResponse updateTipo(String username,int id, String oldName, String newName)  {
+        if(enabledExcel)
+            return updateTipoViaExcel(username,oldName, newName);
+        else
+            return updateTipoViaDb(id,newName);
+
+    }
+
+    public updateTipoResponse updateTipoViaExcel(String username, String oldName, String newName)  {
+        ExcelWriteResponse response = excelRepository.updateTipoViaExcel(username, oldName, newName);
+        if(response.getStatusCode() == 200 && response.getStatusMessage() == "Success"){
+            return new updateTipoResponse(tipoUpdateSuccessfully);
+
+        }
+        return new updateTipoResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
+
+    }
+
+    public updateTipoResponse updateTipoViaDb(int id, String nome) {
         StoreProcedureResponse response = repository.updateTipo(id, nome);
         if(response.getCode() == 200 && response.getMessage() == "Success"){
             return new updateTipoResponse(tipoUpdateSuccessfully);
@@ -62,7 +125,24 @@ public class Tipo {
 
     }
 
-    public deleteTipoResponse deleteTipo(int id) {
+    public deleteTipoResponse deleteTipo(int id,String username, String nome) {
+        if(enabledExcel)
+            return deleteTipoViaExcel(username, nome);
+        else
+            return deleteTipoViaDb(id);
+    }
+
+    public deleteTipoResponse deleteTipoViaExcel(String username, String nome) {
+        ExcelWriteResponse response = excelRepository.deleteTipoViaExcel(username, nome);
+        if(response.getStatusCode() == 200 && response.getStatusMessage() == "Success"){
+            return new deleteTipoResponse(tipoDeletedSuccessfully);
+
+        }
+        return new deleteTipoResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
+
+    }
+
+    public deleteTipoResponse deleteTipoViaDb(int id) {
         StoreProcedureResponse response = repository.deleteTipo(id);
         if(response.getCode() == 200 && response.getMessage() == "Success"){
             return new deleteTipoResponse(tipoDeletedSuccessfully);

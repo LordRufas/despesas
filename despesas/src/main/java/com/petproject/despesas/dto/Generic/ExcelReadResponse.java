@@ -14,6 +14,8 @@ public class ExcelReadResponse extends ExcelWriteResponse{
 
     public ExcelReadResponse(int statusCode, String statusMessage) {
         super(statusCode, statusMessage);
+        columns = new ArrayList<>();
+        rows = new ArrayList<>();
     }
 
     public ExcelReadResponse(int statusCode, String statusMessage, ArrayList<Column> columns,  ArrayList<Row> rows) {
