@@ -11,7 +11,11 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.lang.reflect.Array;
 import java.util.ArrayList;
+import java.util.List;
+
+import static com.petproject.despesas.Util.Utilities.ConvertResponseToRows;
 
 @Component
 public class ExcelRepository {
@@ -20,14 +24,33 @@ public class ExcelRepository {
     private final String excelPath = "src/main/resources/excelFiles/";
 
 
+    /*
+    * Checks if there are already a file with the received username
+    * @params  username of the user
+    * @returns true/false
+    * @exceptions n/a
+    *
+    * */
     private boolean doesTheFileExist(String name){
         String path = "src/main/resources/excelFiles/" + name + ".xlsx";
         File file = new File(path);
         return file.exists();
     }
 
-    private String addToExcelFile(String fileName, String sheetName, String columnName, String data){
-        String filePath = excelPath+fileName;
+
+
+    /*
+     * Adds data to a cell in an Excel file
+     * @params username to which the data is being added
+     * @params sheetName to which the data is being added
+     * @params columnName list of columns to which the data is being added
+     * @params list of data to be added
+     * @returns a string with success if ok or the error
+     * @exceptions IOException if the file doesn't exist
+     *
+     * */
+    private String addToExcelFile(String username, String sheetName, ArrayList<String> columnNames, ArrayList<Object> data){
+        String filePath = excelPath+username+".xlsx";
         try{
              FileInputStream fis = new FileInputStream(new File(filePath));
              Workbook workbook = new XSSFWorkbook(fis);
@@ -37,28 +60,41 @@ public class ExcelRepository {
                 return "Sheet not found!";
             }
 
-            int lastRowNum = sheet.getLastRowNum();
             int targetColumn = -1;
+            Row row = sheet.createRow(sheet.getLastRowNum()+1);
 
-            for (int i = 0; i <= lastRowNum; i++) {
-                Row row = sheet.getRow(i);
-                for(int j =0 ; j< row.getLastCellNum(); j++){
-                    if(columnName.equals(row.getCell(j).getStringCellValue())){
+            for(int i = 0; i< columnNames.size(); i++){
+
+                String columnName = columnNames.get(i);
+                Row headerRow = sheet.getRow(0);
+
+                for(int j =0 ; j< headerRow.getLastCellNum(); j++){
+                    if(columnName.equals(headerRow.getCell(j).getStringCellValue())){
                         targetColumn = j;
                         break;
                     }
                 }
 
+                if (targetColumn == -1) {
+                    return "Column name not found!";
+                }
+
+
+
+                Cell cell = row.createCell(targetColumn);
+                if (data.get(i) instanceof String ) {
+                    cell.setCellValue((String)data.get(i));
+                } else if (data.get(i) instanceof Integer) {
+                    cell.setCellValue((Integer)data.get(i));
+                } else if (data.get(i) instanceof Double ) {
+                    cell.setCellValue((Double)data.get(i));
+                } else {
+                    System.out.println("Unknown type");
+                }
+
+
+
             }
-
-            if (targetColumn == -1) {
-                return "Column name not found!";
-            }
-
-            Row row = sheet.createRow(sheet.getLastRowNum()+1);
-            Cell cell = row.createCell(targetColumn);
-            cell.setCellValue(data);
-
             // Save changes
             try (FileOutputStream fos = new FileOutputStream(filePath)) {
                 workbook.write(fos);
@@ -72,8 +108,17 @@ public class ExcelRepository {
         }
     }
 
-    private Column ReadFromFile(String fileName, String sheetName, String columnName){
-        String filePath = excelPath+fileName;
+    /*
+     * Reads data from an Excel file
+     * @params username to which the data is being read
+     * @params sheetName to which the data is being read
+     * @params columnName to which the data is being read
+     * @returns a Column with the header and an arraylist of the data
+     * @exceptions IOException if the file doesn't exist
+     *
+     * */
+    private Column ReadFromFile(String username, String sheetName, String columnName){
+        String filePath = excelPath + username + ".xlsx";
         try{
             FileInputStream fis = new FileInputStream(new File(filePath));
             Workbook workbook = new XSSFWorkbook(fis);
@@ -108,24 +153,26 @@ public class ExcelRepository {
                 Cell cell = row.getCell(targetColumn);
                 if(cell != null && cell.getCellType() == CellType.BLANK)
                     break;
-
-                switch (cell.getCellType()) {
-                    case STRING:
-                        column.addData(cell.getStringCellValue());
-                        break;
-                    case NUMERIC:
-                        column.addData(String.valueOf(cell.getNumericCellValue()));
-                        break;
-                    case BOOLEAN:
-                        column.addData(String.valueOf(cell.getBooleanCellValue()));
-                        break;
-                    default:
-                        System.out.println("Cell type not supported on ReadFromFile");
+                else if(cell != null) {
+                    switch (cell.getCellType()) {
+                        case STRING:
+                            column.addData(cell.getStringCellValue());
+                            break;
+                        case NUMERIC:
+                            column.addData(String.valueOf(cell.getNumericCellValue()));
+                            break;
+                        case BOOLEAN:
+                            column.addData(String.valueOf(cell.getBooleanCellValue()));
+                            break;
+                        default:
+                            System.out.println("Cell type not supported on ReadFromFile");
+                    }
                 }
             }
 
-           workbook.close();
+            workbook.close();
             fis.close();
+
             return column;
         } catch (IOException e) {
             System.out.println( "ERROR on ReadFromFile: "+  e.toString());
@@ -133,9 +180,140 @@ public class ExcelRepository {
         }
     }
 
-    private String updateExcelFile(String fileName, String sheetName, String columnName, String oldData, String newData) {
-        String filePath = excelPath+fileName;
-        try{
+
+    /*
+     * updates data on an Excel file, using um row as a search index to update another row
+     * @params username to which the data is being updated
+     * @params sheetName to which the data is being updated
+     * @params rowToUpdate is the index to get the y axis
+     * @params indexRow is the index to get the x axis
+     * @params oldData to be replaced
+     * @params newData to which replace
+     * @returns a string with success if ok or the error
+     * @exceptions IOException if the file doesn't exist
+     *
+     * */
+    private String updateRowBasedOnOtherRow(String username, String sheetName, String columnToUpdate, String indexColumn, String searchParam, Object newData) {
+        String filePath = excelPath + username + ".xlsx";
+        try {
+            FileInputStream fis = new FileInputStream(new File(filePath));
+            Workbook workbook = new XSSFWorkbook(fis);
+
+            Sheet sheet = workbook.getSheet(sheetName);
+
+            int targetColumnToUpdate = -1;
+            int targetColumnForIndex = -1;
+
+
+            Row row = sheet.getRow(0);
+
+            for (int i = 0; i < row.getLastCellNum(); i++) {
+                Cell cell = row.getCell(i);
+
+                switch (cell.getCellType()) {
+                    case STRING:
+                        if (cell.getStringCellValue().equals(indexColumn))
+                            targetColumnForIndex = i;
+                        else if (cell.getStringCellValue().equals(columnToUpdate))
+                            targetColumnToUpdate = i;
+
+                        break;
+                    case NUMERIC:
+                        if (cell.getNumericCellValue() == Integer.parseInt(indexColumn))
+                            targetColumnForIndex = i;
+                        else if (cell.getNumericCellValue() == Integer.parseInt(columnToUpdate))
+                            targetColumnToUpdate = i;
+                        break;
+                    case BOOLEAN:
+                        if (cell.getBooleanCellValue() == Boolean.parseBoolean(indexColumn))
+                            targetColumnForIndex = i;
+                        else if (cell.getBooleanCellValue() == Boolean.parseBoolean(columnToUpdate))
+                            targetColumnToUpdate = i;
+                        break;
+                    default:
+                        System.out.println("Cell type not supported on UpdateFile");
+                }
+
+            }
+
+            if (targetColumnForIndex == -1) {
+                System.out.println("targetColumnForIndex name not found!");
+                return "targetColumnForIndex name not found!";
+            }
+
+            if (targetColumnToUpdate == -1) {
+                System.out.println("targetColumnToUpdate name not found!");
+                return "targetColumnToUpdate name not found!";
+            }
+
+            int targetRow = -1;
+
+
+            for (int i = 0; i <= sheet.getLastRowNum(); i++) {
+                row = sheet.getRow(i);
+
+                if (getCellValue(row.getCell(targetColumnForIndex)).equals(searchParam)) {
+                    targetRow = i;
+                    break;
+                }
+            }
+
+
+            if (targetRow == -1) {
+                System.out.println("targetRow name not found!");
+                return "targetRow name not found!";
+            }
+
+            row = sheet.getRow(targetRow);
+            Cell cell = row.getCell(targetColumnToUpdate);
+
+            switch (cell.getCellType()) {
+                case STRING:
+                    cell.setCellValue((String) newData);
+                    break;
+                case NUMERIC:
+                    if (newData instanceof Integer)
+                        cell.setCellValue((Integer)newData);
+
+                    else if (newData instanceof Double )
+                       cell.setCellValue((Double)newData);
+
+                    break;
+                case BOOLEAN:
+                    cell.setCellValue(Boolean.parseBoolean((String) newData));
+                    break;
+                default:
+                    System.out.println("Cell type not supported on UpdateFile");
+            }
+
+
+            workbook.write(new FileOutputStream(filePath));
+            workbook.close();
+            fis.close();
+
+            return "Sucess";
+
+        } catch (IOException e) {
+            System.out.println("ERROR on UpdateFile: " + e.toString());
+            return null;
+        }
+    }
+
+
+    /*
+     * updates data on an Excel file
+     * @params username to which the data is being updated
+     * @params sheetName to which the data is being updated
+     * @params columnName to which the data is being updated
+     * @params oldData to be replaced
+     * @params newData to which replace
+     * @returns a string with success if ok or the error
+     * @exceptions IOException if the file doesn't exist
+     *
+     * */
+    private String updateExcelFile(String username, String sheetName, String columnName, Object oldData, Object newData) {
+        String filePath = excelPath + username + ".xlsx";
+        try {
             FileInputStream fis = new FileInputStream(new File(filePath));
             Workbook workbook = new XSSFWorkbook(fis);
 
@@ -148,8 +326,11 @@ public class ExcelRepository {
 
             Row row = sheet.getRow(0);
 
-            for(int j =0 ; j< row.getLastCellNum(); j++){
-                if(columnName.equals(row.getCell(j).getStringCellValue())){
+            boolean found = false;
+
+
+            for (int j = 0; j <= row.getLastCellNum(); j++) {
+                if (columnName.equals(row.getCell(j).getStringCellValue())) {
                     targetColumn = j;
                     column.setHeader(row.getCell(j).getStringCellValue());
                     break;
@@ -157,14 +338,13 @@ public class ExcelRepository {
             }
 
             if (targetColumn == -1) {
-                System.out.println( "Column name not found!");
+                System.out.println("Column name not found!");
                 return "Column name not found!";
             }
 
 
             int lastRowNum = sheet.getLastRowNum();
-            
-            boolean found = false;
+
 
             for (int i = 1; i <= lastRowNum; i++) {
                 row = sheet.getRow(i);
@@ -172,49 +352,59 @@ public class ExcelRepository {
 
                 switch (cell.getCellType()) {
                     case STRING:
-                        if(cell.getStringCellValue().equals(oldData)) {
-                            cell.setCellValue(newData);
+                        if (cell.getStringCellValue().equals(oldData)) {
+                            cell.setCellValue((String) newData);
                             found = true;
                         }
                         break;
                     case NUMERIC:
-                        if(cell.getNumericCellValue() == Integer.parseInt(oldData)) {
-                            cell.setCellValue(newData);
+                        if (cell.getNumericCellValue() == Integer.parseInt((String) oldData)) {
+                            cell.setCellValue(Integer.parseInt((String) newData));
                             found = true;
                         }
                         break;
                     case BOOLEAN:
-                        if(cell.getBooleanCellValue() == Boolean.parseBoolean(oldData)) {
-                            cell.setCellValue(newData);
+                        if (cell.getBooleanCellValue() == Boolean.parseBoolean((String) oldData)) {
+                            cell.setCellValue(Boolean.parseBoolean((String) newData));
                             found = true;
                         }
                         break;
                     default:
                         System.out.println("Cell type not supported on UpdateFile");
                 }
-                if(found)
+                if (found)
                     break;
             }
 
 
-
-            workbook.write(new FileOutputStream(excelPath+fileName));
+            workbook.write(new FileOutputStream(filePath));
             workbook.close();
             fis.close();
 
 
-            if(found)
+            if (found)
                 return "Success";
-            else 
+            else
                 return "Data not found";
         } catch (IOException e) {
-            System.out.println( "ERROR on UpdateFile: "+  e.toString());
+            System.out.println("ERROR on UpdateFile: " + e.toString());
             return null;
         }
     }
 
-    private String deleteFromExcelFile(String fileName, String sheetName, String columnName, String data) {
-        String filePath = excelPath+fileName;
+    /*
+     * deletes data on an Excel file
+     * @params username to which the data is being deleted
+     * @params sheetName to which the data is being deleted
+     * @params columnName to which the data is being deleted
+     * @params data to be deleted
+     * @returns a string with success if ok or the error
+     * @exceptions IOException if the file doesn't exist
+     *
+     * */
+
+    private String deleteFromExcelFile(String username, String sheetName, String columnName, String data) {
+        String filePath = excelPath + username + ".xlsx";
         try{
             FileInputStream fis = new FileInputStream(new File(filePath));
             Workbook workbook = new XSSFWorkbook(fis);
@@ -275,14 +465,17 @@ public class ExcelRepository {
                     default:
                         System.out.println("Cell type not supported on deleteFromFile");
                 }
-                if(found)
+                if(found) {
+                    for(int j = 0 ; j< row.getLastCellNum(); j++)
+                        row.getCell(j).setBlank();
                     break;
+                }
             }
 
             String response;
             if(found) {
-                reorganizeColumn(targetColumn, targetRow, sheet);
-                workbook.write(new FileOutputStream(excelPath+fileName));
+                reorganizeColumn(targetRow, sheet);
+                workbook.write(new FileOutputStream(filePath));
                 response =  "Success";
             }
             else
@@ -296,43 +489,62 @@ public class ExcelRepository {
         }
     }
 
+    /*
+     * Reorganizes a column on a excel file to avoid holes in the column, should be called when a deletion happens
+     * @params targetColumn the number of the column where the data was deleted and to be reorganized
+     * @params targetRow the number of the row where the data was deleted
+     * @params sheet the sheet where the data was deleted
+     * @returns N/A
+     * @exceptions N/A
+     * @see deleteFromExcelFile
+     *
+     * */
+    private void reorganizeColumn(int targetRow, Sheet sheet) {
+        for (int i = targetRow; i <= sheet.getLastRowNum(); i++) {
+            Row currentRow = sheet.getRow(i);
+            for (int j = 0; j <= currentRow.getLastCellNum(); j++) {
 
-    private void reorganizeColumn(int targetColumn, int targetRow, Sheet sheet) {
-        for(int i = targetRow ;i <= sheet.getLastRowNum(); i++) {
-            Cell currentCell = sheet.getRow(i).getCell(targetColumn);
-            if(i == sheet.getLastRowNum()){
-                System.out.println("currentCell setting blank" + currentCell.toString());
-                currentCell.setBlank();
-                break;
-            }
-            else if(sheet.getRow(i+1).getCell(targetColumn) != null && sheet.getRow(i+1).getCell(targetColumn).getCellType() != CellType.BLANK){
-                Cell nextCell = sheet.getRow(i+1).getCell(targetColumn);
 
-                System.out.println("Iterator " + i);
-                System.out.println("nextCell " + nextCell.toString());
-                System.out.println("currentCell " + currentCell.toString());
-                switch (nextCell.getCellType()) {
-                    case STRING:
-                        currentCell.setCellValue(nextCell.getStringCellValue());
-                        break;
-                    case NUMERIC:
-                        currentCell.setCellValue(nextCell.getNumericCellValue());
-                        break;
-                    case BOOLEAN:
-                        currentCell.setCellValue(nextCell.getBooleanCellValue());
-                        break;
-                    default:
-                        System.out.println("Cell type not supported on reorganizeColumn");
+                Cell currentCell = currentRow.getCell(j);
+                if (i == sheet.getLastRowNum()) {
+                    currentCell.setBlank();
+                    break;
+                } else if (sheet.getRow(i + 1).getCell(j) != null && sheet.getRow(i + 1).getCell(j).getCellType() != CellType.BLANK) {
+                    Cell nextCell = sheet.getRow(i + 1).getCell(j);
+
+                    switch (nextCell.getCellType()) {
+                        case STRING:
+                            currentCell.setCellValue(nextCell.getStringCellValue());
+                            break;
+                        case NUMERIC:
+                            currentCell.setCellValue(nextCell.getNumericCellValue());
+                            break;
+                        case BOOLEAN:
+                            currentCell.setCellValue(nextCell.getBooleanCellValue());
+                            break;
+                        default:
+                            System.out.println("Cell type not supported on reorganizeColumn");
+                    }
+                } else {
+                    System.out.println("Else");
                 }
             }
-            else {
-                System.out.println("Else");
-            }
         }
+        sheet.removeRow(sheet.getRow(sheet.getLastRowNum()));
     }
 
-    private boolean checkIfExists(String fileName, String sheetName, String columnName, String data){
-        String filePath = excelPath+fileName;
+    /*
+     * Checks if data exists on an Excel file
+     * @params username to which the data is being checked
+     * @params sheetName to which the data is being checked
+     * @params columnName to which the data is being checked
+     * @params data to be checked
+     * @returns true/false if the data exists
+     * @exceptions IOException if the file doesn't exist
+     *
+     * */
+    private boolean checkIfExists(String username, String sheetName, String columnName, String data){
+        String filePath = excelPath + username + ".xlsx";
         try{
             FileInputStream fis = new FileInputStream(new File(filePath));
             Workbook workbook = new XSSFWorkbook(fis);
@@ -368,6 +580,7 @@ public class ExcelRepository {
                 row = sheet.getRow(i);
                 Cell cell = row.getCell(targetColumn);
 
+
                 switch (cell.getCellType()) {
                     case STRING:
                         if(cell.getStringCellValue().equals(data))
@@ -390,7 +603,7 @@ public class ExcelRepository {
 
 
 
-            workbook.write(new FileOutputStream(excelPath+fileName));
+            workbook.write(new FileOutputStream(filePath));
             workbook.close();
             fis.close();
 
@@ -401,6 +614,19 @@ public class ExcelRepository {
             System.out.println( "ERROR on checkIfFileExists: "+  e.toString());
             return false;
         }
+    }
+
+    private String getCellValue(Cell cell){
+        if (cell == null) return "";
+
+        return switch (cell.getCellType()) {
+            case STRING  -> cell.getStringCellValue();
+            case NUMERIC -> String.valueOf(cell.getNumericCellValue());
+            case BOOLEAN -> String.valueOf(cell.getBooleanCellValue());
+            case FORMULA -> cell.getCellFormula();
+            case BLANK   -> "";
+            default      -> "";
+        };
     }
 
     public ExcelWriteResponse createUser(String username, String password) {
@@ -422,13 +648,14 @@ public class ExcelRepository {
             templateFile.close();
 
             //add fields to the new file
-            String createUsername = addToExcelFile(username+".xlsx", "Utilizador", "Utilizador",username);
-            String createPassword = addToExcelFile(username+".xlsx", "Utilizador", "Password",password);
+            ArrayList<String> columnNames = new ArrayList<>(List.of("Utilizador", "Password"));
+            ArrayList<Object> data = new ArrayList<>(List.of(username, password));
+            String response = addToExcelFile(username, "Utilizador", columnNames,data);
 
-            if(createUsername.equals("Success") && createPassword.equals("Success")){
+            if(response.equals("Success")){
                 return new ExcelWriteResponse(200, "User created successfully");
             }
-            return new ExcelWriteResponse(500, "User creation failed: "+ createUsername + " | " + createPassword );
+            return new ExcelWriteResponse(500, "User creation failed: "+ response);
         } catch (Exception e) {
             return new ExcelWriteResponse(200,"ERROR on createUser: "+  e.toString());
 
@@ -440,7 +667,7 @@ public class ExcelRepository {
         try {
             if(doesTheFileExist(username) == false)
                 return new ExcelReadResponse(404, "User not found");
-            Column column = ReadFromFile(username + ".xlsx", "Utilizador", "Password");
+            Column column = ReadFromFile(username, "Utilizador", "Password");
             ArrayList<Column> columns = new ArrayList<>();
 
             columns.add(column);
@@ -456,53 +683,139 @@ public class ExcelRepository {
         try {
             if(!doesTheFileExist(username))
                 return new ExcelReadResponse(404, "User not found");
-            Column column = ReadFromFile(username + ".xlsx", "Tipo", "Nome");
+            Column column = ReadFromFile(username, "Tipo", "Nome");
             ArrayList<Column> columns = new ArrayList<>();
 
             columns.add(column);
-            return new ExcelReadResponse(200, "Login read successfully", columns, new ArrayList<>());
+            return new ExcelReadResponse(200, "SUCESS", columns, new ArrayList<>());
         }catch (Exception e){
             return new ExcelReadResponse(500, "ERROR on getTipo: "+  e.toString());
         }
     }
 
-    public ExcelWriteResponse addTipoViaExcel(String username, String data) {
+    public ExcelWriteResponse addTipo(String username, String dataToAdd) {
         try {
             if (!doesTheFileExist(username))
                 return new ExcelWriteResponse(404, "User not found");
 
-            if(checkIfExists(username+".xlsx","Tipo","Nome", data))
+            if(checkIfExists(username,"Tipo","Nome", dataToAdd))
                 return new ExcelWriteResponse(200, "field already exists");
 
-            String response = addToExcelFile(username+".xlsx","Tipo","Nome", data);
+            ArrayList<String> columnNames = new ArrayList<>(List.of("Nome"));
+            ArrayList<Object> data = new ArrayList<>(List.of(dataToAdd));
+
+
+            String response = addToExcelFile(username,"Tipo",columnNames, data);
             return new ExcelWriteResponse(200, response);
         }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on addTipoViaExcel: "+  e.toString());
+            return new ExcelWriteResponse(500, "ERROR on addTipo: "+  e.toString());
         }
     }
 
-    public ExcelWriteResponse updateTipoViaExcel(String username, String oldData, String newData) {
+    public ExcelWriteResponse updateTipo(String username, String oldData, String newData) {
         try {
             if (!doesTheFileExist(username))
                 return new ExcelWriteResponse(404, "User not found");
 
-            String response = updateExcelFile(username+".xlsx","Tipo","Nome", oldData, newData);
+
+            String response = updateExcelFile(username,"Tipo","Nome", oldData, newData);
             return new ExcelWriteResponse(200, response);
         }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on updateTipoViaExcel: "+  e.toString());
+            return new ExcelWriteResponse(500, "ERROR on updateTipo: "+  e.toString());
         }
     }
 
-    public ExcelWriteResponse deleteTipoViaExcel(String username, String data) {
+    public ExcelWriteResponse deleteTipo(String username, String data) {
         try {
             if (!doesTheFileExist(username))
                 return new ExcelWriteResponse(404, "User not found");
-            else if(!checkIfExists(username+".xlsx","Tipo","Nome", data))
+            else if(!checkIfExists(username,"Tipo","Nome", data))
                 return new ExcelWriteResponse(200, "field does not exist");
             else
-                return new ExcelWriteResponse(200, deleteFromExcelFile(username+".xlsx","Tipo","Nome", data));
+                return new ExcelWriteResponse(200, deleteFromExcelFile(username,"Tipo","Nome", data));
         }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on deleteTipoViaExcel: "+  e.toString());
+            return new ExcelWriteResponse(500, "ERROR on deleteTipo: "+  e.toString());
         }
     }
+
+    public ExcelReadResponse getTotais(String username) {
+        try {
+            if(!doesTheFileExist(username))
+                return new ExcelReadResponse(404, "User not found");
+
+            Column nameColumn = ReadFromFile(username, "Totais", "Nome");
+            Column valorColumn = ReadFromFile(username, "Totais", "Valor");
+
+            ArrayList<Column> columns = new ArrayList<>();
+
+            columns.add(nameColumn);
+            columns.add(valorColumn);
+
+            ArrayList<com.petproject.despesas.Dto.Generic.Row> rows = ConvertResponseToRows(columns);
+            return new ExcelReadResponse(200, "SUCESS", columns, rows);
+        }catch (Exception e){
+            return new ExcelReadResponse(500, "ERROR on getTipo: "+  e.toString());
+        }
+    }
+
+    public ExcelWriteResponse addTotais(String username, String nome, Double valor) {
+        try {
+            if (!doesTheFileExist(username))
+                return new ExcelWriteResponse(404, "User not found");
+
+            if(checkIfExists(username,"Totais","Nome", nome))
+                return new ExcelWriteResponse(200, "field already exists");
+
+            ArrayList<String> columnNames = new ArrayList<>(List.of("Nome", "Valor"));
+            ArrayList<Object> data = new ArrayList<>(List.of(nome, valor));
+
+
+            String response = addToExcelFile(username,"Totais",columnNames, data);
+
+            return new ExcelWriteResponse(200, response);
+        }catch (Exception e){
+            return new ExcelWriteResponse(500, "ERROR on addTipo: "+  e.toString());
+        }
+    }
+
+    public ExcelWriteResponse updateValorTotais(String username, String name, Double valor) {
+        try {
+            if (!doesTheFileExist(username))
+                return new ExcelWriteResponse(404, "User not found");
+
+
+            String response = updateRowBasedOnOtherRow(username,"Totais","Valor", "Nome",name, valor);
+            return new ExcelWriteResponse(200, response);
+        }catch (Exception e){
+            return new ExcelWriteResponse(500, "ERROR on updateTipo: "+  e.toString());
+        }
+    }
+
+    public ExcelWriteResponse updateNomeTotais(String username, String oldName, String newName) {
+        try {
+            if (!doesTheFileExist(username))
+                return new ExcelWriteResponse(404, "User not found");
+
+            String response = updateExcelFile(username,"Totais","Nome", oldName, newName);
+
+            return new ExcelWriteResponse(200, response);
+        }catch (Exception e){
+            return new ExcelWriteResponse(500, "ERROR on updateTipo: "+  e.toString());
+        }
+    }
+
+    public ExcelWriteResponse deleteTotais(String username, String name) {
+        try {
+            if (!doesTheFileExist(username))
+                return new ExcelWriteResponse(404, "User not found");
+
+
+            String response = deleteFromExcelFile(username,"Totais","Nome", name);
+            return new ExcelWriteResponse(200, response);
+        }catch (Exception e){
+            return new ExcelWriteResponse(500, "ERROR on updateTipo: "+  e.toString());
+        }
+    }
+
+
 }

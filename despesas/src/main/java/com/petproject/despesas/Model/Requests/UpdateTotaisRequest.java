@@ -6,9 +6,13 @@ public class UpdateTotaisRequest extends BaseRequest {
 
     private int id;
 
-    private String nome;
+    private String oldNome;
+
+    private String newNome;
 
     private double valor;
+
+    private String username;
 
     public int getId() {
         return id;
@@ -18,12 +22,12 @@ public class UpdateTotaisRequest extends BaseRequest {
         this.id = id;
     }
 
-    public String getNome() {
-        return nome;
+    public String getOldNome() {
+        return oldNome;
     }
 
     public void setName(String nome) {
-        this.nome = nome;
+        this.oldNome = nome;
     }
 
     public double getValor() {
@@ -32,5 +36,25 @@ public class UpdateTotaisRequest extends BaseRequest {
 
     public void setValor(double valor) {
         this.valor = valor;
+    }
+
+    public void setOldNome(String oldNome) {
+        this.oldNome = oldNome;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getNewNome() {
+        return newNome;
+    }
+
+    public void setNewNome(String newNome) {
+        this.newNome = newNome;
     }
 }

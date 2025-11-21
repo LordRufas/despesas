@@ -57,8 +57,8 @@ public class Auth {
 
     public LoginResponse doLoginViaDB(String username, String password) {
         StoreProcedureResponse response = repository.doLogin(username, password);
-        int statusCode = response.getCode();
-        String statusMessage = response.getMessage();
+        int statusCode = response.getStatusCode();
+        String statusMessage = response.getStatusMessage();
         String out_Password = response.getExtraData().get(0);
         int id = Integer.parseInt(response.getExtraData().get(1));
 
@@ -69,12 +69,12 @@ public class Auth {
                 if (!out_Password.equals(password)) {
                     return new LoginResponse(invalidPasswordException);
                 } else {
-                    return new LoginResponse(response.getCode(), response.getMessage(), username );
+                    return new LoginResponse(response.getStatusCode(), response.getStatusMessage(), username );
                 }
             }
 
         } else {
-            return new LoginResponse(response.getCode(),response.getMessage(),"N/A");
+            return new LoginResponse(response.getStatusCode(),response.getStatusMessage(),"N/A");
         }
     }
 

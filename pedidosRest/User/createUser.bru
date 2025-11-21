@@ -5,11 +5,16 @@ meta {
 }
 
 post {
-  url: http://localhost:8080/doLogin
-  body: none
+  url: http://localhost:8080/createUser
+  body: json
   auth: inherit
+}
+
+body:json {
+  {"username":"testeUser", "password": "pass"}
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

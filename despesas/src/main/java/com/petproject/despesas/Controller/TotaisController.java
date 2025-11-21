@@ -37,12 +37,9 @@ public class TotaisController implements TotaisInterface{
             return ResponseEntity.ok()
                     .body(new TotaisByUserResponse(invalidSession));
 */
-        if(input.getUser_id() == 0)
-            return ResponseEntity.badRequest()
-                    .body(new TotaisByUserResponse(missingInputsException));
 
         return ResponseEntity.ok()
-                    .body( totais.getTotaisByUser(input.getUser_id()));
+                    .body( totais.getTotaisByUser(input.getId(), input.getUsername()));
     }
 
     @PostMapping("/totais/addTotais")
@@ -56,15 +53,26 @@ public class TotaisController implements TotaisInterface{
                 .body( totais.addTotais(input.getUsername(), input.getNome(), input.getValor()));
     }
 
-    @PostMapping("/totais/updateTotais")
+    @PostMapping("/totais/updateValorTotal")
     @Override
-    public ResponseEntity<UpdateTotaisResponse> updateTotais(HttpServletRequest request, HttpServletResponse response,@RequestBody  UpdateTotaisRequest input) {
-        if(input.getId() == 0 || input.getNome() == null){
+    public ResponseEntity<UpdateTotaisResponse> updateValorTotal(HttpServletRequest request, HttpServletResponse response,@RequestBody  UpdateTotaisRequest input) {
+        if(input.getId() == 0 || input.getOldNome() == null){
             return ResponseEntity.badRequest()
                     .body(new UpdateTotaisResponse(missingInputsException));
         }
         return ResponseEntity.ok()
-                .body( totais.updateTotais(input.getId(), input.getNome(), input.getValor()));
+                .body( totais.updateTotais(input.getUsername(),input.getId(), input.getOldNome(),input.getNewNome(), input.getValor()));
+    }
+
+    @PostMapping("/totais/updateNomeTotal")
+    @Override
+    public ResponseEntity<UpdateTotaisResponse> updateNomeTotal(HttpServletRequest request, HttpServletResponse response,@RequestBody  UpdateTotaisRequest input) {
+        if(input.getId() == 0 || input.getOldNome() == null){
+            return ResponseEntity.badRequest()
+                    .body(new UpdateTotaisResponse(missingInputsException));
+        }
+        return ResponseEntity.ok()
+                .body( totais.updateTotais(input.getUsername(),input.getId(),input.getOldNome(),input.getNewNome(), input.getValor()));
     }
 
     @PostMapping("/totais/deleteTotais")
@@ -75,7 +83,7 @@ public class TotaisController implements TotaisInterface{
                     .body(new DeleteTotaisResponse(missingInputsException));
         }
         return ResponseEntity.ok()
-                .body( totais.deleteTotais(input.getId()));
+                .body( totais.deleteTotais(input.getId(), input.getUsername(), input.getName()));
 
     }
 }

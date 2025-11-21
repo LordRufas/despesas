@@ -110,14 +110,14 @@ public class Transacao {
         else
             response = repository.updateDespesa(id, date, typeId, value);
 
-        if (response.getCode() == 200 && response.getMessage().equals("Sucess")) {
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
             if (receita)
                 return new updateTransacaoResponse(ReceitaUpdateSuccessfully);
             else
                 return new updateTransacaoResponse(DespesaUpdateSuccessfully);
         }
         else {
-            return new updateTransacaoResponse(new Exceptions(response.getCode(), response.getMessage()));
+            return new updateTransacaoResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
         }
     }
 
@@ -141,14 +141,14 @@ public class Transacao {
         else
             response = repository.deleteDespesa(id);
 
-        if (response.getCode() == 200 && response.getMessage().equals("Sucess")) {
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
             if (receita)
                 return new deleteTransacaoResponse(ReceitaDeletedSuccessfully);
             else
                 return new deleteTransacaoResponse(DespesaDeletedSuccessfully);
         }
         else {
-            return new deleteTransacaoResponse(new Exceptions(response.getCode(), response.getMessage()));
+            return new deleteTransacaoResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
         }
     }
 
@@ -172,14 +172,14 @@ public class Transacao {
         else
             response = repository.addDespesa(userId, date, typeId,value);
 
-        if (response.getCode() == 200 && response.getMessage().equals("Sucess")) {
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
             if (receita)
                 return new createTransacaoResponse(ReceitaAddedSuccessfully);
             else
                 return new createTransacaoResponse(DespesaAddedSuccessfully);
         }
         else {
-            return new createTransacaoResponse(new Exceptions(response.getCode(), response.getMessage()));
+            return new createTransacaoResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
         }
     }
 }

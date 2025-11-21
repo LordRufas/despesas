@@ -1,6 +1,8 @@
 package com.petproject.despesas.Services;
 
 import com.petproject.despesas.Dto.*;
+import com.petproject.despesas.Dto.Generic.ExcelReadResponse;
+import com.petproject.despesas.Dto.Generic.ExcelWriteResponse;
 import com.petproject.despesas.Dto.Generic.Row;
 import com.petproject.despesas.Dto.Generic.StoreProcedureResponse;
 import com.petproject.despesas.Exceptions.Exceptions;
@@ -34,16 +36,38 @@ public class Totais {
         this.excelRepository = excelRepository;
     }
 
-    public TotaisByUserResponse getTotaisByUser(int user_id) {
+    public TotaisByUserResponse getTotaisByUser(int user_id, String username) {
         if(enabledExcel)
-            return getTotaisByUserViaExcel(user_id);
+            return getTotaisByUserViaExcel(username);
         else
             return getTotaisByUserViaDb(user_id);
     }
 
-    public TotaisByUserResponse getTotaisByUserViaExcel(int user_id){
-        //TODO
-        return null;
+    public TotaisByUserResponse getTotaisByUserViaExcel(String username){
+        ExcelReadResponse response = excelRepository.getTotais(username);
+        ArrayList<UserTotais> userTotais = new ArrayList<>();
+
+        if(response.getRows().isEmpty())
+            return new TotaisByUserResponse(404, "No data found", userTotais);
+
+        for(Row r : response.getRows()){
+            UserTotais u = new UserTotais();
+            u.setId(-1);
+
+            if(r.getCells().get(0) != null)
+                u.setNome(r.getCells().get(0).getData().toString());
+            else
+                u.setNome("N/A");
+
+            if(r.getCells().get(1) != null)
+                u.setValor(Double.parseDouble((String) r.getCells().get(1).getData()));
+            else
+                u.setValor(-1);
+
+            userTotais.add(u);
+        }
+
+        return new TotaisByUserResponse(response.getStatusCode(),response.getStatusMessage(), userTotais);
     }
 
     public TotaisByUserResponse getTotaisByUserViaDb(int user_id){
@@ -88,62 +112,80 @@ public class Totais {
     }
 
     public AddTotaisResponse addTotaisViaExcel(String username, String nome, Double valor){
-        //TODO
-        return null;
+        ExcelWriteResponse response = excelRepository.addTotais(username, nome, valor);
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
+            return new AddTotaisResponse(totaisAddedSuccessfully);
+        } else {
+            return new AddTotaisResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
+        }
     }
 
     public AddTotaisResponse addTotaisViaDb(String username, String nome, Double valor){
         StoreProcedureResponse response = repository.addTotais(username, nome, valor);
 
-        if (response.getCode() == 200 && response.getMessage().equals("Sucess")) {
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
             return new AddTotaisResponse(totaisAddedSuccessfully);
         } else {
-            return new AddTotaisResponse(new Exceptions(response.getCode(), response.getMessage()));
+            return new AddTotaisResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
         }
     }
 
-    public UpdateTotaisResponse updateTotais(int id, String nome, Double valor){
+    public UpdateTotaisResponse updateTotais(String username, int id,  String oldNome, String newNome, Double valor){
         if(enabledExcel)
-            return updateTotaisViaExcel(id, nome, valor);
+            return updateTotaisViaExcel(username, oldNome, newNome, valor);
         else
-            return updateTotaisViaDb(id, nome, valor);
+            return updateTotaisViaDb(id, oldNome, valor);
     }
 
-    public UpdateTotaisResponse updateTotaisViaExcel(int id, String nome, Double valor){
-        //TODO
-        return null;
+    public UpdateTotaisResponse updateTotaisViaExcel(String username, String oldNome, String newNome, Double valor){
+        ExcelWriteResponse response;
+
+        if(newNome != null)
+            response = excelRepository.updateNomeTotais(username, oldNome, newNome);
+        else
+            response = excelRepository.updateValorTotais(username, oldNome, valor);
+
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
+            return new UpdateTotaisResponse(totaisUpdateSuccessfully);
+        } else {
+            return new UpdateTotaisResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
+        }
     }
 
     public UpdateTotaisResponse updateTotaisViaDb(int id, String nome, Double valor){
         StoreProcedureResponse response = repository.updateTotais(id, nome, valor);
 
-        if (response.getCode() == 200 && response.getMessage().equals("Sucess")) {
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
             return new UpdateTotaisResponse(totaisUpdateSuccessfully);
         } else {
-            return new UpdateTotaisResponse(new Exceptions(response.getCode(), response.getMessage()));
+            return new UpdateTotaisResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
         }
     }
 
-    public DeleteTotaisResponse deleteTotais(int id) {
+    public DeleteTotaisResponse deleteTotais(int id, String username, String name) {
         if(enabledExcel)
-            return deleteTotaisViaExcel(id);
+            return deleteTotaisViaExcel(username, name);
         else
             return deleteTotaisViaDb(id);
 
     }
 
-    public DeleteTotaisResponse deleteTotaisViaExcel(int id){
-        //TODO
-        return null;
+    public DeleteTotaisResponse deleteTotaisViaExcel(String username, String name){
+        ExcelWriteResponse response = excelRepository.deleteTotais(username, name);
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
+            return new DeleteTotaisResponse(totaisDeletedSuccessfully);
+        } else {
+            return new DeleteTotaisResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
+        }
     }
 
     public DeleteTotaisResponse deleteTotaisViaDb(int id){
         StoreProcedureResponse response = repository.deleteTotais(id);
 
-        if (response.getCode() == 200 && response.getMessage().equals("Sucess")) {
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
             return new DeleteTotaisResponse(totaisDeletedSuccessfully);
         } else {
-            return new DeleteTotaisResponse(new Exceptions(response.getCode(), response.getMessage()));
+            return new DeleteTotaisResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
         }
     }
 

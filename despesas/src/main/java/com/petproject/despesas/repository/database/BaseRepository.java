@@ -2,6 +2,7 @@ package com.petproject.despesas.Repository.database;
 
 import com.petproject.despesas.Dto.Generic.*;
 import org.springframework.beans.factory.annotation.Value;
+import static com.petproject.despesas.Util.Utilities.*;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -203,26 +204,4 @@ public class BaseRepository {
 
     }
 
-
-    private ArrayList<Row> ConvertResponseToRows(ArrayList<Column> columns){
-        ArrayList<Row> rows = new ArrayList<>();
-
-        if(columns == null || columns.size() == 0)
-            return rows;
-
-        for(int i = 0; i< columns.get(0).getData().size(); i++){
-            Row row = new Row();
-            for(Column col : columns){
-                Cell cell = col.getData().get(i) != null ?
-                        new Cell(col.getData().get(i)) : new Cell(null);
-                row.addCell(cell);
-            }
-            rows.add(row);
-
-        }
-
-
-
-        return rows;
-    }
 }

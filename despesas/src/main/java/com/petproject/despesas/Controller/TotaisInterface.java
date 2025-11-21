@@ -19,7 +19,9 @@ public interface TotaisInterface {
 
     ResponseEntity<AddTotaisResponse> addTotais(HttpServletRequest request, HttpServletResponse response, AddTotaisRequest input) ;
 
-    ResponseEntity<UpdateTotaisResponse> updateTotais(HttpServletRequest request, HttpServletResponse response, UpdateTotaisRequest input) ;
+    ResponseEntity<UpdateTotaisResponse> updateValorTotal(HttpServletRequest request, HttpServletResponse response, UpdateTotaisRequest input) ;
+
+    ResponseEntity<UpdateTotaisResponse> updateNomeTotal(HttpServletRequest request, HttpServletResponse response, UpdateTotaisRequest input) ;
 
     ResponseEntity<DeleteTotaisResponse> deleteTotais(HttpServletRequest request, HttpServletResponse response, DeleteTotaisRequest input) ;
 

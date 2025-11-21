@@ -79,7 +79,7 @@ public class Tipo {
 
     }
     public addTipoResponse addTipoViaExcel(String username, String nome) {
-        ExcelWriteResponse response = excelRepository.addTipoViaExcel(username, nome);
+        ExcelWriteResponse response = excelRepository.addTipo(username, nome);
         if(response.getStatusCode() == 200 && response.getStatusMessage() == "Success"){
             return new addTipoResponse(tipoAddedSuccessfully);
 
@@ -90,11 +90,11 @@ public class Tipo {
 
     public addTipoResponse addTipoViaDb(String nome) {
         StoreProcedureResponse response = repository.addTipo(nome);
-        if(response.getCode() == 200 && response.getMessage() == "Success"){
+        if(response.getStatusCode() == 200 && response.getStatusMessage() == "Success"){
             return new addTipoResponse(tipoAddedSuccessfully);
 
         }
-        return new addTipoResponse(new Exceptions(response.getCode(), response.getMessage()));
+        return new addTipoResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
     }
 
     public updateTipoResponse updateTipo(String username,int id, String oldName, String newName)  {
@@ -106,7 +106,7 @@ public class Tipo {
     }
 
     public updateTipoResponse updateTipoViaExcel(String username, String oldName, String newName)  {
-        ExcelWriteResponse response = excelRepository.updateTipoViaExcel(username, oldName, newName);
+        ExcelWriteResponse response = excelRepository.updateTipo(username, oldName, newName);
         if(response.getStatusCode() == 200 && response.getStatusMessage() == "Success"){
             return new updateTipoResponse(tipoUpdateSuccessfully);
 
@@ -117,11 +117,11 @@ public class Tipo {
 
     public updateTipoResponse updateTipoViaDb(int id, String nome) {
         StoreProcedureResponse response = repository.updateTipo(id, nome);
-        if(response.getCode() == 200 && response.getMessage() == "Success"){
+        if(response.getStatusCode() == 200 && response.getStatusMessage() == "Success"){
             return new updateTipoResponse(tipoUpdateSuccessfully);
 
         }
-        return new updateTipoResponse(new Exceptions(response.getCode(), response.getMessage()));
+        return new updateTipoResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
 
     }
 
@@ -133,7 +133,7 @@ public class Tipo {
     }
 
     public deleteTipoResponse deleteTipoViaExcel(String username, String nome) {
-        ExcelWriteResponse response = excelRepository.deleteTipoViaExcel(username, nome);
+        ExcelWriteResponse response = excelRepository.deleteTipo(username, nome);
         if(response.getStatusCode() == 200 && response.getStatusMessage() == "Success"){
             return new deleteTipoResponse(tipoDeletedSuccessfully);
 
@@ -144,11 +144,11 @@ public class Tipo {
 
     public deleteTipoResponse deleteTipoViaDb(int id) {
         StoreProcedureResponse response = repository.deleteTipo(id);
-        if(response.getCode() == 200 && response.getMessage() == "Success"){
+        if(response.getStatusCode() == 200 && response.getStatusMessage() == "Success"){
             return new deleteTipoResponse(tipoDeletedSuccessfully);
 
         }
-        return new deleteTipoResponse(new Exceptions(response.getCode(), response.getMessage()));
+        return new deleteTipoResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
 
 
     }

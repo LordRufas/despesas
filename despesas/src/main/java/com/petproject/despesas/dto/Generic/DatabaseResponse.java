@@ -1,35 +1,33 @@
 package com.petproject.despesas.Dto.Generic;
 
-import java.util.ArrayList;
-
 public class DatabaseResponse {
 
-    private int code;
+    private int statusCode;
 
-    private String message;
+    private String statusMessage;
 
-    public DatabaseResponse(int code, String message) {
-        this.code = code;
-        this.message = message;
+    public DatabaseResponse(int StatusCode, String statusMessage) {
+        this.statusCode = StatusCode;
+        this.statusMessage = statusMessage;
     }
 
     public DatabaseResponse() {
     }
 
-    public int getCode() {
-        return code;
+    public int getStatusCode() {
+        return statusCode;
     }
 
-    public String getMessage() {
-        return message;
+    public String getStatusMessage() {
+        return statusMessage;
     }
 
-    public void setCode(int code) {
-        this.code = code;
+    public void setStatusCode(int statusCode) {
+        this.statusCode = statusCode;
     }
 
-    public void setMessage(String message) {
-        this.message = message;
+    public void setStatusMessage(String statusMessage) {
+        this.statusMessage = statusMessage;
     }
 
 
