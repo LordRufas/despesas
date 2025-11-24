@@ -1,12 +1,11 @@
 package com.petproject.despesas.Model.Requests;
 
-import java.sql.Date;
-
 public class UpdateTransacaoRequest {
 
 
 
     private int id;
+
     private String date;
 
     private int typeId;
@@ -14,6 +13,43 @@ public class UpdateTransacaoRequest {
     private double value;
 
     private boolean receita;
+
+    private String oldNome;
+
+    private String newNome;
+
+    private String username;
+
+    private String tipo;
+
+    private String oldDate;
+
+    private String newDate;
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getOldNome() {
+        return oldNome;
+    }
+
+    public void setOldNome(String oldNome) {
+        this.oldNome = oldNome;
+    }
+
+
+    public String getNewNome() {
+        return newNome;
+    }
+
+    public void setNewNome(String newNome) {
+        this.newNome = newNome;
+    }
 
 
 
@@ -55,5 +91,29 @@ public class UpdateTransacaoRequest {
 
     public void setReceita(boolean receita) {
         this.receita = receita;
+    }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
+    }
+
+    public String getOldDate() {
+        return oldDate;
+    }
+
+    public void setOldDate(String oldDate) {
+        this.oldDate = oldDate;
+    }
+
+    public String getNewDate() {
+        return newDate;
+    }
+
+    public void setNewDate(String newDate) {
+        this.newDate = newDate;
     }
 }

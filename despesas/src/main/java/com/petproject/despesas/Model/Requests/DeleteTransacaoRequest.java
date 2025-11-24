@@ -6,6 +6,18 @@ public class DeleteTransacaoRequest {
 
     private boolean receita;
 
+    private String username;
+
+    private String name;
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
     public int getId() {
         return id;
     }
@@ -22,4 +34,11 @@ public class DeleteTransacaoRequest {
         this.receita = receita;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
 }
