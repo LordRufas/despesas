@@ -113,7 +113,7 @@ public class Totais {
 
     public AddTotaisResponse addTotaisViaExcel(String username, String nome, Double valor){
         ExcelWriteResponse response = excelRepository.addTotais(username, nome, valor);
-        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Success")) {
             return new AddTotaisResponse(totaisAddedSuccessfully);
         } else {
             return new AddTotaisResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
@@ -123,7 +123,7 @@ public class Totais {
     public AddTotaisResponse addTotaisViaDb(String username, String nome, Double valor){
         StoreProcedureResponse response = repository.addTotais(username, nome, valor);
 
-        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Success")) {
             return new AddTotaisResponse(totaisAddedSuccessfully);
         } else {
             return new AddTotaisResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
@@ -145,7 +145,7 @@ public class Totais {
         else
             response = excelRepository.updateValorTotais(username, oldNome, valor);
 
-        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Success")) {
             return new UpdateTotaisResponse(totaisUpdateSuccessfully);
         } else {
             return new UpdateTotaisResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
@@ -155,7 +155,7 @@ public class Totais {
     public UpdateTotaisResponse updateTotaisViaDb(int id, String nome, Double valor){
         StoreProcedureResponse response = repository.updateTotais(id, nome, valor);
 
-        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Success")) {
             return new UpdateTotaisResponse(totaisUpdateSuccessfully);
         } else {
             return new UpdateTotaisResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
@@ -172,7 +172,7 @@ public class Totais {
 
     public DeleteTotaisResponse deleteTotaisViaExcel(String username, String name){
         ExcelWriteResponse response = excelRepository.deleteTotais(username, name);
-        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Success")) {
             return new DeleteTotaisResponse(totaisDeletedSuccessfully);
         } else {
             return new DeleteTotaisResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
@@ -182,7 +182,7 @@ public class Totais {
     public DeleteTotaisResponse deleteTotaisViaDb(int id){
         StoreProcedureResponse response = repository.deleteTotais(id);
 
-        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Success")) {
             return new DeleteTotaisResponse(totaisDeletedSuccessfully);
         } else {
             return new DeleteTotaisResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));

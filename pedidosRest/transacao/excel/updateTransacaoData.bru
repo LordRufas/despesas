@@ -1,0 +1,27 @@
+meta {
+  name: updateTransacaoData
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:8080/transacao/updateTransacao/data
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "username": "admin",
+    "tipo": "cartão",
+    "date": "2025-11-17 00:00:00",
+    "value": 11.12,
+    "newDate":"2025-11-19 00:00:00",
+    "receita": false
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

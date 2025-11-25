@@ -26,6 +26,16 @@ public class UpdateTransacaoRequest {
 
     private String newDate;
 
+    private Double newValor;
+
+    public Double getNewValor() {
+        return newValor;
+    }
+
+    public void setNewValor(Double newValor) {
+        this.newValor = newValor;
+    }
+
     public String getUsername() {
         return username;
     }

@@ -1,0 +1,27 @@
+meta {
+  name: deleteTransaction
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/transacao/deleteTransacao
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "username": "admin",
+    "name": "cartão",
+    "data": "2025-11-16 00:00:00",
+    "valor": 30.45,
+    "receita": false,
+    "id":-1
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

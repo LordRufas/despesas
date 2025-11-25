@@ -69,18 +69,18 @@ public class Transacao {
             transacao.setId(-1);
 
             if(r.getCells().get(0).getData() != null) {
-                LocalDateTime dateTime1 = LocalDateTime.parse((String)r.getCells().get(2).getData(), DateTimeFormatter.ofPattern(inputdatePattern));
+                LocalDateTime dateTime1 = LocalDateTime.parse((String)r.getCells().get(0).getData(), DateTimeFormatter.ofPattern(inputdatePattern));
                 transacao.setData(dateTime1.format(DateTimeFormatter.ofPattern(outputdatePattern)) );
             } else
                 transacao.setData("");
 
             if(r.getCells().get(1).getData() != null)
-                transacao.setNome((String)r.getCells().get(3).getData());
+                transacao.setNome((String)r.getCells().get(1).getData());
             else
                 transacao.setNome("N/A");
 
             if(r.getCells().get(2).getData() != null)
-                transacao.setValor(Double.parseDouble((String) r.getCells().get(1).getData()));
+                transacao.setValor(Double.parseDouble((String) r.getCells().get(2).getData()));
             else
                 transacao.setValor(-1);
 
@@ -144,24 +144,6 @@ public class Transacao {
         else
             response = repository.updateDespesa(id, date, typeId, value);
 
-        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
-            if (receita)
-                return new updateTransacaoResponse(ReceitaUpdateSuccessfully);
-            else
-                return new updateTransacaoResponse(DespesaUpdateSuccessfully);
-        }
-        else {
-            return new updateTransacaoResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
-        }
-    }
-
-    public updateTransacaoResponse updateTrancacaoByValor(String username, String tipo, String data, double newValor , boolean receita) {
-        ExcelWriteResponse response;
-
-        if(receita)
-            response = excelRepository.updateReceitaByValor(username, tipo, data,newValor);
-        else
-            response = excelRepository.updateDespesaByValor(username, tipo,data, newValor);
         if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Success")) {
             if (receita)
                 return new updateTransacaoResponse(ReceitaUpdateSuccessfully);
@@ -173,30 +155,12 @@ public class Transacao {
         }
     }
 
-    public updateTransacaoResponse updateTrancacaoByNome(String username, String oldNome, String newNome , boolean receita) {
+    public updateTransacaoResponse updateTrancacaoByValor(String username, String tipo, String data,double valor,  double newValor , boolean receita) {
         ExcelWriteResponse response;
-
         if(receita)
-            response = excelRepository.updateReceitaByNome(username, oldNome, newNome);
+            response = excelRepository.updateReceitaByValor(username, tipo, data, valor,newValor);
         else
-            response = excelRepository.updateDespesaByNome(username,  oldNome, newNome);
-        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Success")) {
-            if (receita)
-                return new updateTransacaoResponse(ReceitaUpdateSuccessfully);
-            else
-                return new updateTransacaoResponse(DespesaUpdateSuccessfully);
-        }
-        else {
-            return new updateTransacaoResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
-        }
-    }
-    public updateTransacaoResponse updateTrancacaoByData(String username, String tipo, String oldData, String newData , boolean receita) {
-        ExcelWriteResponse response;
-
-        if(receita)
-            response = excelRepository.updateReceitaByData(username, tipo, oldData, newData);
-        else
-            response = excelRepository.updateDespesaByData(username, tipo,oldData,  newData);
+            response = excelRepository.updateDespesaByValor(username, tipo,data, valor, newValor);
         if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Success")) {
             if (receita)
                 return new updateTransacaoResponse(ReceitaUpdateSuccessfully);
@@ -208,22 +172,57 @@ public class Transacao {
         }
     }
 
-    public deleteTransacaoResponse deleteTransacao(int id,String username, String name, boolean receita) {
+    public updateTransacaoResponse updateTrancacaoByNome(String username, String tipo, String data,double valor,  String newNome , boolean receita) {
+        ExcelWriteResponse response;
+
+        if(receita)
+            response = excelRepository.updateReceitaByNome(username, tipo,data, valor, newNome);
+        else
+            response = excelRepository.updateDespesaByNome(username, tipo,data, valor, newNome);
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Success")) {
+            if (receita)
+                return new updateTransacaoResponse(ReceitaUpdateSuccessfully);
+            else
+                return new updateTransacaoResponse(DespesaUpdateSuccessfully);
+        }
+        else {
+            return new updateTransacaoResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
+        }
+    }
+    public updateTransacaoResponse updateTrancacaoByData(String username, String tipo, String data,double valor,  String newData , boolean receita) {
+        ExcelWriteResponse response;
+
+        if(receita)
+            response = excelRepository.updateReceitaByData(username, tipo,data, valor, newData);
+        else
+            response = excelRepository.updateDespesaByData(username, tipo,data, valor,  newData);
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Success")) {
+            if (receita)
+                return new updateTransacaoResponse(ReceitaUpdateSuccessfully);
+            else
+                return new updateTransacaoResponse(DespesaUpdateSuccessfully);
+        }
+        else {
+            return new updateTransacaoResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
+        }
+    }
+
+    public deleteTransacaoResponse deleteTransacao(int id,String username, String name,String data, double valor, boolean receita) {
         if(enabledExcel)
-            return deleteTransacaoViaExcel(username, name, receita);
+            return deleteTransacaoViaExcel(username, name, data, valor, receita);
         else
             return deleteTransacaoViaDb(id, receita);
 
     }
 
-    public deleteTransacaoResponse deleteTransacaoViaExcel(String username, String name, boolean receita) {
+    public deleteTransacaoResponse deleteTransacaoViaExcel(String username, String name,String data, double valor, boolean receita) {
         ExcelWriteResponse response ;
         if(receita)
-            response = excelRepository.deleteReceita(username, name);
+            response = excelRepository.deleteReceita(username, name,data, valor);
         else
-            response = excelRepository.deleteDespesa(username, name);
+            response = excelRepository.deleteDespesa(username, name, data, valor);
 
-        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Success")) {
             if (receita)
                 return new deleteTransacaoResponse(ReceitaDeletedSuccessfully);
             else
@@ -241,7 +240,7 @@ public class Transacao {
         else
             response = repository.deleteDespesa(id);
 
-        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Success")) {
             if (receita)
                 return new deleteTransacaoResponse(ReceitaDeletedSuccessfully);
             else
@@ -260,21 +259,28 @@ public class Transacao {
     }
 
     public createTransacaoResponse createTransacaoViaExcel(String username, String date, String nome, double value, boolean receita) {
-        ExcelWriteResponse response ;
-        if(receita)
-            response = excelRepository.addReceita(username, date, nome,value);
-        else
-            response = excelRepository.addDespesa(username, date, nome,value);
+        ExcelReadResponse checkTipo = excelRepository.checkIfTipoExists(username, nome);
 
-        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
+        if(checkTipo.getStatusCode() == 200 && checkTipo.getStatusMessage()=="Tipo exists") {
+
+            ExcelWriteResponse response;
             if (receita)
-                return new createTransacaoResponse(ReceitaAddedSuccessfully);
+                response = excelRepository.addReceita(username, date, nome, value);
             else
-                return new createTransacaoResponse(DespesaAddedSuccessfully);
+                response = excelRepository.addDespesa(username, date, nome, value);
+
+            if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Success")) {
+                if (receita)
+                    return new createTransacaoResponse(ReceitaAddedSuccessfully);
+                else
+                    return new createTransacaoResponse(DespesaAddedSuccessfully);
+            } else {
+                return new createTransacaoResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
+            }
         }
-        else {
-            return new createTransacaoResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
-        }
+        else
+            return new createTransacaoResponse(new Exceptions(checkTipo.getStatusCode() , checkTipo.getStatusMessage()));
+
     }
 
 
@@ -285,7 +291,7 @@ public class Transacao {
         else
             response = repository.addDespesa(userId, date, typeId,value);
 
-        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Sucess")) {
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Success")) {
             if (receita)
                 return new createTransacaoResponse(ReceitaAddedSuccessfully);
             else

@@ -33,7 +33,7 @@ public class TransacaoController implements TransacaoInterface{
     @GetMapping("/transacao/byUser")
     @Override
     public ResponseEntity<getTransacaoResponse> getTransacaoByUser(HttpServletRequest request, HttpServletResponse response,@RequestBody GetTransacaoRequest input) {
-        if(input.getUserId() == 0){
+        if(input.getUserId() == 0 || input.getUsername() == null){
             return ResponseEntity.badRequest()
                     .body(new getTransacaoResponse(missingInputsException));
         }
@@ -44,10 +44,6 @@ public class TransacaoController implements TransacaoInterface{
     @PostMapping("/transacao/updateTransacao")
     @Override
     public ResponseEntity<updateTransacaoResponse> updateTrancacao(HttpServletRequest request, HttpServletResponse response,@RequestBody UpdateTransacaoRequest input) {
-        if(input.getId() == 0 || input.getDate() == null || input.getValue() == 0 ){
-            return ResponseEntity.badRequest()
-                    .body(new updateTransacaoResponse(missingInputsException));
-        }
         return ResponseEntity.ok()
                 .body(transacao.updateTrancacao(input.getId(),input.getDate() ,input.getTypeId() ,input.getValue() , input.isReceita()));
     }
@@ -55,54 +51,34 @@ public class TransacaoController implements TransacaoInterface{
     @PostMapping("/transacao/updateTransacao/valor")
     @Override
     public ResponseEntity<updateTransacaoResponse> updateTrancacaoValor(HttpServletRequest request, HttpServletResponse response,@RequestBody UpdateTransacaoRequest input) {
-        if(input.getId() == 0 || input.getDate() == null || input.getValue() == 0 ){
-            return ResponseEntity.badRequest()
-                    .body(new updateTransacaoResponse(missingInputsException));
-        }
         return ResponseEntity.ok()
-                .body(transacao.updateTrancacaoByValor(input.getUsername(),input.getTipo(), input.getDate(),input.getValue() , input.isReceita()));
+                .body(transacao.updateTrancacaoByValor(input.getUsername(),input.getTipo(), input.getDate(),input.getValue(), input.getNewValor() , input.isReceita()));
     }
 
     @PostMapping("/transacao/updateTransacao/data")
     @Override
     public ResponseEntity<updateTransacaoResponse> updateTrancacaoData(HttpServletRequest request, HttpServletResponse response,@RequestBody UpdateTransacaoRequest input) {
-        if(input.getId() == 0 || input.getDate() == null || input.getValue() == 0 ){
-            return ResponseEntity.badRequest()
-                    .body(new updateTransacaoResponse(missingInputsException));
-        }
         return ResponseEntity.ok()
-                .body(transacao.updateTrancacaoByData(input.getUsername(),input.getTipo(), input.getOldDate(), input.getNewDate() , input.isReceita()));
+                .body(transacao.updateTrancacaoByData(input.getUsername(),input.getTipo(), input.getDate(),input.getValue(), input.getNewDate() , input.isReceita()));
     }
 
     @PostMapping("/transacao/updateTransacao/nome")
     @Override
     public ResponseEntity<updateTransacaoResponse> updateTrancacaoNome(HttpServletRequest request, HttpServletResponse response,@RequestBody UpdateTransacaoRequest input) {
-        if(input.getId() == 0 || input.getDate() == null || input.getValue() == 0 ){
-            return ResponseEntity.badRequest()
-                    .body(new updateTransacaoResponse(missingInputsException));
-        }
         return ResponseEntity.ok()
-                .body(transacao.updateTrancacaoByNome(input.getUsername(), input.getOldNome(),input.getNewNome() , input.isReceita()));
+                .body(transacao.updateTrancacaoByNome(input.getUsername(),input.getTipo(), input.getDate(),input.getValue(), input.getNewNome() , input.isReceita()));
     }
 
     @PostMapping("/transacao/deleteTransacao")
     @Override
     public ResponseEntity<deleteTransacaoResponse> deleteTransacao(HttpServletRequest request, HttpServletResponse response,@RequestBody DeleteTransacaoRequest input) {
-        if(input.getId() == 0){
-            return ResponseEntity.badRequest()
-                    .body(new deleteTransacaoResponse(missingInputsException));
-        }
         return ResponseEntity.ok()
-                .body(transacao.deleteTransacao(input.getId(),input.getUsername(),input.getName(), input.isReceita()));
+                .body(transacao.deleteTransacao(input.getId(),input.getUsername(),input.getName(), input.getData(), input.getValor(), input.isReceita()));
     }
 
     @PostMapping("/transacao/createTransacao")
     @Override
     public ResponseEntity<createTransacaoResponse> createTransacao(HttpServletRequest request, HttpServletResponse response,@RequestBody CreateTransacaoRequest input) {
-        if(input.getUserId() == 0 || input.getDate() == null  || input.getValue() == 0){
-            return ResponseEntity.badRequest()
-                    .body(new createTransacaoResponse(missingInputsException));
-        }
         return ResponseEntity.ok()
                 .body(transacao.createTransacao(input.getUserId() ,input.getUsername(),input.getDate() ,input.getTypeId(), input.getNome() ,input.getValue() , input.isReceita()));
     }

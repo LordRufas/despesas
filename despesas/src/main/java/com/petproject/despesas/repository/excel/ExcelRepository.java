@@ -103,6 +103,7 @@ public class ExcelRepository {
 
 
             fis.close();
+            workbook.close();
             return "Success";
         } catch (IOException e) {
             return "ERROR on addToExcelFile: "+  e.toString();
@@ -292,10 +293,93 @@ public class ExcelRepository {
             workbook.close();
             fis.close();
 
-            return "Sucess";
+            return "Success";
 
         } catch (IOException e) {
             System.out.println("ERROR on UpdateFile: " + e.toString());
+            return null;
+        }
+    }
+
+    private String updateRowBasedOnMultipleRows(String username, String sheetName, ArrayList<Object> data, int indexToUpdate, Object newData) {
+        String filePath = excelPath + username + ".xlsx";
+        try{
+
+            FileInputStream fis = new FileInputStream(new File(filePath));
+            Workbook workbook = new XSSFWorkbook(fis);
+            Sheet sheet = workbook.getSheet(sheetName);
+
+            boolean iterator = true;
+
+            int targetRow = -1;
+
+            for(int i =0 ;i<=sheet.getLastRowNum(); i++){
+                Row row = sheet.getRow(i);
+                for(int j =0 ; j<row.getLastCellNum();j++){
+                    Cell cell = row.getCell(j);
+                    switch (cell.getCellType()) {
+                        case STRING:
+                            if(cell.getStringCellValue().equals(data.get(j)))
+                                continue;
+                            else
+                                iterator = false;
+                            break;
+                        case NUMERIC:
+                            if (data.get(j) instanceof Integer) {
+                                if (cell.getNumericCellValue() == (Integer) data.get(j))
+                                    continue;
+                                else
+                                    iterator = false;
+                            }
+                            else if (data.get(j) instanceof Double ){
+                                if(cell.getNumericCellValue() == (Double)data.get(j))
+                                    continue;
+                                else
+                                    iterator = false;
+                            }
+                            break;
+                        case BOOLEAN:
+                            if(cell.getBooleanCellValue() == Boolean.parseBoolean((String) data.get(j))) {
+                                continue;
+                            }
+                            else
+                                iterator = false;
+                            break;
+                        default:
+                            System.out.println("Cell type not supported on deleteFromFile");
+                            iterator = false;
+                    }
+                    if(!iterator)
+                        break;
+                }
+                if(iterator) {
+                    targetRow = i;
+                    break;
+                }
+                iterator = true;
+
+            }
+
+            if (targetRow == -1) {
+                System.out.println( "Data not found!");
+                return "Data not found!";
+            }
+            if (newData instanceof Integer)
+                sheet.getRow(targetRow).getCell(indexToUpdate).setCellValue((Integer)newData);
+            else if (newData instanceof Double )
+                sheet.getRow(targetRow).getCell(indexToUpdate).setCellValue((Double)newData);
+            else if (newData instanceof String )
+                sheet.getRow(targetRow).getCell(indexToUpdate).setCellValue((String)newData);
+            else
+                System.out.println("Unknow type");
+
+
+            workbook.write(new FileOutputStream(filePath));
+            fis.close();
+            workbook.close();
+            return "Success";
+        } catch (IOException e) {
+            System.out.println( "ERROR on deleteFromFile: "+  e.toString());
             return null;
         }
     }
@@ -482,8 +566,85 @@ public class ExcelRepository {
             else
                 response =  "Data not found";
 
+            workbook.close();
 
             return response;
+        } catch (IOException e) {
+            System.out.println( "ERROR on deleteFromFile: "+  e.toString());
+            return null;
+        }
+    }
+
+
+    private String deleteFromExcelBasedOnXFields(String username, String sheetName, ArrayList<Object> data) {
+        String filePath = excelPath + username + ".xlsx";
+        try{
+
+            FileInputStream fis = new FileInputStream(new File(filePath));
+            Workbook workbook = new XSSFWorkbook(fis);
+            Sheet sheet = workbook.getSheet(sheetName);
+
+            boolean iterator = true;
+
+            int targetRow = -1;
+
+            for(int i =0 ;i<=sheet.getLastRowNum(); i++){
+                Row row = sheet.getRow(i);
+                for(int j =0 ; j<row.getLastCellNum();j++){
+                    Cell cell = row.getCell(j);
+                    switch (cell.getCellType()) {
+                        case STRING:
+                            if(cell.getStringCellValue().equals(data.get(j)))
+                                continue;
+                            else
+                                iterator = false;
+                            break;
+                        case NUMERIC:
+                            if (data.get(j) instanceof Integer)
+                                if(cell.getNumericCellValue() == Integer.parseInt((String)data.get(j)))
+                                    continue;
+
+                            else if (data.get(j) instanceof Double )
+                                if(cell.getNumericCellValue() == Double.parseDouble((String)data.get(j)))
+                                    continue;
+                            else
+                                iterator = false;
+                            break;
+                        case BOOLEAN:
+                            if(cell.getBooleanCellValue() == Boolean.parseBoolean((String) data.get(j))) {
+                                continue;
+                            }
+                            else
+                                iterator = false;
+                            break;
+                        default:
+                            System.out.println("Cell type not supported on deleteFromFile");
+                            iterator = false;
+                    }
+                    if(!iterator)
+                        break;
+                }
+                if(iterator) {
+                    targetRow = i;
+                    break;
+                }
+                iterator = true;
+
+            }
+
+            if (targetRow == -1) {
+                System.out.println( "Data not found!");
+                return "Data not found!";
+            }
+            for(int i = 0 ;i< sheet.getRow(targetRow).getLastCellNum(); i++){
+                sheet.getRow(targetRow).getCell(i).setBlank();
+            }
+            reorganizeColumn(targetRow, sheet);
+
+            workbook.write(new FileOutputStream(filePath));
+            fis.close();
+            workbook.close();
+            return "Success";
         } catch (IOException e) {
             System.out.println( "ERROR on deleteFromFile: "+  e.toString());
             return null;
@@ -501,37 +662,15 @@ public class ExcelRepository {
      *
      * */
     private void reorganizeColumn(int targetRow, Sheet sheet) {
-        for (int i = targetRow; i <= sheet.getLastRowNum(); i++) {
-            Row currentRow = sheet.getRow(i);
-            for (int j = 0; j <= currentRow.getLastCellNum(); j++) {
 
-
-                Cell currentCell = currentRow.getCell(j);
-                if (i == sheet.getLastRowNum()) {
-                    currentCell.setBlank();
-                    break;
-                } else if (sheet.getRow(i + 1).getCell(j) != null && sheet.getRow(i + 1).getCell(j).getCellType() != CellType.BLANK) {
-                    Cell nextCell = sheet.getRow(i + 1).getCell(j);
-
-                    switch (nextCell.getCellType()) {
-                        case STRING:
-                            currentCell.setCellValue(nextCell.getStringCellValue());
-                            break;
-                        case NUMERIC:
-                            currentCell.setCellValue(nextCell.getNumericCellValue());
-                            break;
-                        case BOOLEAN:
-                            currentCell.setCellValue(nextCell.getBooleanCellValue());
-                            break;
-                        default:
-                            System.out.println("Cell type not supported on reorganizeColumn");
-                    }
-                } else {
-                    System.out.println("Else");
-                }
+        Row row = sheet.getRow(targetRow);
+        if (row != null) {
+            sheet.removeRow(row);
+            int lastRowNum = sheet.getLastRowNum();
+            if (targetRow < lastRowNum) {
+                sheet.shiftRows(targetRow + 1, lastRowNum, -1);
             }
         }
-        sheet.removeRow(sheet.getRow(sheet.getLastRowNum()));
     }
 
     /*
@@ -688,7 +827,7 @@ public class ExcelRepository {
             ArrayList<Column> columns = new ArrayList<>();
 
             columns.add(column);
-            return new ExcelReadResponse(200, "SUCESS", columns, new ArrayList<>());
+            return new ExcelReadResponse(200, "Success", columns, new ArrayList<>());
         }catch (Exception e){
             return new ExcelReadResponse(500, "ERROR on getTipo: "+  e.toString());
         }
@@ -753,7 +892,7 @@ public class ExcelRepository {
             columns.add(valorColumn);
 
             ArrayList<com.petproject.despesas.Dto.Generic.Row> rows = ConvertResponseToRows(columns);
-            return new ExcelReadResponse(200, "SUCESS", columns, rows);
+            return new ExcelReadResponse(200, "Success", columns, rows);
         }catch (Exception e){
             return new ExcelReadResponse(500, "ERROR on getTotais: "+  e.toString());
         }
@@ -835,7 +974,7 @@ public class ExcelRepository {
             columns.add(valorColumn);
 
             ArrayList<com.petproject.despesas.Dto.Generic.Row> rows = ConvertResponseToRows(columns);
-            return new ExcelReadResponse(200, "SUCESS", columns, rows);
+            return new ExcelReadResponse(200, "Success", columns, rows);
         }catch (Exception e){
             return new ExcelReadResponse(500, "ERROR on getReceitaByUserViaExcel: "+  e.toString());
         }
@@ -858,33 +997,31 @@ public class ExcelRepository {
             columns.add(valorColumn);
 
             ArrayList<com.petproject.despesas.Dto.Generic.Row> rows = ConvertResponseToRows(columns);
-            return new ExcelReadResponse(200, "SUCESS", columns, rows);
+            return new ExcelReadResponse(200, "Success", columns, rows);
         }catch (Exception e){
             return new ExcelReadResponse(500, "ERROR on getDespesaByUserViaExcel: "+  e.toString());
         }
     }
 
 
-    public ExcelWriteResponse deleteReceita(String username, String name) {
+    public ExcelWriteResponse deleteReceita(String username, String name, String data, double valor) {
         try {
             if (!doesTheFileExist(username))
                 return new ExcelWriteResponse(404, "User not found");
 
-
-            String response = deleteFromExcelFile(username,"Receitas","Tipo", name);
+            String response = deleteFromExcelBasedOnXFields(username,"Receitas", new ArrayList<>(List.of(name, data, valor)));
             return new ExcelWriteResponse(200, response);
         }catch (Exception e){
             return new ExcelWriteResponse(500, "ERROR on deleteReceita: "+  e.toString());
         }
     }
 
-    public ExcelWriteResponse deleteDespesa(String username, String name) {
+    public ExcelWriteResponse deleteDespesa(String username, String name, String data, double valor) {
         try {
             if (!doesTheFileExist(username))
                 return new ExcelWriteResponse(404, "User not found");
 
-
-            String response = deleteFromExcelFile(username,"Despesas","Tipo", name);
+            String response = deleteFromExcelBasedOnXFields(username,"Despesas", new ArrayList<>(List.of(name, data, valor)));
             return new ExcelWriteResponse(200, response);
         }catch (Exception e){
             return new ExcelWriteResponse(500, "ERROR on deleteDespesa: "+  e.toString());
@@ -926,12 +1063,11 @@ public class ExcelRepository {
         }
     }
 
-    public ExcelWriteResponse updateReceitaByValor(String username, String tipo,String data, double newValor) {
+    public ExcelWriteResponse updateReceitaByValor(String username, String tipo,String data,double valor, double newValor) {
         try {
             if (!doesTheFileExist(username))
                 return new ExcelWriteResponse(404, "User not found");
-
-            String response = updateRowBasedOnOtherRow(username,"Receitas","Valor", tipo,data, newValor);
+            String response = updateRowBasedOnMultipleRows(username,"Receitas", new ArrayList<>(List.of(tipo, data, valor)),2, newValor);
 
             return new ExcelWriteResponse(200, response);
         }catch (Exception e){
@@ -939,12 +1075,11 @@ public class ExcelRepository {
         }
     }
 
-    public ExcelWriteResponse updateDespesaByValor(String username, String tipo,String data, double newValor) {
+    public ExcelWriteResponse updateDespesaByValor(String username, String tipo,String data,double valor, double newValor) {
         try {
             if (!doesTheFileExist(username))
                 return new ExcelWriteResponse(404, "User not found");
-
-            String response = updateRowBasedOnOtherRow(username,"Despesas","Valor", tipo,data, newValor);
+            String response = updateRowBasedOnMultipleRows(username,"Despesas", new ArrayList<>(List.of(tipo, data, valor)),2, newValor);
 
             return new ExcelWriteResponse(200, response);
         }catch (Exception e){
@@ -952,12 +1087,13 @@ public class ExcelRepository {
         }
     }
 
-    public ExcelWriteResponse updateReceitaByNome(String username, String oldNome, String newNome) {
+    public ExcelWriteResponse updateReceitaByNome(String username, String tipo,String data,double valor, String newValor) {
         try {
             if (!doesTheFileExist(username))
                 return new ExcelWriteResponse(404, "User not found");
-
-            String response = updateExcelFile(username,"Receitas","Tipo",oldNome, newNome);
+            if(!checkIfExists(username, "Tipo","Nome", newValor ))
+                return new ExcelWriteResponse(404, "Tipo not found");
+            String response = updateRowBasedOnMultipleRows(username,"Receitas", new ArrayList<>(List.of(tipo, data, valor)),0, newValor);
 
             return new ExcelWriteResponse(200, response);
         }catch (Exception e){
@@ -966,42 +1102,48 @@ public class ExcelRepository {
 
     }
 
-    public ExcelWriteResponse updateDespesaByNome(String username, String oldNome, String newNome) {
+    public ExcelWriteResponse updateDespesaByNome(String username, String tipo,String data,double valor, String newValor) {
         try {
             if (!doesTheFileExist(username))
                 return new ExcelWriteResponse(404, "User not found");
-
-            String response = updateExcelFile(username,"Despesas","Tipo",oldNome, newNome);
+            if(!checkIfExists(username, "Tipo","Nome", newValor ))
+                return new ExcelWriteResponse(404, "Tipo not found");
+            String response = updateRowBasedOnMultipleRows(username,"Despesas", new ArrayList<>(List.of(tipo, data, valor)),0, newValor);
 
             return new ExcelWriteResponse(200, response);
         }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on updateDespesasByNome: "+  e.toString());
+            return new ExcelWriteResponse(500, "ERROR on updateDespesaByNome: "+  e.toString());
         }
     }
 
-    public ExcelWriteResponse updateReceitaByData(String username, String tipo, String oldData, String newData) {
+    public ExcelWriteResponse updateReceitaByData(String username, String tipo,String data,double valor, String newValor) {
         try {
             if (!doesTheFileExist(username))
                 return new ExcelWriteResponse(404, "User not found");
-
-            String response = updateRowBasedOnOtherRow(username,"Receitas","Valor", tipo,oldData, newData);
+            String response = updateRowBasedOnMultipleRows(username,"Receitas", new ArrayList<>(List.of(tipo, data, valor)),1, newValor);
 
             return new ExcelWriteResponse(200, response);
         }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on updateReceitasByValor: "+  e.toString());
+            return new ExcelWriteResponse(500, "ERROR on updateReceitaByData(: "+  e.toString());
         }
     }
 
-    public ExcelWriteResponse updateDespesaByData(String username, String tipo, String oldData, String newData) {
+    public ExcelWriteResponse updateDespesaByData(String username, String tipo,String data,double valor, String newValor) {
         try {
             if (!doesTheFileExist(username))
                 return new ExcelWriteResponse(404, "User not found");
-
-            String response = updateRowBasedOnOtherRow(username,"Despesas","Valor", tipo,oldData, newData);
+            String response = updateRowBasedOnMultipleRows(username,"Despesas", new ArrayList<>(List.of(tipo, data, valor)),1, newValor);
 
             return new ExcelWriteResponse(200, response);
         }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on updateDespesasByValor: "+  e.toString());
+            return new ExcelWriteResponse(500, "ERROR on updateDespesaByData(: "+  e.toString());
         }
+    }
+
+    public ExcelReadResponse checkIfTipoExists(String username, String nome) {
+        if(checkIfExists(username, "Tipo" , "Nome", nome))
+            return new ExcelReadResponse(200, "Tipo exists");
+        else
+            return new ExcelReadResponse(200, "Tipo not found");
     }
 }
