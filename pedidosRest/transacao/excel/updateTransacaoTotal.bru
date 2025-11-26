@@ -1,0 +1,28 @@
+meta {
+  name: updateTransacaoTotal
+  type: http
+  seq: 7
+}
+
+post {
+  url: http://localhost:8080/transacao/updateTransacao/total
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "username": "ribeiros4",
+    "tipo": "compras",
+    "date": "2025-11-19 00:00:00",
+    "value": 30.0,
+    "total":"extra",
+    "newTotal":"cartão multibanco",
+    "receita": false
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

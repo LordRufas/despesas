@@ -20,6 +20,8 @@ public interface TransacaoInterface {
 
     ResponseEntity<updateTransacaoResponse> updateTrancacaoValor(HttpServletRequest request, HttpServletResponse response, @RequestBody UpdateTransacaoRequest input);
 
+    ResponseEntity<updateTransacaoResponse> updateTrancacaoTotal(HttpServletRequest request, HttpServletResponse response, @RequestBody UpdateTransacaoRequest input);
+
     ResponseEntity<deleteTransacaoResponse> deleteTransacao(HttpServletRequest request, HttpServletResponse response, @RequestBody DeleteTransacaoRequest input);
 
     ResponseEntity<createTransacaoResponse> createTransacao(HttpServletRequest request, HttpServletResponse response, @RequestBody CreateTransacaoRequest input);

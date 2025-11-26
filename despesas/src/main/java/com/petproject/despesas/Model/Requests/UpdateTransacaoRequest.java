@@ -28,6 +28,36 @@ public class UpdateTransacaoRequest {
 
     private Double newValor;
 
+    private String total;
+
+    private String newTotal;
+
+    private String oldTotal;
+
+    public String getTotal() {
+        return total;
+    }
+
+    public void setTotal(String total) {
+        this.total = total;
+    }
+
+    public String getNewTotal() {
+        return newTotal;
+    }
+
+    public void setNewTotal(String newTotal) {
+        this.newTotal = newTotal;
+    }
+
+    public String getOldTotal() {
+        return oldTotal;
+    }
+
+    public void setOldTotal(String oldTotal) {
+        this.oldTotal = oldTotal;
+    }
+
     public Double getNewValor() {
         return newValor;
     }

@@ -52,34 +52,42 @@ public class TransacaoController implements TransacaoInterface{
     @Override
     public ResponseEntity<updateTransacaoResponse> updateTrancacaoValor(HttpServletRequest request, HttpServletResponse response,@RequestBody UpdateTransacaoRequest input) {
         return ResponseEntity.ok()
-                .body(transacao.updateTrancacaoByValor(input.getUsername(),input.getTipo(), input.getDate(),input.getValue(), input.getNewValor() , input.isReceita()));
+                .body(transacao.updateTrancacaoByValor(input.getUsername(),input.getTipo(), input.getDate(),input.getValue(), input.getTotal(), input.getNewValor() , input.isReceita()));
     }
 
     @PostMapping("/transacao/updateTransacao/data")
     @Override
     public ResponseEntity<updateTransacaoResponse> updateTrancacaoData(HttpServletRequest request, HttpServletResponse response,@RequestBody UpdateTransacaoRequest input) {
         return ResponseEntity.ok()
-                .body(transacao.updateTrancacaoByData(input.getUsername(),input.getTipo(), input.getDate(),input.getValue(), input.getNewDate() , input.isReceita()));
+                .body(transacao.updateTrancacaoByData(input.getUsername(),input.getTipo(), input.getDate(),input.getValue(), input.getTotal(), input.getNewDate() , input.isReceita()));
     }
 
     @PostMapping("/transacao/updateTransacao/nome")
     @Override
     public ResponseEntity<updateTransacaoResponse> updateTrancacaoNome(HttpServletRequest request, HttpServletResponse response,@RequestBody UpdateTransacaoRequest input) {
         return ResponseEntity.ok()
-                .body(transacao.updateTrancacaoByNome(input.getUsername(),input.getTipo(), input.getDate(),input.getValue(), input.getNewNome() , input.isReceita()));
+                .body(transacao.updateTrancacaoByNome(input.getUsername(),input.getTipo(), input.getDate(),input.getValue(), input.getTotal(), input.getNewNome() , input.isReceita()));
+    }
+
+    @PostMapping("/transacao/updateTransacao/total")
+    @Override
+    public ResponseEntity<updateTransacaoResponse> updateTrancacaoTotal(HttpServletRequest request, HttpServletResponse response,@RequestBody UpdateTransacaoRequest input) {
+        return ResponseEntity.ok()
+                .body(transacao.updateTrancacaoByTotal(input.getUsername(),input.getTipo(), input.getDate(),input.getValue(), input.getTotal(), input.getNewTotal() , input.isReceita()));
     }
 
     @PostMapping("/transacao/deleteTransacao")
     @Override
     public ResponseEntity<deleteTransacaoResponse> deleteTransacao(HttpServletRequest request, HttpServletResponse response,@RequestBody DeleteTransacaoRequest input) {
         return ResponseEntity.ok()
-                .body(transacao.deleteTransacao(input.getId(),input.getUsername(),input.getName(), input.getData(), input.getValor(), input.isReceita()));
+                .body(transacao.deleteTransacao(input.getId(),input.getUsername(),input.getName(), input.getData(), input.getValor(), input.getTotal(), input.isReceita()));
     }
 
     @PostMapping("/transacao/createTransacao")
     @Override
     public ResponseEntity<createTransacaoResponse> createTransacao(HttpServletRequest request, HttpServletResponse response,@RequestBody CreateTransacaoRequest input) {
         return ResponseEntity.ok()
-                .body(transacao.createTransacao(input.getUserId() ,input.getUsername(),input.getDate() ,input.getTypeId(), input.getNome() ,input.getValue() , input.isReceita()));
+                .body(transacao.createTransacao(input.getUserId() ,input.getUsername(),input.getDate() ,input.getTypeId(), input.getNome() ,input.getValue(), input.getTotal() , input.isReceita()));
     }
+
 }

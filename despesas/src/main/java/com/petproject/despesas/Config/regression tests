@@ -1,0 +1,66 @@
+--User
+
+Criar user -> dar ok
+
+Tentar recriar o user -> dar nok
+
+Alterar password a user que não existe -> dar nok
+
+Alterar password -> dar ok
+
+
+-- Totais
+
+Adicionar total a user que não existe -> dar nok
+
+Adicionar 4 totais -> dar ok
+
+Alterar cada um dos totais -> dar ok
+
+apagar um total -> dar ok
+
+
+--Tipo
+adicionar um tipo -> dar ok
+
+adicionar um tipo repetido -> dar ok
+
+adicionar um tipo para um user que não existe -> dar nok
+
+atualizar um tipo  -> dar ok
+
+atualizar um tipo que não existe  -> dar nok
+
+apagar um tipo que não existe  -> dar nok
+
+apagar um tipo  -> dar ok
+
+
+
+-Transação
+
+adicionar transação a tipo que não existe -> dar nok
+
+adicionar despesa -> dar ok
+
+adicionar receita -> dar ok
+
+alterar valor de receita -> dar ok
+
+alterar valor de despesa -> dar ok
+
+alterar data de despesa -> dar ok
+
+alterar data de receita -> dar ok
+
+alterar nome de despesa  -> dar ok
+
+alterar nome de receita -> dar ok
+
+apagar receita -> dar ok
+
+apagar despesa -> dar ok
+
+
+
+

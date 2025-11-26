@@ -12,14 +12,25 @@ public class UserTransacao {
 
     private String nome;
 
+    private String total;
+
+    public String getTotal() {
+        return total;
+    }
+
+    public void setTotal(String total) {
+        this.total = total;
+    }
+
     public UserTransacao() {
     }
 
-    public UserTransacao(int id, double valor, String data, String nome) {
+    public UserTransacao(int id, double valor, String data, String nome, String total) {
         this.id = id;
         this.valor = valor;
         this.data = data;
         this.nome = nome;
+        this.total = total;
     }
 
     public int getId() {
