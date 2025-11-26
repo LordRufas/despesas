@@ -5,11 +5,23 @@ meta {
 }
 
 post {
-  url: /transacao/updateTransacao/valor
-  body: none
+  url: http://localhost:8080/transacao/updateTransacao/valor
+  body: json
   auth: inherit
+}
+
+body:json {
+  {
+    "username": "ribeiros4",
+    "tipo": "compras",
+    "date": "2025-11-14 00:00:00",
+    "value": 0.45,
+    "newValor":11.12,
+    "receita": true
+  }
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

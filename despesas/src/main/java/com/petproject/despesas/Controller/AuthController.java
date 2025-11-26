@@ -64,4 +64,23 @@ public class AuthController implements AuthInterface{
 
 
     }
+
+    @PostMapping("/changePassword")
+    @Override
+    public ResponseEntity<LoginResponse> changePassword(HttpServletRequest request,HttpServletResponse response,@RequestBody UserRequest input) {
+        if (input.getUsername() == null || input.getPassword() == null) {
+            return ResponseEntity.badRequest()
+                    .body(new LoginResponse(missingInputsException));
+        }
+
+        LoginResponse dbResponse = auth.changeUser(input.getUsername(), input.getPassword());
+        if(dbResponse.getStatusCode() == 200) {
+            return ResponseEntity.ok()
+                    .body(new LoginResponse(dbResponse.getStatusCode(), dbResponse.getStatusMessage(), input.getUsername()));
+        }
+        return ResponseEntity.ok()
+                .body(new LoginResponse(dbResponse.getStatusCode(), dbResponse.getStatusMessage(),"N/A"));
+
+
+    }
 }

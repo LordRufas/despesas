@@ -14,4 +14,6 @@ public interface AuthInterface {
 
     ResponseEntity<LoginResponse> createUser(HttpServletRequest request,HttpServletResponse response,@RequestBody UserRequest input);
 
+    ResponseEntity<LoginResponse> changePassword(HttpServletRequest request,HttpServletResponse response,@RequestBody UserRequest input) ;
+
 }

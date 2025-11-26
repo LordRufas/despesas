@@ -6,10 +6,15 @@ meta {
 
 get {
   url: http://localhost:8080/transacao/byUser
-  body: none
+  body: json
   auth: inherit
+}
+
+body:json {
+  {"userId":1, "username": "ribeiros4","receita":true}
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

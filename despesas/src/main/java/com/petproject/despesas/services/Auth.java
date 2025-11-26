@@ -99,4 +99,10 @@ public class Auth {
     private LoginResponse createUsernameViaDB(String username, String password) {
         return null;
     }
+
+    public LoginResponse changeUser(String username, String password) {
+        ExcelWriteResponse response = excelRepository.changeUser(username, password);
+        return new LoginResponse(response.getStatusCode(), response.getStatusMessage(), username);
+
+    }
 }

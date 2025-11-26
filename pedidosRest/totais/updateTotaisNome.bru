@@ -5,9 +5,19 @@ meta {
 }
 
 post {
-  url: 
-  body: none
+  url: http://localhost:8080/totais/updateNomeTotal
+  body: json
   auth: inherit
+}
+
+body:json {
+  {
+    "id": 7,
+    "username": "ribeiros4",
+    "oldNome":"cartão mb",
+    "newNome":"cartão multibanco",
+    "valor": 1231.1
+  }
 }
 
 settings {

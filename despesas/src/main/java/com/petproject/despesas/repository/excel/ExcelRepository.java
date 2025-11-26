@@ -323,6 +323,7 @@ public class ExcelRepository {
                                 continue;
                             else
                                 iterator = false;
+                            System.out.println("valor " +cell.getStringCellValue()  + " input " + data.get(j));
                             break;
                         case NUMERIC:
                             if (data.get(j) instanceof Integer) {
@@ -337,6 +338,7 @@ public class ExcelRepository {
                                 else
                                     iterator = false;
                             }
+                            System.out.println("valor " + cell.getNumericCellValue()+ " input " + data.get(j));
                             break;
                         case BOOLEAN:
                             if(cell.getBooleanCellValue() == Boolean.parseBoolean((String) data.get(j))) {
@@ -344,6 +346,7 @@ public class ExcelRepository {
                             }
                             else
                                 iterator = false;
+                            System.out.println("valor " + cell.getBooleanCellValue() + " input " + data.get(j));
                             break;
                         default:
                             System.out.println("Cell type not supported on deleteFromFile");
@@ -803,6 +806,19 @@ public class ExcelRepository {
 
     }
 
+    public ExcelWriteResponse changeUser(String username, String password) {
+        try {
+            if (!doesTheFileExist(username))
+                return new ExcelWriteResponse(404, "User not found");
+
+
+            String response = updateRowBasedOnOtherRow(username,"Utilizador","Password","Utilizador", username, password);
+            return new ExcelWriteResponse(200, response);
+        }catch (Exception e){
+            return new ExcelWriteResponse(500, "ERROR on changeUser: "+  e.toString());
+        }
+    }
+
     public ExcelReadResponse doLogin(String username) {
         try {
             if(doesTheFileExist(username) == false)
@@ -1108,6 +1124,9 @@ public class ExcelRepository {
                 return new ExcelWriteResponse(404, "User not found");
             if(!checkIfExists(username, "Tipo","Nome", newValor ))
                 return new ExcelWriteResponse(404, "Tipo not found");
+
+
+            System.out.println(tipo + " " + data + " " + valor );
             String response = updateRowBasedOnMultipleRows(username,"Despesas", new ArrayList<>(List.of(tipo, data, valor)),0, newValor);
 
             return new ExcelWriteResponse(200, response);
@@ -1146,4 +1165,6 @@ public class ExcelRepository {
         else
             return new ExcelReadResponse(200, "Tipo not found");
     }
+
+
 }
