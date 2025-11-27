@@ -22,11 +22,16 @@
 				<input type="password" id="pass" required/> 
                 <label for="pass">Password</label>
             </div>
+            <div>
                 <button class="buttonClass" onclick="doLogin()" type="button" id="loginButton">Login</button>
 
+                <button class="buttonClass" onclick="doGotToCreationPage()" type="button" id="createUserButton">Criar Utilizador</button>
+                <p class="success" id="LoginSuccessMessage" hidden>Utilizador criado com sucesso</p>
                 <p class="warning" id="LoginWarningMessage" hidden>Wrong username or password</p>
                 <p class="error" id="LoginErrorMessage" hidden>Wrong username or password</p>
-            
+
+     
+            </div>
 		</div>
 	</main>
   <script type="text/javascript" src="loginPage.js"></script>

@@ -19,6 +19,9 @@ div {
 .error{
     color: darkred;
 }
+.success{
+    color: darkgreen;
+}
 
 .input-group {
   position: relative;

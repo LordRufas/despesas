@@ -1,0 +1,21 @@
+
+  .bar-container {
+    width: 300px;
+    height: 30px;
+    border: 1px solid #333;
+    background-color: #eee;
+    margin: 20px 0;
+    position: relative;
+  }
+
+  .bar {
+    height: 100%;
+    width: 0;
+    background-color: #4caf50;
+    text-align: right;
+    line-height: 30px;
+    color: white;
+    padding-right: 5px;
+    box-sizing: border-box;
+    transition: width 0.5s;
+  }

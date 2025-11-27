@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despesas</title>
+    <link rel="icon" href="../img/icon.jpg">
+    <link rel="stylesheet" href="resumePage.css">
+</head>
+<body>
+	<main id="mainDiv">
+		<div >
+           <header>
+            <div id= "headerDiv">
+                <a>voltar</a>
+                <a>logout</a>
+            </div>
+           </header>
+           <main>
+            <label for="transacaoCalendario">Mes:</label>
+
+            <input type="month" id="transacaoCalendario" name="transacaoCalendario" min="2018-03" value="2025-11" />
+
+            <button id="transacaoSearch" >Pesquisar</button>
+
+            <div id="transacaoResumo">
+                <table>
+                    <th>
+                        <tr>
+                            <td>data</td>
+                            <td>valor</td>
+                            <td>tipo de despesa</td>
+                        </tr>
+                    </th>
+                    <tbody>
+                        <tr>
+                            <td>1/01/1900</td>
+                            <td>0,0 €</td>
+                            <td>gasoleo</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="transacaoGrafico">
+                <h2>Value Graphic</h2>
+                <div class="bar-container">
+                    <div class="bar" id="myBar">0%</div>
+                </div>
+
+                <input type="number" id="valueInput" placeholder="Enter value (0-100)">
+                <button onclick="updateBar()">Update</button>
+
+            </div>
+           </main>
+		</div>
+	</main>
+  <script type="text/javascript" src="resumePage.js"></script>
+</body> 
+
+</html>

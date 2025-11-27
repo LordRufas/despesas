@@ -1,13 +1,44 @@
+window.addEventListener("pageshow", () => {
+    const navType = performance.getEntriesByType("navigation")[0].type;
+
+    if (navType === "reload") {
+        // User refreshed the page
+        sessionStorage.clear();
+        
+    }
+
+    // For debugging:
+    console.log("Navigation type:", navType);
+});
+
+window.onload=function(){
+    getInitialData();
+}
+
+
+function getInitialData(){
+    const userCreated = sessionStorage.getItem("userCreated");
+    const successMessage = document.getElementById("LoginSuccessMessage");
+    if(userCreated === "true"){
+      successMessage.hidden = false;
+    }
+    else
+      successMessage.hidden = true;
+}
+
+ 
+
 async function doLogin() {
 
     const username = document.getElementById("username").value;
     const password = document.getElementById("pass").value;
     const warningMessage = document.getElementById("LoginWarningMessage");
     const errorMessage = document.getElementById("LoginErrorMessage");
+    const successMessage = document.getElementById("LoginSuccessMessage");
     //To avoid duplicaded messages
     warningMessage.hidden = true;
     errorMessage.hidden = true;
-
+    successMessage.hidden = true;
     
     if(username == "" || password == ""){
       warningMessage.hidden = false;
@@ -34,12 +65,16 @@ async function doLogin() {
       }
       else{
         document.cookie = `username=${username};path=/; max-age=86400; SameSite=Lax`;
-        document.cookie = `sessionToken=${data.sessionId};path=/; max-age=86400; SameSite=Lax`;
-        window.location.href = "../mainPage/main.html";
+        window.location.href = "../mainPage/main.html"
       }
   }).catch(error => {
      errorMessage.textContent =  error;
      errorMessage.hidden = false;
      console.error("Fetch failed:", error);
   });
+}
+
+
+async function doGotToCreationPage() {
+   window.location.href = "../createUserPage/CreateUserPage.html";
 }

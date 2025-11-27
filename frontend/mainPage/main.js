@@ -3,15 +3,10 @@ window.onload=function(){
 }
 
 function getInitialData(){
-    const sessionToken = getCookie("sessionToken");
-     const p = document.getElementById("toDel");
-    if(sessionToken === undefined || sessionToken === null){
-         forceLogout();
-    }else{
+    const p = document.getElementById("welcomeUsername");
    
     const username = getCookie("username");
-     p.textContent = `${username}`;
-    }
+     p.textContent = `Bem vind@ ${username}`;
 
 }
 
@@ -27,7 +22,7 @@ function getCookie(name) {
     return null; 
 }
 
-function forceLogout(){
+function doLogout(){
     const cookies = document.cookie.split("; ");
     for (let cookie of cookies) {
         const [key, value] = cookie.split("=");
