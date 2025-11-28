@@ -1,70 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Despesas</title>
-    <link rel="icon" href="../img/icon.jpg">
-    <link rel="stylesheet" href="main.css">
-</head>
-<body>
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Despesas</title>
+      <link rel="icon" href="../img/icon.jpg">
+      <link rel="stylesheet" href="main.css">
+   </head>
+   <body>
+      <header class="headers">
+         <p id="welcomeUsername" >Bem vind@ </p>
+         <div class="headerButtonDiv">
+            <button class="headerButton" id="resumoButton">Ver transações passadas/Ver gráficos</button>
+            <button class="headerButton" id="logoutButton">Logout</button>
+         </div>
+      </header>
+      <main>
+         <div id="mainDiv">
+            <div id="dataDiv">
+               <div id="totaisDiv">
+                  <h2>Totais atuais</h2>
+                  <table>
+                     <thead>
+                        <tr>
+                           <th>Nome</th>
+                           <th>Valor</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        <tr>
+                           <td>Cartão Mb</td>
+                           <td>1231.35€</td>
+                        </tr>
+                        <tr>
+                           <td>Cartão almoço</td>
+                           <td>31.35€</td>
+                        </tr>
+                     </tbody>
+                  </table>
+                  <button class="secundaryButton" id="addTotalButton">Adicionar total</button>
+               </div>
+            </div>
+            <div id="transacaoDiv">
+               <div>
+                  <h2>Lista de transações</h2>
+                  <table>
+                     <thead>
+                        <tr>
+                           <th>Data</th>
+                           <th>Valor</th>
+                           <th>tipo de transação</th>
+                           <th>+/-</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        <tr>
+                           <td>28/11/2025</td>
+                           <td>123,45€</td>
+                           <td>Salario</td>
+                           <td>receita</td>
+                        </tr>
+                        <tr>
+                           <td>18/11/2025</td>
+                           <td>0,45€</td>
+                           <td>gasoleo</td>
+                           <td>despesa</td>
+                        </tr>
+                        <tr>
+                           <td>18/11/2025</td>
+                           <td>0,45€</td>
+                           <td>batatas</td>
+                           <td>despesa</td>
+                        </tr>
+                        <tr>
+                           <td>18/11/2025</td>
+                           <td>0,45€</td>
+                           <td>couves</td>
+                           <td>despesa</td>
+                        </tr>
+                     </tbody>
+                  </table>
 
-    <header>
-        <div>
-            <p id="welcomeUsername" >Bem vind@ </p>
-            <button id="logoutButton">Logout</button>
-            <button id="resumoButton">Resumos passados</button>
+                  <input type="date" class="transactionInput" id="transactionTypeInputDate" required>
 
-        </div>
-        
-    </header>
+                  <input type="number" class="transactionInput" id="transactionTypeInputValue"  required placeholder="valor"/>
 
-    <main>
+                  <select class="transactionInput" id="transactionTypeInputCombobox">
+                     <option value="gasoleo">gasoleo</option>
+                     <option value="salario">salario</option>
+                  </select>
 
-        <div id="totaisDiv">
-            <h2>Totais atuais</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Nome</th>
-                        <th>Valor</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Cartão Mb</td>
-                        <td>1231.35€</td>
-                    </tr>
+                  <label class="transactionType">
+                    <input type="checkbox" id="transactionTypeInputCheckbox">
+                    <span class="symbol"></span>
+                  </label>
+
+                  <button id ="addTransactionButton" class="secundaryButton">Adicionar despesa</button>
+                  
+                  <button id ="savetoBackendButton" class="secundaryButton">Guardar alterações</button>
+               </div>
+            </div>
+            <div id="transactionTypeDiv">
+               <h2>Tipo de transação disponiveis</h2>
+               <table id="transactionTypeTable">
+                  <thead>
                      <tr>
-                        <td>Cartão almoço</td>
-                        <td>31.35€</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <di id="transacaoDiv">
-            <table>
-                <th>transacaoDiv</th>
-                <tr>
-                    <td>Valor</td>
-                    <td>tipo de despesa</td>
-                    <td>+/-</td>
-                </tr>
-            </table>
-            <input type="number" id="transacaoInput" required/>
-            <label for="transacaoInput">Valor</label>
-            <input type="checkbox" id="trancacaoTipoCheckBox">
-            <button id ="addButton">Adicionar</button>
-            <button id ="savetoBackendButton">Guardar</button>
-        </di>
-
-       <div id="addDiv">
-        <a>Adicionar total</a>
-        <a>Adicionar tipo de despesa</a>
-       </div>
-
-    </main>
-
-    <script type="text/javascript" src="main.js"></script>
-</body>
+                        <th>Nome</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td>gasoleo</td>
+                     </tr>
+                     <tr>
+                        <td>salario</td>
+                     </tr>
+                  </tbody>
+               </table>
+               <button id="addTypeButton" class="secundaryButton">Adicionar tipo de transação</button>
+            </div>
+         </div>
+      </main>
+      <script type="text/javascript" src="main.js"></script>
+   </body>
 </html>

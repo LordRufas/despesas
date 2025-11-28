@@ -1,21 +1,241 @@
+/* VARS */
 
-  .bar-container {
-    width: 300px;
-    height: 30px;
-    border: 1px solid #333;
-    background-color: #eee;
-    margin: 20px 0;
-    position: relative;
-  }
+:root {
+   --primary-button-color: #5E5DF0;
+}
 
-  .bar {
-    height: 100%;
-    width: 0;
-    background-color: #4caf50;
-    text-align: right;
-    line-height: 30px;
-    color: white;
-    padding-right: 5px;
-    box-sizing: border-box;
-    transition: width 0.5s;
-  }
+
+/* elements */
+
+body{
+   background-image: url('../img/main_page_background.jpeg');
+}
+
+h2{
+   color: var(--primary-button-color)
+}
+
+table {
+   width: 100%;
+	border-collapse: collapse;
+	overflow: hidden;
+	box-shadow: 0 0 20px rgba(0,0,0,0.1);
+   background-color: white;
+}
+
+th,
+td {
+	padding: 15px;
+	background-color: rgba(255,255,255,0.2);
+	color: black;
+   background-color: white;
+}
+
+th {
+	text-align: left;
+   background-color: white;
+   color: white;
+}
+
+thead {
+	th {
+		background-color: var(--primary-button-color);
+	}
+   background-color: white;
+
+}
+
+
+tbody {
+
+	tr {
+		&:hover {
+			background-color: rgba(255,255,255,0.3);
+		}
+	}
+	td {
+		position: relative;
+		&:hover {
+			&:before {
+				content: "";
+				position: absolute;
+				left: 0;
+				right: 0;
+				top: -9999px;
+				bottom: -9999px;
+				background-color: rgba(255,255,255,0.2);
+				z-index: -1;
+			}
+		}
+	}
+}
+
+/* classes */
+
+.headers {
+  display: flex;
+  justify-content: space-between; /* pushes left & right apart */
+  align-items: center;           /* vertically aligned */
+}
+
+/*BUTTONS*/
+
+/*buttons on the headers*/
+
+
+.headerButton {
+  margin-left: 10px;
+  background: var(--primary-button-color);
+  border-radius: 999px;
+  box-shadow: var(--primary-button-color) 0 10px 20px -10px;
+  box-sizing: border-box;
+  color: #FFFFFF;
+  cursor: pointer;
+  font-family: Inter,Helvetica,"Apple Color Emoji","Segoe UI Emoji",NotoColorEmoji,"Noto Color Emoji","Segoe UI Symbol","Android Emoji",EmojiSymbols,-apple-system,system-ui,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans",sans-serif;
+  font-size: 10px;
+  font-weight: 70;
+  line-height: 24px;
+  opacity: 1;
+  outline: 0 solid transparent;
+  padding: 8px 18px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  width: fit-content;
+  word-break: break-word;
+  border: 0;
+}
+
+
+
+
+
+
+
+/*
+.container {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+*/
+
+
+/*Any button that is not in the header*/
+.secundaryButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+  border-radius: 6px;
+  border: none;
+
+  color: #fff;
+  background: linear-gradient(180deg, #4B91F7 0%, #367AF6 100%);
+  background-origin: border-box;
+  box-shadow: 0px 0.5px 1.5px rgba(54, 122, 246, 0.25), inset 0px 0.8px 0px -0.25px rgba(255, 255, 255, 0.2);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+
+.transactionInput  {
+  background-color: white;
+  border: none;
+  border-radius: 1rem;
+  color: black;
+  cursor: pointer;
+}
+
+.transactionInput :focus {
+  outline-color: black;
+}
+
+.line-chart {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border-left: 2px solid #333;
+  border-bottom: 2px solid #333;
+  background: #fff;
+  margin: 20px;
+}
+
+
+
+
+.point {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #4CAF50;
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-size: 12px;
+  color: #333;
+}
+
+.line {
+  position: absolute;
+  background: #4CAF50;
+  transform-origin: left bottom;
+  height: 1px;
+}
+
+/* IDs */
+
+
+/*Welcome tag in the header*/
+#welcomeUsername {
+	font-family: 'Dancing Script', cursive;
+	font-size: 14px;
+	margin-bottom: 30px;
+   color: var(--primary-button-color);
+}
+
+/*main div with the body elements*/
+
+#mainDiv {
+ display: flex;             /* enable flexbox */
+    flex-direction: row;       /* horizontal stacking */
+    gap: 10px;                 /* spacing between divs */
+    flex-wrap: wrap;           /* allows wrapping to next line if screen is small */
+     flex: 1;                /* each div takes equal space */
+    min-width: 250px;
+}
+
+
+
+
+/*button to save the changes on the backend*/
+#transacaoButtonsDiv{
+  display: flex;
+  justify-content: space-between; /* optional */
+  align-items: center;      
+}
+
+/*transation div*/
+#transacaoDiv{
+   flex: 0 0 64%; 
+}
+
+#transacaoDiv .secundaryButton{
+   display: inline-block;
+} 
+
+div#transacaoDiv {
+    margin-top: auto;
+    padding-left: 10px;
+}
+
+div#graficDiv {
+    margin-left: auto;
+    padding-right: 100px;
+}
+

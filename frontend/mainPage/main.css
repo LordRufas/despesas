@@ -1,0 +1,241 @@
+/* VARS */
+
+:root {
+   --primary-button-color: #5E5DF0;
+}
+
+
+/* elements */
+
+body{
+   background-image: url('../img/main_page_background.jpeg');
+}
+
+h2{
+   color: var(--primary-button-color)
+}
+
+table {
+   width: 100%;
+	border-collapse: collapse;
+	overflow: hidden;
+	box-shadow: 0 0 20px rgba(0,0,0,0.1);
+   background-color: white;
+}
+
+th,
+td {
+	padding: 15px;
+	background-color: rgba(255,255,255,0.2);
+	color: black;
+   background-color: white;
+}
+
+th {
+	text-align: left;
+   background-color: white;
+   color: white;
+}
+
+thead {
+	th {
+		background-color: var(--primary-button-color);
+	}
+   background-color: white;
+
+}
+
+
+tbody {
+
+	tr {
+		&:hover {
+			background-color: rgba(255,255,255,0.3);
+		}
+	}
+	td {
+		position: relative;
+		&:hover {
+			&:before {
+				content: "";
+				position: absolute;
+				left: 0;
+				right: 0;
+				top: -9999px;
+				bottom: -9999px;
+				background-color: rgba(255,255,255,0.2);
+				z-index: -1;
+			}
+		}
+	}
+}
+
+/* classes */
+
+.headers {
+  display: flex;
+  justify-content: space-between; /* pushes left & right apart */
+  align-items: center;           /* vertically aligned */
+}
+
+/*BUTTONS*/
+
+/*buttons on the headers*/
+
+
+.headerButton {
+  margin-left: 10px;
+  background: var(--primary-button-color);
+  border-radius: 999px;
+  box-shadow: var(--primary-button-color) 0 10px 20px -10px;
+  box-sizing: border-box;
+  color: #FFFFFF;
+  cursor: pointer;
+  font-family: Inter,Helvetica,"Apple Color Emoji","Segoe UI Emoji",NotoColorEmoji,"Noto Color Emoji","Segoe UI Symbol","Android Emoji",EmojiSymbols,-apple-system,system-ui,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans",sans-serif;
+  font-size: 10px;
+  font-weight: 70;
+  line-height: 24px;
+  opacity: 1;
+  outline: 0 solid transparent;
+  padding: 8px 18px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  width: fit-content;
+  word-break: break-word;
+  border: 0;
+}
+
+/*+/- checkbox for transactions*/
+
+.transactionType {
+  display: inline-block;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+
+.transactionType input {
+  display: none; /* hide the default checkbox */
+}
+
+.transactionType .symbol {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #333;
+  text-align: center;
+  line-height: 26px;
+  font-size: 20px;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+/* Show + when unchecked */
+.transactionType input:not(:checked) + .symbol::before {
+  content: "-";
+  color:white
+}
+
+/* Show − when checked */
+.transactionType input:checked + .symbol::before {
+  content: "+";
+}
+
+.transactionType input:checked + .symbol {
+  background-color: #4CAF50; /* green when checked */
+  color: #fff;               /* symbol color white */
+  border-color: #4CAF50;
+}
+
+.transactionType input:not(:checked) + .symbol {
+  background-color: red; /* green when checked */
+  color: #fff;               /* symbol color white */
+  border-color: red;
+}
+
+/*
+.container {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+*/
+
+
+/*Any button that is not in the header*/
+.secundaryButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+  border-radius: 6px;
+  border: none;
+
+  color: #fff;
+  background: linear-gradient(180deg, #4B91F7 0%, #367AF6 100%);
+  background-origin: border-box;
+  box-shadow: 0px 0.5px 1.5px rgba(54, 122, 246, 0.25), inset 0px 0.8px 0px -0.25px rgba(255, 255, 255, 0.2);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+
+.transactionInput  {
+  background-color: white;
+  border: none;
+  border-radius: 1rem;
+  color: black;
+  cursor: pointer;
+}
+
+.transactionInput :focus {
+  outline-color: black;
+}
+
+
+
+/* IDs */
+
+
+/*Welcome tag in the header*/
+#welcomeUsername {
+	font-family: 'Dancing Script', cursive;
+	font-size: 14px;
+	margin-bottom: 30px;
+   color: var(--primary-button-color);
+}
+
+/*main div with the body elements*/
+
+#mainDiv {
+ display: flex;             /* enable flexbox */
+    flex-direction: row;       /* horizontal stacking */
+    gap: 10px;                 /* spacing between divs */
+    flex-wrap: wrap;           /* allows wrapping to next line if screen is small */
+     flex: 1;                /* each div takes equal space */
+    min-width: 250px;
+}
+
+
+
+
+/*button to save the changes on the backend*/
+#transacaoButtonsDiv{
+  display: flex;
+  justify-content: space-between; /* optional */
+  align-items: center;      
+}
+
+/*transation div*/
+#transacaoDiv{
+   flex: 0 0 55%; 
+}
+
+#transacaoDiv .secundaryButton{
+   display: inline-block;
+} 
+

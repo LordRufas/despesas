@@ -1,60 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Despesas</title>
-    <link rel="icon" href="../img/icon.jpg">
-    <link rel="stylesheet" href="resumePage.css">
-</head>
-<body>
-	<main id="mainDiv">
-		<div >
-           <header>
-            <div id= "headerDiv">
-                <a>voltar</a>
-                <a>logout</a>
-            </div>
-           </header>
-           <main>
-            <label for="transacaoCalendario">Mes:</label>
-
-            <input type="month" id="transacaoCalendario" name="transacaoCalendario" min="2018-03" value="2025-11" />
-
-            <button id="transacaoSearch" >Pesquisar</button>
-
-            <div id="transacaoResumo">
-                <table>
-                    <th>
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Despesas</title>
+      <link rel="icon" href="../img/icon.jpg">
+      <link rel="stylesheet" href="resumePage.css">
+   </head>
+   <body>
+      <header class="headers">
+         <p id="welcomeUsername" >Bem vind@ </p>
+         <div class="headerButtonDiv">
+            <button class="headerButton" id="resumoButton">Voltar a trás</button>
+            <button class="headerButton" id="logoutButton">Logout</button>
+         </div>
+      </header>
+      <main>
+         <div id="mainDiv">
+            <div id="transacaoDiv">
+               <div>
+                 <input type="month" id="transacaoCalendario" name="transacaoCalendario" min="2018-03" value="2025-11" />                
+                  <button id ="savetoBackendButton" class="secundaryButton">Pesquisar</button>
+                  <p></p>
+                  <table>
+                     <thead>
                         <tr>
-                            <td>data</td>
-                            <td>valor</td>
-                            <td>tipo de despesa</td>
+                           <th>Data</th>
+                           <th>Valor</th>
+                           <th>tipo de despesa</th>
+                           <th>+/-</th>
                         </tr>
-                    </th>
-                    <tbody>
+                     </thead>
+                     <tbody>
                         <tr>
-                            <td>1/01/1900</td>
-                            <td>0,0 €</td>
-                            <td>gasoleo</td>
+                           <td>28/11/2025</td>
+                           <td>123,45€</td>
+                           <td>Salario</td>
+                           <td>receita</td>
                         </tr>
-                    </tbody>
-                </table>
+                        <tr>
+                           <td>18/11/2025</td>
+                           <td>0,45€</td>
+                           <td>gasoleo</td>
+                           <td>despesa</td>
+                        </tr>
+                        <tr>
+                           <td>18/11/2025</td>
+                           <td>0,45€</td>
+                           <td>batatas</td>
+                           <td>despesa</td>
+                        </tr>
+                        <tr>
+                           <td>18/11/2025</td>
+                           <td>0,45€</td>
+                           <td>couves</td>
+                           <td>despesa</td>
+                        </tr>
+                     </tbody>
+                  </table>
+
+               </div>
             </div>
-            <div id="transacaoGrafico">
-                <h2>Value Graphic</h2>
-                <div class="bar-container">
-                    <div class="bar" id="myBar">0%</div>
-                </div>
+            <div id="graficDiv">
+               <h2>Resumo das transações exibidas</h2>
 
-                <input type="number" id="valueInput" placeholder="Enter value (0-100)">
-                <button onclick="updateBar()">Update</button>
-
+               <table>
+                     <thead>
+                        <tr>
+                           <th>Valor total</th>
+                           <th>tipo de transação</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        <tr>
+                           <td>123,45€</td>
+                           <td>Salario</td>
+                        </tr>
+                        <tr>
+                           <td>0,45€</td>
+                           <td>gasoleo</td>
+                        </tr>
+                        <tr>
+                           <td>0,45€</td>
+                           <td>batatas</td>
+                        </tr>
+                        <tr>
+                           <td>0,45€</td>
+                           <td>couves</td>
+                        </tr>
+                     </tbody>
+                  </table>
+               
             </div>
-           </main>
-		</div>
-	</main>
-  <script type="text/javascript" src="resumePage.js"></script>
-</body> 
-
+         </div>
+      </main>
+      <script type="text/javascript" src="resumePage.js"></script>
+   </body>
 </html>
