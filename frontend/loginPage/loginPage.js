@@ -65,7 +65,7 @@ async function doLogin() {
       }
       else{
         document.cookie = `username=${username};path=/; max-age=86400; SameSite=Lax`;
-        window.location.href = "../mainPage/main.html"
+        window.location.href = "../mainPage/mainPage.html"
       }
   }).catch(error => {
      errorMessage.textContent =  error;

@@ -37,3 +37,24 @@ function doLogout(){
 function deleteCookie(name) {
     document.cookie = name + "=; path=/; max-age=0";
 }
+
+
+function checkTransactions(){
+      window.location.href = "../resumePage/resumePage.html";
+}
+
+function addTotal(){
+    console.log("addTotal");
+}
+function addTransaction(){
+  console.log("addTransaction");
+
+}
+function saveChanges(){
+    console.log("saveChanges");
+
+}
+function addType(){
+    console.log("addType");
+
+}

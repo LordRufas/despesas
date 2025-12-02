@@ -11,8 +11,8 @@
       <header class="headers">
          <p id="welcomeUsername" >Bem vind@ </p>
          <div class="headerButtonDiv">
-            <button class="headerButton" id="resumoButton">Voltar a trás</button>
-            <button class="headerButton" id="logoutButton">Logout</button>
+            <button class="headerButton" id="resumoButton" onclick="doReturn()">Voltar a trás</button>
+            <button class="headerButton" id="logoutButton" onclick="doLogout()">Logout</button>
          </div>
       </header>
       <main>
@@ -20,7 +20,7 @@
             <div id="transacaoDiv">
                <div>
                  <input type="month" id="transacaoCalendario" name="transacaoCalendario" min="2018-03" value="2025-11" />                
-                  <button id ="savetoBackendButton" class="secundaryButton">Pesquisar</button>
+                  <button id ="searchButton" class="secundaryButton" onclick="searchTransactions()">Pesquisar</button>
                   <p></p>
                   <table>
                      <thead>

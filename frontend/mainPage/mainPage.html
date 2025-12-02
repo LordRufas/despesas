@@ -5,14 +5,14 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Despesas</title>
       <link rel="icon" href="../img/icon.jpg">
-      <link rel="stylesheet" href="main.css">
+      <link rel="stylesheet" href="mainPage.css">
    </head>
    <body>
       <header class="headers">
          <p id="welcomeUsername" >Bem vind@ </p>
          <div class="headerButtonDiv">
-            <button class="headerButton" id="resumoButton">Ver transações passadas/Ver gráficos</button>
-            <button class="headerButton" id="logoutButton">Logout</button>
+            <button class="headerButton" id="resumoButton" onclick="checkTransactions()">Ver transações passadas/Ver gráficos</button>
+            <button class="headerButton" id="logoutButton" onclick="doLogout()">Logout</button>
          </div>
       </header>
       <main>
@@ -38,7 +38,7 @@
                         </tr>
                      </tbody>
                   </table>
-                  <button class="secundaryButton" id="addTotalButton">Adicionar total</button>
+                  <button class="secundaryButton" id="addTotalButton" onclick="addTotal()">Adicionar total</button>
                </div>
             </div>
             <div id="transacaoDiv">
@@ -95,9 +95,9 @@
                     <span class="symbol"></span>
                   </label>
 
-                  <button id ="addTransactionButton" class="secundaryButton">Adicionar despesa</button>
+                  <button id ="addTransactionButton" class="secundaryButton" onclick="addTransaction()">Adicionar transação</button>
                   
-                  <button id ="savetoBackendButton" class="secundaryButton">Guardar alterações</button>
+                  <button id ="savetoBackendButton" class="secundaryButton" onclick="saveChanges()">Guardar alterações</button>
                </div>
             </div>
             <div id="transactionTypeDiv">
@@ -117,10 +117,10 @@
                      </tr>
                   </tbody>
                </table>
-               <button id="addTypeButton" class="secundaryButton">Adicionar tipo de transação</button>
+               <button id="addTypeButton" class="secundaryButton" onclick="addType()">Adicionar tipo de transação</button>
             </div>
          </div>
       </main>
-      <script type="text/javascript" src="main.js"></script>
+      <script type="text/javascript" src="mainPage.js"></script>
    </body>
 </html>
