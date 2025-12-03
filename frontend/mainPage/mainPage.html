@@ -20,7 +20,8 @@
             <div id="dataDiv">
                <div id="totaisDiv">
                   <h2>Totais atuais</h2>
-                  <table>
+                  <div class="tableDiv">
+                  <table id="totaisTable">
                      <thead>
                         <tr>
                            <th>Nome</th>
@@ -38,19 +39,26 @@
                         </tr>
                      </tbody>
                   </table>
-                  <button class="secundaryButton" id="addTotalButton" onclick="addTotal()">Adicionar total</button>
+                  </div>
+                  <div id="totaisInputDiv">
+                     <input type="text" class="textBox" id="totaisNameInput"  required placeholder="nome"/>
+                     <input type="number" class="textBox" id="totaisValueInput"  required placeholder="valor"/>
+                     <button class="secundaryButton" id="addTotalButton" onclick="addTotal()">Adicionar</button>
+                  </div>
                </div>
             </div>
             <div id="transacaoDiv">
                <div>
                   <h2>Lista de transações</h2>
-                  <table>
+                  <div class="tableDiv">
+                  <table id="transacaoTable" class="scrollTable">
                      <thead>
                         <tr>
                            <th>Data</th>
                            <th>Valor</th>
                            <th>tipo de transação</th>
                            <th>+/-</th>
+                           <th>total</th>
                         </tr>
                      </thead>
                      <tbody>
@@ -59,49 +67,57 @@
                            <td>123,45€</td>
                            <td>Salario</td>
                            <td>receita</td>
+                           <td>cartão mb</td>
                         </tr>
                         <tr>
                            <td>18/11/2025</td>
                            <td>0,45€</td>
                            <td>gasoleo</td>
                            <td>despesa</td>
+                           <td>cartão mb</td>
                         </tr>
                         <tr>
                            <td>18/11/2025</td>
                            <td>0,45€</td>
                            <td>batatas</td>
                            <td>despesa</td>
+                           <td>cartão mb</td>
                         </tr>
                         <tr>
                            <td>18/11/2025</td>
                            <td>0,45€</td>
                            <td>couves</td>
                            <td>despesa</td>
+                           <td>cartão mb</td>
                         </tr>
                      </tbody>
                   </table>
+                  </div >
+                  <div id="transactionInputDiv">
 
-                  <input type="date" class="transactionInput" id="transactionTypeInputDate" required>
+                  <input type="date" class="textBox" id="transactionTypeInputDate" required>
 
-                  <input type="number" class="transactionInput" id="transactionTypeInputValue"  required placeholder="valor"/>
+                  <input type="number" class="textBox" id="transactionTypeInputValue"  required placeholder="valor"/>
 
-                  <select class="transactionInput" id="transactionTypeInputCombobox">
+                  <select class="textBox" id="transactionTypeInputCombobox">
                      <option value="gasoleo">gasoleo</option>
                      <option value="salario">salario</option>
+                  </select>
+                  <select class="textBox" id="transactionTotalInputCombobox">
+                     <option value="Cartão Mb">Cartão Mb</option>
                   </select>
 
                   <label class="transactionType">
                     <input type="checkbox" id="transactionTypeInputCheckbox">
                     <span class="symbol"></span>
                   </label>
-
-                  <button id ="addTransactionButton" class="secundaryButton" onclick="addTransaction()">Adicionar transação</button>
-                  
-                  <button id ="savetoBackendButton" class="secundaryButton" onclick="saveChanges()">Guardar alterações</button>
+                  <button id ="addTransactionButton" class="secundaryButton" onclick="addTransaction()">Adicionar</button>
                </div>
+            </div>
             </div>
             <div id="transactionTypeDiv">
                <h2>Tipo de transação disponiveis</h2>
+               <div class="tableDiv">
                <table id="transactionTypeTable">
                   <thead>
                      <tr>
@@ -117,8 +133,14 @@
                      </tr>
                   </tbody>
                </table>
-               <button id="addTypeButton" class="secundaryButton" onclick="addType()">Adicionar tipo de transação</button>
+               </div>
+               <div id="tiposInputDiv">
+                    <input type="text" class="textBox" id="tiposNameInput"  required placeholder="nome"/>
+                     
+               <button id="addTypeButton" class="secundaryButton" onclick="addType()">Adicionar</button>
             </div>
+               
+              </div>
          </div>
       </main>
       <script type="text/javascript" src="mainPage.js"></script>

@@ -15,59 +15,34 @@ h2{
    color: var(--primary-button-color)
 }
 
-table {
-   width: 100%;
-	border-collapse: collapse;
-	overflow: hidden;
-	box-shadow: 0 0 20px rgba(0,0,0,0.1);
-   background-color: white;
+.tableDiv{
+   max-height: 300px;       /* visible table height */
+  overflow-y: auto;        /* vertical scrollbar */
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
 }
 
-th,
-td {
-	padding: 15px;
-	background-color: rgba(255,255,255,0.2);
-	color: black;
-   background-color: white;
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+th, td {
+  padding: 15px;
+  background-color: white;
+  color: black;
 }
 
 th {
-	text-align: left;
-   background-color: white;
-   color: white;
+  text-align: left;
+  background-color: var(--primary-button-color); /* your header color */
+  color: white;
 }
 
-thead {
-	th {
-		background-color: var(--primary-button-color);
-	}
-   background-color: white;
-
-}
-
-
-tbody {
-
-	tr {
-		&:hover {
-			background-color: rgba(255,255,255,0.3);
-		}
-	}
-	td {
-		position: relative;
-		&:hover {
-			&:before {
-				content: "";
-				position: absolute;
-				left: 0;
-				right: 0;
-				top: -9999px;
-				bottom: -9999px;
-				background-color: rgba(255,255,255,0.2);
-				z-index: -1;
-			}
-		}
-	}
+thead th {
+  position: sticky;  /* keeps header visible */
+  top: 0;
+  z-index: 1;        /* make sure header stays above body rows */
 }
 
 /* classes */
