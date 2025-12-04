@@ -59,6 +59,9 @@ function addTotal() {
 
         let nameCell = newRow.insertCell(0);
         let valueCell = newRow.insertCell(1);
+        
+        let delCell = newRow.insertCell(2);
+        delCell.appendChild(document.createTextNode(`d`));
 
         let newText = document.createTextNode(`${name}`);
         nameCell.appendChild(newText);
@@ -94,6 +97,8 @@ function addTransaction() {
         let typeCell = newRow.insertCell(2);
         let expenseCell = newRow.insertCell(3);
         let totalCell = newRow.insertCell(4);
+        let delCell = newRow.insertCell(5);
+        delCell.appendChild(document.createTextNode(`d`));
 
         let correctDate = convertDate(date);
         let newText = document.createTextNode(`${correctDate}`);
@@ -133,6 +138,9 @@ function addType() {
         let newRow = table.insertRow(-1);
 
         let nameCell = newRow.insertCell(0);
+        
+        let delCell = newRow.insertCell(1);
+        delCell.appendChild(document.createTextNode(`d`));
 
         let newText = document.createTextNode(`${name}`);
         nameCell.appendChild(newText);
@@ -249,4 +257,14 @@ function isDateDMY(str) {
 function dateFromDMY(str) {
   const [d, m, y] = str.split("/").map(Number);
   return new Date(y, m - 1, d);
+}
+
+function confirmDel(id){
+    document.getElementById('confirmButton').hidden = false;
+    document.getElementById('delButton').hidden = true;
+}
+
+function delRow(id){
+    document.getElementById('confirmButton').hidden = true;
+    document.getElementById('delButton').hidden = false;
 }
