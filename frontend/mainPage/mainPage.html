@@ -24,8 +24,8 @@
                   <table id="totaisTable">
                      <thead>
                         <tr>
-                           <th>Nome</th>
-                           <th>Valor</th>
+                           <th onclick="sortTable(0, 'totaisTable')">Nome</th>
+                           <th onclick="sortTable(1, 'totaisTable')">Valor</th>
                         </tr>
                      </thead>
                      <tbody>
@@ -54,11 +54,11 @@
                   <table id="transacaoTable" class="scrollTable">
                      <thead>
                         <tr>
-                           <th>Data</th>
-                           <th>Valor</th>
-                           <th>tipo de transação</th>
-                           <th>+/-</th>
-                           <th>total</th>
+                           <th onclick="sortTable(0, 'transacaoTable')">Data</th>
+                           <th onclick="sortTable(1, 'transacaoTable')">Valor</th>
+                           <th onclick="sortTable(2, 'transacaoTable')">tipo de transação</th>
+                           <th onclick="sortTable(3, 'transacaoTable')">+/-</th>
+                           <th onclick="sortTable(4, 'transacaoTable')">total</th>
                         </tr>
                      </thead>
                      <tbody>
@@ -120,7 +120,7 @@
                <div class="tableDiv">
                <table id="transactionTypeTable">
                   <thead>
-                     <tr>
+                     <tr onclick="sortTable(0, 'transactionTypeTable')">
                         <th>Nome</th>
                      </tr>
                   </thead>

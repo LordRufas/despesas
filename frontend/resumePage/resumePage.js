@@ -1,12 +1,12 @@
-window.onload=function(){
+window.onload = function() {
     getInitialData();
 }
 
-function getInitialData(){
+function getInitialData() {
     const p = document.getElementById("welcomeUsername");
-   
+
     const username = getCookie("username");
-     p.textContent = `Bem vind@ ${username}`;
+    p.textContent = `Bem vind@ ${username}`;
 
 }
 
@@ -19,10 +19,10 @@ function getCookie(name) {
             return decodeURIComponent(value);
         }
     }
-    return null; 
+    return null;
 }
 
-function doLogout(){
+function doLogout() {
     const cookies = document.cookie.split("; ");
     for (let cookie of cookies) {
         const [key, value] = cookie.split("=");
@@ -38,10 +38,82 @@ function deleteCookie(name) {
     document.cookie = name + "=; path=/; max-age=0";
 }
 
-function doReturn(){
- window.location.href = "../mainPage/mainPage.html";
+function doReturn() {
+    window.location.href = "../mainPage/mainPage.html";
 }
 
-function searchTransactions(){
-console.log("searchtransactions");
+function searchTransactions() {
+    console.log("searchtransactions");
+}
+
+
+
+let sortDirection = {};
+
+function sortTable(columnIndex, tableName, direction) {
+
+    const table = document.getElementById(tableName);
+    const tbody = table.querySelector("tbody");
+    const rows = Array.from(tbody.querySelectorAll("tr"));
+
+    // Toggle direction per column
+    sortDirection[columnIndex] = !sortDirection[columnIndex];
+
+    
+
+    let multiplier = sortDirection[columnIndex] ? 1 : -1;
+
+    if(direction !== undefined)
+        multiplier = 1;
+
+    const sortedRows = rows.sort((a, b) => {
+        const A = a.children[columnIndex].innerText.trim().replaceAll('€', '').replaceAll(",", ".");
+        const B = b.children[columnIndex].innerText.trim().replaceAll('€', '').replaceAll(",", ".");
+
+        // numeric comparison if both are numbers
+        if (isNumber(A) && isNumber(B)) {
+            return (Number(A) - Number(B)) * multiplier;
+        }
+        if (isDateDMY(A) && isDateDMY(B)) {
+            const d1 = dateFromDMY(A);
+            const d2 = dateFromDMY(B);
+
+            if (d1 > d2)
+                return 1 * multiplier;
+            if (d1 < d2)
+                 return -1 * multiplier;
+            return 0;
+        }
+
+        // string comparison
+        return A.localeCompare(B) * multiplier;
+    });
+
+    // Add rows back into the table in new order
+    sortedRows.forEach(row => tbody.appendChild(row));
+}
+
+function isNumber(number) {
+    return !isNaN(Number(number));
+}
+
+
+
+function isDateDMY(str) {
+    const regex = /^\d{2}\/\d{2}\/\d{4}$/;
+    if (!regex.test(str)) return false;
+
+    const [d, m, y] = str.split("/").map(Number);
+    const date = new Date(y, m - 1, d);
+
+    return (
+        date.getFullYear() === y &&
+        date.getMonth() === m - 1 &&
+        date.getDate() === d
+    );
+}
+
+function dateFromDMY(str) {
+  const [d, m, y] = str.split("/").map(Number);
+  return new Date(y, m - 1, d);
 }

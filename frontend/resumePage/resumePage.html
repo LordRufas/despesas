@@ -23,12 +23,12 @@
                   <button id ="searchButton" class="secundaryButton" onclick="searchTransactions()">Pesquisar</button>
                   <p></p>
                   <div class ="tableDiv">
-                  <table>
+                  <table id="typeTable">
                      <thead>
                         <tr>
-                           <th>Data</th>
-                           <th>Valor</th>
-                           <th>tipo de despesa</th>
+                           <th onclick="sortTable(0, 'typeTable')">Data</th>
+                           <th onclick="sortTable(1, 'typeTable')">Valor</th>
+                           <th onclick="sortTable(2, 'typeTable')">tipo de despesa</th>
                            <th>+/-</th>
                         </tr>
                      </thead>
@@ -64,12 +64,12 @@
             </div>
             <div id="graficDiv">
                <h2>Resumo das transações exibidas</h2>
-<div class="tableDiv">
+<div class="tableDiv" id = "resumeTable">
                <table>
                      <thead>
                         <tr>
-                           <th>Valor total</th>
-                           <th>tipo de transação</th>
+                           <th onclick="sortTable(0, 'resumeTable')">Valor total</th>
+                           <th onclick="sortTable(1, 'resumeTable')">tipo de transação</th>
                         </tr>
                      </thead>
                      <tbody>
