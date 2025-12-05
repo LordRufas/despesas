@@ -27,7 +27,7 @@ public class TransacaoController implements TransacaoInterface{
     }
 
 
-    @GetMapping("/transacao/byUser")
+    @PostMapping("/transacao/byUser")
     @Override
     public ResponseEntity<getTransacaoResponse> getTransacaoByUser(HttpServletRequest request, HttpServletResponse response,@RequestBody GetTransacaoRequest input) {
         if(input.getUsername() == null){

@@ -8,7 +8,7 @@ function getInitialData() {
     const username = getCookie("username");
     p.textContent = `Bem vind@ ${username}`;
 
-    getTotalsByUser(username);
+    getTotaisByUser(username);
     getTypesByUser(username);
 }
 
@@ -45,13 +45,13 @@ function checkTransactions() {
 }
 
 function getTypesByUser(username){
-     fetch('http://localhost:8080/totais/byUser', {
-    method: 'GET',
+    fetch('http://localhost:8080/tipo/get', {
+    method: 'POST',
     credentials: 'include',
     headers: {
         'Content-Type': 'application/json'
     },
-    body: JSON.stringify({ username, password })
+    body: JSON.stringify({ username })
     
   }).then(response => {
       // Get JSON body
@@ -59,24 +59,142 @@ function getTypesByUser(username){
   
   }).then(data => {
      if(data.statusCode!== 200){
-        warningMessage.textContent = data.statusMessage;
-        warningMessage.hidden = false;
+        console.log("NOK");
       }
       else{
-        document.cookie = `username=${username};path=/; max-age=86400; SameSite=Lax`;
-        window.location.href = "../mainPage/mainPage.html"
+        console.log(data.tipo);
+        addUserType(data.tipo);
       }
   }).catch(error => {
-     errorMessage.textContent =  error;
-     errorMessage.hidden = false;
      console.error("Fetch failed:", error);
   });
 
 }
 
-function getTypesByUser(username){
-
+function getTotaisByUser(username){
+ fetch('http://localhost:8080/totais/byUser', {
+    method: 'POST',
+    credentials: 'include',
+    headers: {
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ username })
+    
+  }).then(response => {
+      // Get JSON body
+    return response.json();
+  
+  }).then(data => {
+     if(data.statusCode!== 200){
+        console.log("NOK");
+      }
+      else{
+        console.log(data.userTotais);
+        addUserTotal(data.userTotais);
+      }
+  }).catch(error => {
+     console.error("Fetch failed:", error);
+  });
 }
+
+function addUserTotal(data){
+ let table = document.getElementById("totaisTable");
+  let combobox = document.getElementById("transactionTotalInputCombobox");
+ for (const item of data) {
+    
+    let name = item.nome;
+    let value = item.valor;
+        let newRow = table.insertRow(-1);
+
+        let nameCell = newRow.insertCell(0);
+        let valueCell = newRow.insertCell(1);
+        
+        let delCell = newRow.insertCell(2);
+        let btn = document.createElement("button");
+
+        btn.onclick = function () {
+            confirmDel(btn);   // pass button reference
+        };
+
+    btn.className = "delButton";
+        delCell.appendChild(btn );
+        btn.textContent = "X";
+
+        btn = document.createElement("button");
+
+        btn.className = "confirmButton";
+        btn.textContent = "V";
+
+        btn.onclick = function () {
+            delRow(btn);   // pass button reference
+        };
+        btn.hidden=true;
+        delCell.appendChild(btn );
+
+        let newText = document.createTextNode(`${name}`);
+        nameCell.appendChild(newText);
+
+        newText = document.createTextNode(`${value}€`);
+        valueCell.appendChild(newText);
+       
+        const newOption = document.createElement('option');
+        newOption.text = name;
+        combobox.appendChild(newOption);
+    
+    
+    }
+     sortTable(0,"totaisTable", 1);
+        
+        sortComboBox(combobox);
+}
+
+function addUserType(data){
+ let table = document.getElementById("transactionTypeTable");
+  let combobox = document.getElementById("transactionTypeInputCombobox");
+ for (const item of data) {
+    
+    let name = item.nome;
+        let newRow = table.insertRow(-1);
+
+        let nameCell = newRow.insertCell(0);
+        
+        let delCell = newRow.insertCell(1);
+        let btn = document.createElement("button");
+
+        btn.onclick = function () {
+            confirmDel(btn);   // pass button reference
+        };
+
+    btn.className = "delButton";
+        delCell.appendChild(btn );
+        btn.textContent = "X";
+
+        btn = document.createElement("button");
+
+        btn.className = "confirmButton";
+        btn.textContent = "V";
+
+        btn.onclick = function () {
+            delRow(btn);   // pass button reference
+        };
+        btn.hidden=true;
+        delCell.appendChild(btn );
+
+        let newText = document.createTextNode(`${name}`);
+        nameCell.appendChild(newText);
+       
+        const newOption = document.createElement('option');
+        newOption.text = name;
+        combobox.appendChild(newOption);
+   
+       
+     }
+      sortTable(0,"transactionTypeTable", 1);
+        
+        sortComboBox(combobox);
+}
+
+
 
 function addTotal() {
     let table = document.getElementById("totaisTable");

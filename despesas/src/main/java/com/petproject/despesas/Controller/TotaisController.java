@@ -30,7 +30,7 @@ public class TotaisController implements TotaisInterface{
     }
 
 
-    @GetMapping("/totais/byUser")
+    @PostMapping("/totais/byUser")
     @Override
     public ResponseEntity<TotaisByUserResponse> getTotaisByUser(HttpServletRequest request, HttpServletResponse response, TotaisByUserRequest input) {
       /*  if(isSessionInvalid(request))

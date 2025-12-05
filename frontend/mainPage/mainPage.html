@@ -21,33 +21,17 @@
                <div id="totaisDiv">
                   <h2>Totais atuais</h2>
                   <div class="tableDiv">
-                  <table id="totaisTable">
-                     <thead>
-                        <tr>
-                           <th onclick="sortTable(0, 'totaisTable')">Nome</th>
-                           <th onclick="sortTable(1, 'totaisTable')">Valor</th>
-                           <th></th>
-                        </tr>
-                     </thead>
-                     <tbody>
-                        <tr>
-                           <td>Cartão Mb</td>
-                           <td>1231.35€</td>
-                           <td>
-                              <button  class="delButton" onclick="confirmDel(this)" >X</button>
-                              <button class="confirmButton" onclick="delRow(this)" hidden>V</button>
-                           </td>
-                        </tr>
-                        <tr>
-                           <td>Cartão almoço</td>
-                           <td>31.35€</td>
-                            <td>
-                              <button  class="delButton" onclick="confirmDel(this)" >X</button>
-                              <button class="confirmButton" onclick="delRow(this)" hidden>V</button>
-                           </td>
-                        </tr>
-                     </tbody>
-                  </table>
+                     <table id="totaisTable">
+                        <thead>
+                           <tr>
+                              <th onclick="sortTable(0, 'totaisTable')">Nome</th>
+                              <th onclick="sortTable(1, 'totaisTable')">Valor</th>
+                              <th></th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                     </table>
                   </div>
                   <div id="totaisInputDiv">
                      <input type="text" class="textBox" id="totaisNameInput"  required placeholder="nome"/>
@@ -60,122 +44,58 @@
                <div>
                   <h2>Lista de transações</h2>
                   <div class="tableDiv">
-                  <table id="transacaoTable" class="scrollTable">
-                     <thead>
-                        <tr>
-                           <th onclick="sortTable(0, 'transacaoTable')">Data</th>
-                           <th onclick="sortTable(1, 'transacaoTable')">Valor</th>
-                           <th onclick="sortTable(2, 'transacaoTable')">tipo de transação</th>
-                           <th onclick="sortTable(3, 'transacaoTable')">+/-</th>
-                           <th onclick="sortTable(4, 'transacaoTable')">total</th>
-                           <th></th>
-                        </tr>
-                     </thead>
-                     <tbody>
-                        <tr>
-                           <td>28/11/2025</td>
-                           <td>123,45€</td>
-                           <td>Salario</td>
-                           <td>receita</td>
-                           <td>cartão mb</td>
-                            <td>
-                              <button  class="delButton" onclick="confirmDel(this)" >X</button>
-                              <button class="confirmButton" onclick="delRow(this)" hidden>V</button>
-                           </td>
-                        </tr>
-                        <tr>
-                           <td>18/11/2025</td>
-                           <td>0,45€</td>
-                           <td>gasoleo</td>
-                           <td>despesa</td>
-                           <td>cartão mb</td>
-                            <td>
-                              <button  class="delButton" onclick="confirmDel(this)" >X</button>
-                              <button class="confirmButton" onclick="delRow(this)" hidden>V</button>
-                           </td>
-                        </tr>
-                        <tr>
-                           <td>18/11/2025</td>
-                           <td>0,45€</td>
-                           <td>batatas</td>
-                           <td>despesa</td>
-                           <td>cartão mb</td>
-                           <td>
-                              <button  class="delButton" onclick="confirmDel(this)" >X</button>
-                              <button class="confirmButton" onclick="delRow(this)" hidden>V</button>
-                           </td>
-                        </tr>
-                        <tr>
-                           <td>18/11/2025</td>
-                           <td>0,45€</td>
-                           <td>couves</td>
-                           <td>despesa</td>
-                           <td>cartão mb</td>
-                            <td>
-                              <button  class="delButton" onclick="confirmDel(this)" >X</button>
-                              <button class="confirmButton" onclick="delRow(this)" hidden>V</button>
-                           </td>
-                        </tr>
-                     </tbody>
-                  </table>
+                     <table id="transacaoTable" class="scrollTable">
+                        <thead>
+                           <tr>
+                              <th onclick="sortTable(0, 'transacaoTable')">Data</th>
+                              <th onclick="sortTable(1, 'transacaoTable')">Valor</th>
+                              <th onclick="sortTable(2, 'transacaoTable')">tipo de transação</th>
+                              <th onclick="sortTable(3, 'transacaoTable')">+/-</th>
+                              <th onclick="sortTable(4, 'transacaoTable')">total</th>
+                              <th></th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                     </table>
                   </div >
                   <div id="transactionInputDiv">
-
-                  <input type="date" class="textBox" id="transactionTypeInputDate" required>
-
-                  <input type="number" class="textBox" id="transactionTypeInputValue"  required placeholder="valor"/>
-
-                  <select class="textBox" id="transactionTypeInputCombobox">
-                     <option value="gasoleo">gasoleo</option>
-                     <option value="salario">salario</option>
-                  </select>
-                  <select class="textBox" id="transactionTotalInputCombobox">
-                     <option value="Cartão Mb">Cartão Mb</option>
-                  </select>
-
-                  <label class="transactionType">
-                    <input type="checkbox" id="transactionTypeInputCheckbox">
-                    <span class="symbol"></span>
-                  </label>
-                  <button id ="addTransactionButton" class="secundaryButton" onclick="addTransaction()">Adicionar</button>
+                     <input type="date" class="textBox" id="transactionTypeInputDate" required>
+                     <input type="number" class="textBox" id="transactionTypeInputValue"  required placeholder="valor"/>
+                     <select class="textBox" id="transactionTypeInputCombobox">
+                        <option value="gasoleo">gasoleo</option>
+                        <option value="salario">salario</option>
+                     </select>
+                     <select class="textBox" id="transactionTotalInputCombobox">
+                        <option value="Cartão Mb">Cartão Mb</option>
+                     </select>
+                     <label class="transactionType">
+                     <input type="checkbox" id="transactionTypeInputCheckbox">
+                     <span class="symbol"></span>
+                     </label>
+                     <button id ="addTransactionButton" class="secundaryButton" onclick="addTransaction()">Adicionar</button>
+                  </div>
                </div>
-            </div>
             </div>
             <div id="transactionTypeDiv">
                <h2>Tipo de transação disponiveis</h2>
                <div class="tableDiv">
-               <table id="transactionTypeTable">
-                  <thead>
-                     <tr onclick="sortTable(0, 'transactionTypeTable')">
-                        <th>Nome</th>
-                        <th></th>
-                     </tr>
-                  </thead>
-                  <tbody>
-                     <tr>
-                        <td>gasoleo</td>
-                            <td>
-                              <button class="delButton" onclick="confirmDel(this)" >X</button>
-                              <button class="confirmButton" onclick="delRow(this)" hidden>V</button>
-                           </td>
-                     </tr>
-                     <tr>
-                        <td>salario</td>
-                           <td>
-                              <button  class="delButton" onclick="confirmDel(this)" >X</button>
-                              <button class="confirmButton" onclick="delRow(this)" hidden>V</button>
-                           </td>
-                     </tr>
-                  </tbody>
-               </table>
+                  <table id="transactionTypeTable">
+                     <thead>
+                        <tr onclick="sortTable(0, 'transactionTypeTable')">
+                           <th>Nome</th>
+                           <th></th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                     </tbody>
+                  </table>
                </div>
                <div id="tiposInputDiv">
-                    <input type="text" class="textBox" id="tiposNameInput"  required placeholder="nome"/>
-                     
-               <button id="addTypeButton" class="secundaryButton" onclick="addType()">Adicionar</button>
+                  <input type="text" class="textBox" id="tiposNameInput"  required placeholder="nome"/>
+                  <button id="addTypeButton" class="secundaryButton" onclick="addType()">Adicionar</button>
+               </div>
             </div>
-               
-              </div>
          </div>
       </main>
       <script type="text/javascript" src="mainPage.js"></script>

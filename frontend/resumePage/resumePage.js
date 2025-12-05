@@ -59,11 +59,11 @@ function sortTable(columnIndex, tableName, direction) {
     // Toggle direction per column
     sortDirection[columnIndex] = !sortDirection[columnIndex];
 
-    
+
 
     let multiplier = sortDirection[columnIndex] ? 1 : -1;
 
-    if(direction !== undefined)
+    if (direction !== undefined)
         multiplier = 1;
 
     const sortedRows = rows.sort((a, b) => {
@@ -81,7 +81,7 @@ function sortTable(columnIndex, tableName, direction) {
             if (d1 > d2)
                 return 1 * multiplier;
             if (d1 < d2)
-                 return -1 * multiplier;
+                return -1 * multiplier;
             return 0;
         }
 
@@ -114,6 +114,6 @@ function isDateDMY(str) {
 }
 
 function dateFromDMY(str) {
-  const [d, m, y] = str.split("/").map(Number);
-  return new Date(y, m - 1, d);
+    const [d, m, y] = str.split("/").map(Number);
+    return new Date(y, m - 1, d);
 }

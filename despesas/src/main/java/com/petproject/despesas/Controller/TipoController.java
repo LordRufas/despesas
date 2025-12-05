@@ -29,7 +29,7 @@ public class TipoController {
         this.tipo = tipo;
     }
 
-    @GetMapping("tipo/get")
+    @PostMapping("tipo/get")
     public ResponseEntity<getTipoResponse> getTipo(HttpServletRequest request, HttpServletResponse response, @RequestBody getTipoRequest input){
         if(input.getUsername() == null)
             return ResponseEntity.badRequest()

@@ -19,53 +19,29 @@
          <div id="mainDiv">
             <div id="transacaoDiv">
                <div>
-                 <input type="month" id="transacaoCalendario" name="transacaoCalendario" min="2018-03" value="2025-11" />                
+                  <input type="month" id="transacaoCalendario" name="transacaoCalendario" min="2018-03" value="2025-11" />                
                   <button id ="searchButton" class="secundaryButton" onclick="searchTransactions()">Pesquisar</button>
                   <p></p>
                   <div class ="tableDiv">
-                  <table id="typeTable">
-                     <thead>
-                        <tr>
-                           <th onclick="sortTable(0, 'typeTable')">Data</th>
-                           <th onclick="sortTable(1, 'typeTable')">Valor</th>
-                           <th onclick="sortTable(2, 'typeTable')">tipo de despesa</th>
-                           <th>+/-</th>
-                        </tr>
-                     </thead>
-                     <tbody>
-                        <tr>
-                           <td>28/11/2025</td>
-                           <td>123,45€</td>
-                           <td>Salario</td>
-                           <td>receita</td>
-                        </tr>
-                        <tr>
-                           <td>18/11/2025</td>
-                           <td>0,45€</td>
-                           <td>gasoleo</td>
-                           <td>despesa</td>
-                        </tr>
-                        <tr>
-                           <td>18/11/2025</td>
-                           <td>0,45€</td>
-                           <td>batatas</td>
-                           <td>despesa</td>
-                        </tr>
-                        <tr>
-                           <td>18/11/2025</td>
-                           <td>0,45€</td>
-                           <td>couves</td>
-                           <td>despesa</td>
-                        </tr>
-                     </tbody>
-                  </table>
-</div>
+                     <table id="typeTable">
+                        <thead>
+                           <tr>
+                              <th onclick="sortTable(0, 'typeTable')">Data</th>
+                              <th onclick="sortTable(1, 'typeTable')">Valor</th>
+                              <th onclick="sortTable(2, 'typeTable')">tipo de despesa</th>
+                              <th>+/-</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                     </table>
+                  </div>
                </div>
             </div>
             <div id="graficDiv">
                <h2>Resumo das transações exibidas</h2>
-<div class="tableDiv" id = "resumeTable">
-               <table>
+               <div class="tableDiv" id = "resumeTable">
+                  <table>
                      <thead>
                         <tr>
                            <th onclick="sortTable(0, 'resumeTable')">Valor total</th>
@@ -73,26 +49,9 @@
                         </tr>
                      </thead>
                      <tbody>
-                        <tr>
-                           <td>123,45€</td>
-                           <td>Salario</td>
-                        </tr>
-                        <tr>
-                           <td>0,45€</td>
-                           <td>gasoleo</td>
-                        </tr>
-                        <tr>
-                           <td>0,45€</td>
-                           <td>batatas</td>
-                        </tr>
-                        <tr>
-                           <td>0,45€</td>
-                           <td>couves</td>
-                        </tr>
                      </tbody>
                   </table>
-                  </div>
-               
+               </div>
             </div>
          </div>
       </main>
