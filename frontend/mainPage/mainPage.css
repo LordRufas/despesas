@@ -253,7 +253,7 @@ thead th {
 }
 
 
-#delButton, #confirmButton{
+.delButton, .confirmButton{
   
   flex-direction: column;
   align-items: center;
@@ -273,7 +273,7 @@ thead th {
  
 }
 
-#confirmButton{
+.confirmButton{
  background: green;
  
 }

@@ -61,7 +61,26 @@ function addTotal() {
         let valueCell = newRow.insertCell(1);
         
         let delCell = newRow.insertCell(2);
-        delCell.appendChild(document.createTextNode(`d`));
+        let btn = document.createElement("button");
+
+        btn.onclick = function () {
+            confirmDel(btn);   // pass button reference
+        };
+
+    btn.className = "delButton";
+        delCell.appendChild(btn );
+        btn.textContent = "X";
+
+        btn = document.createElement("button");
+
+        btn.className = "confirmButton";
+        btn.textContent = "V";
+
+        btn.onclick = function () {
+            delRow(btn);   // pass button reference
+        };
+        btn.hidden=true;
+        delCell.appendChild(btn );
 
         let newText = document.createTextNode(`${name}`);
         nameCell.appendChild(newText);
@@ -73,6 +92,8 @@ function addTotal() {
         newOption.text = name;
         combobox.appendChild(newOption);
         sortTable(0,"totaisTable", 1);
+        
+        sortComboBox(combobox);
     }
 
 }
@@ -97,8 +118,27 @@ function addTransaction() {
         let typeCell = newRow.insertCell(2);
         let expenseCell = newRow.insertCell(3);
         let totalCell = newRow.insertCell(4);
-        let delCell = newRow.insertCell(5);
-        delCell.appendChild(document.createTextNode(`d`));
+         let delCell = newRow.insertCell(5);
+        let btn = document.createElement("button");
+
+        btn.onclick = function () {
+            confirmDel(btn);   // pass button reference
+        };
+
+        btn.className = "delButton";
+        btn.textContent = "X";
+        delCell.appendChild(btn );
+
+        btn = document.createElement("button");
+
+        btn.className = "confirmButton";
+        btn.textContent = "V";
+
+        btn.onclick = function () {
+            delRow(btn);   // pass button reference
+        };
+        btn.hidden=true;
+        delCell.appendChild(btn );
 
         let correctDate = convertDate(date);
         let newText = document.createTextNode(`${correctDate}`);
@@ -139,9 +179,27 @@ function addType() {
 
         let nameCell = newRow.insertCell(0);
         
-        let delCell = newRow.insertCell(1);
-        delCell.appendChild(document.createTextNode(`d`));
+       let delCell = newRow.insertCell(1);
+        let btn = document.createElement("button");
 
+        btn.onclick = function () {
+            confirmDel(btn);   // pass button reference
+        };
+
+    btn.className = "delButton";
+    btn.textContent = "X";
+        delCell.appendChild(btn );
+
+        btn = document.createElement("button");
+
+        btn.className = "confirmButton";
+        btn.textContent = "V";
+
+        btn.onclick = function () {
+            delRow(btn);   // pass button reference
+        };
+        btn.hidden=true;
+        delCell.appendChild(btn );
         let newText = document.createTextNode(`${name}`);
         nameCell.appendChild(newText);
         let combobox = document.getElementById("transactionTypeInputCombobox");
@@ -151,6 +209,7 @@ function addType() {
         // Add it to the select
         combobox.appendChild(newOption);
         sortTable( 0,"transactionTypeTable", 1);
+        sortComboBox(combobox);
     }
 
 }
@@ -259,12 +318,82 @@ function dateFromDMY(str) {
   return new Date(y, m - 1, d);
 }
 
-function confirmDel(id){
-    document.getElementById('confirmButton').hidden = false;
-    document.getElementById('delButton').hidden = true;
+function confirmDel(button){
+    let row = button.closest("tr");
+    let table = button.closest("table");
+    let index = -1;
+    switch(table.id) {
+       case 'totaisTable':
+            index = 2;
+            break;
+        case 'transacaoTable':
+            index = 5;
+            break;
+        case 'transactionTypeTable':
+            index = 1;
+            break;
+    }
+        row.cells[index].children[0].hidden = true;
+         row.cells[index].children[1].hidden = false    ;
 }
 
-function delRow(id){
-    document.getElementById('confirmButton').hidden = true;
-    document.getElementById('delButton').hidden = false;
+function delRow(button){
+    let row = button.closest("tr");
+    let table = button.closest("table");
+    table.deleteRow(row.rowIndex);
+    sortTable(0,table.id);
+    if(table.id === 'totaisTable')
+        updateTotais();
+    else
+        updateType();
+}
+
+
+function updateTotais(){
+    let table = document.getElementById('totaisTable');
+     let combobox = document.getElementById("transactionTotalInputCombobox");
+
+
+      for(let j = combobox.options.length ; j>=0; j--) {
+    combobox.remove(j);
+    }
+     for (let i = 1; i < table.rows.length; i++) {
+        const newOption = document.createElement('option');
+        newOption.text = table.rows[i].cells[0].textContent;
+        combobox.appendChild(newOption);
+     }
+     sortComboBox(combobox);
+    
+}
+
+function updateType(){
+     let table = document.getElementById('transactionTypeTable');
+     let combobox = document.getElementById("transactionTypeInputCombobox");
+
+
+     for(let j = combobox.options.length ; j>=0; j--) {
+    combobox.remove(j);
+    }
+     for (let i = 1; i < table.rows.length; i++) {
+        const newOption = document.createElement('option');
+        newOption.text = table.rows[i].cells[0].textContent;
+        combobox.appendChild(newOption);
+     }
+     sortComboBox(combobox);
+    
+}
+
+function sortComboBox(combobox) {
+
+    // Convert HTMLCollection to array
+    const options = Array.from(combobox.options);
+
+    // Sort options alphabetically by text
+    options.sort((a, b) => a.text.localeCompare(b.text));
+
+    // Remove existing options
+    combobox.innerHTML = "";
+
+    // Add sorted options back
+    options.forEach(option => combobox.add(option));
 }
