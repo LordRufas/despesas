@@ -21,8 +21,8 @@ import static com.petproject.despesas.Util.Utilities.ConvertResponseToRows;
 @Component
 public class ExcelRepository {
 
-    private final String templateFilePath = "src/main/resources/templates/Template.xlsx";
-    private final String excelPath = "src/main/resources/excelFiles/";
+    public final String templateFilePath = "src/main/resources/templates/Template.xlsx";
+    public final String excelPath = "src/main/resources/excelFiles/";
 
 
     /*
@@ -32,7 +32,7 @@ public class ExcelRepository {
     * @exceptions n/a
     *
     * */
-    private boolean doesTheFileExist(String name){
+    public boolean doesTheFileExist(String name){
         String path = "src/main/resources/excelFiles/" + name + ".xlsx";
         File file = new File(path);
         return file.exists();
@@ -50,7 +50,7 @@ public class ExcelRepository {
      * @exceptions IOException if the file doesn't exist
      *
      * */
-    private String addToExcelFile(String username, String sheetName, ArrayList<String> columnNames, ArrayList<Object> data){
+    public String addToExcelFile(String username, String sheetName, ArrayList<String> columnNames, ArrayList<Object> data){
         String filePath = excelPath+username+".xlsx";
         try{
              FileInputStream fis = new FileInputStream(new File(filePath));
@@ -119,7 +119,7 @@ public class ExcelRepository {
      * @exceptions IOException if the file doesn't exist
      *
      * */
-    private Column ReadFromFile(String username, String sheetName, String columnName){
+    public Column ReadFromFile(String username, String sheetName, String columnName){
         String filePath = excelPath + username + ".xlsx";
         try{
             FileInputStream fis = new FileInputStream(new File(filePath));
@@ -195,7 +195,7 @@ public class ExcelRepository {
      * @exceptions IOException if the file doesn't exist
      *
      * */
-    private String updateRowBasedOnOtherRow(String username, String sheetName, String columnToUpdate, String indexColumn, String searchParam, Object newData) {
+    public String updateRowBasedOnOtherRow(String username, String sheetName, String columnToUpdate, String indexColumn, String searchParam, Object newData) {
         String filePath = excelPath + username + ".xlsx";
         try {
             FileInputStream fis = new FileInputStream(new File(filePath));
@@ -301,7 +301,7 @@ public class ExcelRepository {
         }
     }
 
-    private String updateRowBasedOnMultipleRows(String username, String sheetName, ArrayList<Object> data, int indexToUpdate, Object newData) {
+    public String updateRowBasedOnMultipleRows(String username, String sheetName, ArrayList<Object> data, int indexToUpdate, Object newData) {
         String filePath = excelPath + username + ".xlsx";
         try{
 
@@ -396,7 +396,7 @@ public class ExcelRepository {
      * @exceptions IOException if the file doesn't exist
      *
      * */
-    private String updateExcelFile(String username, String sheetName, String columnName, Object oldData, Object newData) {
+    public String updateExcelFile(String username, String sheetName, String columnName, Object oldData, Object newData) {
         String filePath = excelPath + username + ".xlsx";
         try {
             FileInputStream fis = new FileInputStream(new File(filePath));
@@ -488,7 +488,7 @@ public class ExcelRepository {
      *
      * */
 
-    private String deleteFromExcelFile(String username, String sheetName, String columnName, String data) {
+    public String deleteFromExcelFile(String username, String sheetName, String columnName, String data) {
         String filePath = excelPath + username + ".xlsx";
         try{
             FileInputStream fis = new FileInputStream(new File(filePath));
@@ -576,7 +576,7 @@ public class ExcelRepository {
     }
 
 
-    private String deleteFromExcelBasedOnXFields(String username, String sheetName, ArrayList<Object> data) {
+    public String deleteFromExcelBasedOnXFields(String username, String sheetName, ArrayList<Object> data) {
         String filePath = excelPath + username + ".xlsx";
         try{
 
@@ -661,7 +661,7 @@ public class ExcelRepository {
      * @see deleteFromExcelFile
      *
      * */
-    private void reorganizeColumn(int targetRow, Sheet sheet) {
+    public void reorganizeColumn(int targetRow, Sheet sheet) {
 
         Row row = sheet.getRow(targetRow);
         if (row != null) {
@@ -683,7 +683,7 @@ public class ExcelRepository {
      * @exceptions IOException if the file doesn't exist
      *
      * */
-    private boolean checkIfExists(String username, String sheetName, String columnName, String data){
+    public boolean checkIfExists(String username, String sheetName, String columnName, String data){
         String filePath = excelPath + username + ".xlsx";
         try{
             FileInputStream fis = new FileInputStream(new File(filePath));
@@ -756,7 +756,7 @@ public class ExcelRepository {
         }
     }
 
-    private String getCellValue(Cell cell){
+    public String getCellValue(Cell cell){
         if (cell == null) return "";
 
         return switch (cell.getCellType()) {
@@ -769,434 +769,8 @@ public class ExcelRepository {
         };
     }
 
-    public ExcelWriteResponse createUser(String username, String password) {
-        try {
-            if(doesTheFileExist(username)) {
-                return new ExcelWriteResponse(400, "User already exists");
-            }
-            FileInputStream templateFile = new FileInputStream(templateFilePath);
 
-            // Create workbook from template
-            Workbook workbook = new XSSFWorkbook(templateFile);
 
-            // Save new file
-            FileOutputStream out = new FileOutputStream(excelPath + username + ".xlsx");
-            workbook.write(out);
-
-            out.close();
-            workbook.close();
-            templateFile.close();
-
-            //add fields to the new file
-            ArrayList<String> columnNames = new ArrayList<>(List.of("Utilizador", "Password"));
-            ArrayList<Object> data = new ArrayList<>(List.of(username, password));
-            String response = addToExcelFile(username, "Utilizador", columnNames,data);
-
-            if(response.equals("Success")){
-                return new ExcelWriteResponse(200, "User created successfully");
-            }
-            return new ExcelWriteResponse(500, "User creation failed: "+ response);
-        } catch (Exception e) {
-            return new ExcelWriteResponse(200,"ERROR on createUser: "+  e.toString());
-
-        }
-
-    }
-
-    public ExcelWriteResponse changeUser(String username, String password) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-
-
-            String response = updateRowBasedOnOtherRow(username,"Utilizador","Password","Utilizador", username, password);
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on changeUser: "+  e.toString());
-        }
-    }
-
-    public ExcelReadResponse doLogin(String username) {
-        try {
-            if(doesTheFileExist(username) == false)
-                return new ExcelReadResponse(404, "User not found");
-            Column column = ReadFromFile(username, "Utilizador", "Password");
-            ArrayList<Column> columns = new ArrayList<>();
-
-            columns.add(column);
-            return new ExcelReadResponse(200, "Login read successfully", columns, new ArrayList<>());
-        }catch (Exception e){
-            return new ExcelReadResponse(500, "ERROR on doLogin: "+  e.toString());
-        }
-
-    }
-
-    public ExcelReadResponse getTipo(String username) {
-
-        try {
-            if(!doesTheFileExist(username))
-                return new ExcelReadResponse(404, "User not found");
-            Column column = ReadFromFile(username, "Tipo", "Nome");
-            ArrayList<Column> columns = new ArrayList<>();
-
-            columns.add(column);
-            return new ExcelReadResponse(200, "Success", columns, new ArrayList<>());
-        }catch (Exception e){
-            return new ExcelReadResponse(500, "ERROR on getTipo: "+  e.toString());
-        }
-    }
-
-    public ExcelWriteResponse addTipo(String username, String dataToAdd) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-
-            if(checkIfExists(username,"Tipo","Nome", dataToAdd))
-                return new ExcelWriteResponse(200, "field already exists");
-
-            ArrayList<String> columnNames = new ArrayList<>(List.of("Nome"));
-            ArrayList<Object> data = new ArrayList<>(List.of(dataToAdd));
-
-
-            String response = addToExcelFile(username,"Tipo",columnNames, data);
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on addTipo: "+  e.toString());
-        }
-    }
-
-    public ExcelWriteResponse updateTipo(String username, String oldData, String newData) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-
-
-            String response = updateExcelFile(username,"Tipo","Nome", oldData, newData);
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on updateTipo: "+  e.toString());
-        }
-    }
-
-    public ExcelWriteResponse deleteTipo(String username, String data) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-            else if(!checkIfExists(username,"Tipo","Nome", data))
-                return new ExcelWriteResponse(200, "field does not exist");
-            else
-                return new ExcelWriteResponse(200, deleteFromExcelFile(username,"Tipo","Nome", data));
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on deleteTipo: "+  e.toString());
-        }
-    }
-
-    public ExcelReadResponse getTotais(String username) {
-        try {
-            if(!doesTheFileExist(username))
-                return new ExcelReadResponse(404, "User not found");
-
-            Column nameColumn = ReadFromFile(username, "Totais", "Nome");
-            Column valorColumn = ReadFromFile(username, "Totais", "Valor");
-
-            ArrayList<Column> columns = new ArrayList<>();
-
-            columns.add(nameColumn);
-            columns.add(valorColumn);
-
-            ArrayList<com.petproject.despesas.Dto.Generic.Row> rows = ConvertResponseToRows(columns);
-            return new ExcelReadResponse(200, "Success", columns, rows);
-        }catch (Exception e){
-            return new ExcelReadResponse(500, "ERROR on getTotais: "+  e.toString());
-        }
-    }
-
-    public ExcelWriteResponse addTotais(String username, String nome, Double valor) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-
-            if(checkIfExists(username,"Totais","Nome", nome))
-                return new ExcelWriteResponse(200, "field already exists");
-
-            ArrayList<String> columnNames = new ArrayList<>(List.of("Nome", "Valor"));
-            ArrayList<Object> data = new ArrayList<>(List.of(nome, valor));
-
-
-            String response = addToExcelFile(username,"Totais",columnNames, data);
-
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on addTotais: "+  e.toString());
-        }
-    }
-
-    public ExcelWriteResponse updateValorTotais(String username, String name, Double valor) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-
-
-            String response = updateRowBasedOnOtherRow(username,"Totais","Valor", "Nome",name, valor);
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on updateValorTotais: "+  e.toString());
-        }
-    }
-
-    public ExcelWriteResponse updateNomeTotais(String username, String oldName, String newName) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-
-            String response = updateExcelFile(username,"Totais","Nome", oldName, newName);
-
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on updateNomeTotais: "+  e.toString());
-        }
-    }
-
-    public ExcelWriteResponse deleteTotais(String username, String name) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-
-
-            String response = deleteFromExcelFile(username,"Totais","Nome", name);
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on deleteTotais: "+  e.toString());
-        }
-    }
-
-
-    public ExcelReadResponse getReceitaByUserViaExcel(String username) {
-        try {
-            if(!doesTheFileExist(username))
-                return new ExcelReadResponse(404, "User not found");
-
-            Column dataColumn = ReadFromFile(username, "Receitas", "Data");
-            Column tipoColumn = ReadFromFile(username, "Receitas", "Tipo");
-            Column valorColumn = ReadFromFile(username, "Receitas", "Valor");
-            Column totalColumn = ReadFromFile(username, "Receitas", "Total");
-
-            ArrayList<Column> columns = new ArrayList<>();
-
-            columns.add(dataColumn);
-            columns.add(tipoColumn);
-            columns.add(valorColumn);
-            columns.add(totalColumn);
-
-            ArrayList<com.petproject.despesas.Dto.Generic.Row> rows = ConvertResponseToRows(columns);
-            return new ExcelReadResponse(200, "Success", columns, rows);
-        }catch (Exception e){
-            return new ExcelReadResponse(500, "ERROR on getReceitaByUserViaExcel: "+  e.toString());
-        }
-
-    }
-
-    public ExcelReadResponse getDespesaByUserViaExcel(String username) {
-        try {
-            if(!doesTheFileExist(username))
-                return new ExcelReadResponse(404, "User not found");
-
-            Column dataColumn = ReadFromFile(username, "Despesas", "Data");
-            Column tipoColumn = ReadFromFile(username, "Despesas", "Tipo");
-            Column valorColumn = ReadFromFile(username, "Despesas", "Valor");
-            Column totalColumn = ReadFromFile(username, "Despesas", "Total");
-
-            ArrayList<Column> columns = new ArrayList<>();
-
-            columns.add(dataColumn);
-            columns.add(tipoColumn);
-            columns.add(valorColumn);
-            columns.add(totalColumn);
-
-            ArrayList<com.petproject.despesas.Dto.Generic.Row> rows = ConvertResponseToRows(columns);
-            return new ExcelReadResponse(200, "Success", columns, rows);
-        }catch (Exception e){
-            return new ExcelReadResponse(500, "ERROR on getDespesaByUserViaExcel: "+  e.toString());
-        }
-    }
-
-
-    public ExcelWriteResponse deleteReceita(String username, String name, String data,  double valor,String total) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-
-            String response = deleteFromExcelBasedOnXFields(username,"Receitas", new ArrayList<>(List.of(name, data, valor, total)));
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on deleteReceita: "+  e.toString());
-        }
-    }
-
-    public ExcelWriteResponse deleteDespesa(String username, String name, String data,  double valor,String total) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-
-            String response = deleteFromExcelBasedOnXFields(username,"Despesas", new ArrayList<>(List.of(name, data, valor,total)));
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on deleteDespesa: "+  e.toString());
-        }
-    }
-
-    public ExcelWriteResponse addReceita(String username, String date, String nome, String total, double value) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-
-            ArrayList<String> columnNames = new ArrayList<>(List.of("Data", "Tipo", "Valor", "Total"));
-            ArrayList<Object> data = new ArrayList<>(List.of(date, nome, value, total));
-
-
-            String response = addToExcelFile(username,"Receitas",columnNames, data);
-
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on addReceita: "+  e.toString());
-        }
-
-    }
-
-    public ExcelWriteResponse addDespesa(String username, String date, String nome, String total, double value) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-
-            ArrayList<String> columnNames = new ArrayList<>(List.of("Data", "Tipo", "Valor", "Total"));
-            ArrayList<Object> data = new ArrayList<>(List.of(date, nome, value, total));
-
-
-            String response = addToExcelFile(username,"Despesas",columnNames, data);
-
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on addDespesa: "+  e.toString());
-        }
-    }
-
-    public ExcelWriteResponse updateReceitaByValor(String username, String tipo,String data,double valor, String total, double newValor) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-            String response = updateRowBasedOnMultipleRows(username,"Receitas", new ArrayList<>(List.of(tipo, data, valor, total)),2, newValor);
-
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on updateReceitaByValor: "+  e.toString());
-        }
-    }
-
-    public ExcelWriteResponse updateDespesaByValor(String username, String tipo,String data,double valor, String total, double newValor) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-            String response = updateRowBasedOnMultipleRows(username,"Despesas", new ArrayList<>(List.of(tipo, data, valor, total)),2, newValor);
-
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on updateDespesaByValor: "+  e.toString());
-        }
-    }
-
-    public ExcelWriteResponse updateReceitaByNome(String username, String tipo,String data,double valor, String total, String newValor) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-            if(!checkIfExists(username, "Tipo","Nome", newValor ))
-                return new ExcelWriteResponse(404, "Tipo not found");
-            String response = updateRowBasedOnMultipleRows(username,"Receitas", new ArrayList<>(List.of(tipo, data, valor,total)),0, newValor);
-
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on updateReceitaByNome: "+  e.toString());
-        }
-
-    }
-
-    public ExcelWriteResponse updateDespesaByNome(String username, String tipo,String data,double valor, String total, String newValor) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-            if(!checkIfExists(username, "Tipo","Nome", newValor ))
-                return new ExcelWriteResponse(404, "Tipo not found");
-
-            String response = updateRowBasedOnMultipleRows(username,"Despesas", new ArrayList<>(List.of(tipo, data, valor, total)),0, newValor);
-
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on updateDespesaByNome: "+  e.toString());
-        }
-    }
-
-    public ExcelWriteResponse updateReceitaByData(String username, String tipo,String data,double valor, String total, String newValor) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-            String response = updateRowBasedOnMultipleRows(username,"Receitas", new ArrayList<>(List.of(tipo, data, valor, total)),1, newValor);
-
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on updateReceitaByData(: "+  e.toString());
-        }
-    }
-
-    public ExcelWriteResponse updateDespesaByData(String username, String tipo,String data,double valor, String total, String newValor) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-            String response = updateRowBasedOnMultipleRows(username,"Despesas", new ArrayList<>(List.of(tipo, data, valor, total)),1, newValor);
-
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on updateDespesaByData(: "+  e.toString());
-        }
-    }
-
-
-    public ExcelWriteResponse updateDespesaByTotal(String username, String tipo, String data, double valor, String total, String newTotal) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-            String response = updateRowBasedOnMultipleRows(username,"Despesas", new ArrayList<>(List.of(tipo, data, valor, total)),3, newTotal);
-
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on updateDespesaByData(: "+  e.toString());
-        }
-    }
-
-    public ExcelWriteResponse updateReceitaByTotal(String username, String tipo, String data, double valor, String total, String newTotal) {
-        try {
-            if (!doesTheFileExist(username))
-                return new ExcelWriteResponse(404, "User not found");
-            String response = updateRowBasedOnMultipleRows(username,"Receitas", new ArrayList<>(List.of(tipo, data, valor, total)),3, newTotal);
-
-            return new ExcelWriteResponse(200, response);
-        }catch (Exception e){
-            return new ExcelWriteResponse(500, "ERROR on updateReceitaByTotal(: "+  e.toString());
-        }
-    }
-
-
-    public ExcelReadResponse checkIfTipoExists(String username, String nome) {
-        if(checkIfExists(username, "Tipo" , "Nome", nome))
-            return new ExcelReadResponse(200, "Tipo exists");
-        else
-            return new ExcelReadResponse(200, "Tipo not found");
-    }
-
-    public ExcelReadResponse checkIfTotalExists(String username, String nome) {
-        if(checkIfExists(username, "Totais" , "Nome", nome))
-            return new ExcelReadResponse(200, "Total exists");
-        else
-            return new ExcelReadResponse(200, "Total not found");
-    }
 
 
 }

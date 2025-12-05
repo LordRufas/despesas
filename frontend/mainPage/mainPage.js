@@ -8,8 +8,9 @@ function getInitialData() {
     const username = getCookie("username");
     p.textContent = `Bem vind@ ${username}`;
 
+    getTotalsByUser(username);
+    getTypesByUser(username);
 }
-
 
 function getCookie(name) {
     const cookies = document.cookie.split("; ");
@@ -41,6 +42,40 @@ function deleteCookie(name) {
 
 function checkTransactions() {
     window.location.href = "../resumePage/resumePage.html";
+}
+
+function getTypesByUser(username){
+     fetch('http://localhost:8080/totais/byUser', {
+    method: 'GET',
+    credentials: 'include',
+    headers: {
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ username, password })
+    
+  }).then(response => {
+      // Get JSON body
+    return response.json();
+  
+  }).then(data => {
+     if(data.statusCode!== 200){
+        warningMessage.textContent = data.statusMessage;
+        warningMessage.hidden = false;
+      }
+      else{
+        document.cookie = `username=${username};path=/; max-age=86400; SameSite=Lax`;
+        window.location.href = "../mainPage/mainPage.html"
+      }
+  }).catch(error => {
+     errorMessage.textContent =  error;
+     errorMessage.hidden = false;
+     console.error("Fetch failed:", error);
+  });
+
+}
+
+function getTypesByUser(username){
+
 }
 
 function addTotal() {

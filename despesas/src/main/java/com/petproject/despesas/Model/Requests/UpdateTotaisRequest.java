@@ -4,8 +4,6 @@ import com.petproject.despesas.Model.BaseRequest;
 
 public class UpdateTotaisRequest extends BaseRequest {
 
-    private int id;
-
     private String oldNome;
 
     private String newNome;
@@ -14,13 +12,6 @@ public class UpdateTotaisRequest extends BaseRequest {
 
     private String username;
 
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
 
     public String getOldNome() {
         return oldNome;

@@ -2,7 +2,6 @@ package com.petproject.despesas.Model.Requests;
 
 public class DeleteTransacaoRequest {
 
-    private int id;
 
     private boolean receita;
 
@@ -48,13 +47,6 @@ public class DeleteTransacaoRequest {
         this.username = username;
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
 
     public boolean isReceita() {
         return receita;

@@ -7,7 +7,7 @@ import com.petproject.despesas.Model.Responses.deleteTipoResponse;
 import com.petproject.despesas.Model.Responses.getTipoResponse;
 import com.petproject.despesas.Model.Responses.updateTipoResponse;
 import com.petproject.despesas.Repository.database.TipoRepository;
-import com.petproject.despesas.Repository.excel.ExcelRepository;
+import com.petproject.despesas.Repository.excel.TypeExcelRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -24,10 +24,10 @@ public class Tipo {
 
     private TipoRepository repository;
 
-    private ExcelRepository excelRepository;
+    private TypeExcelRepository excelRepository;
 
     @Autowired
-    public Tipo(TipoRepository repository, ExcelRepository excelRepository) {
+    public Tipo(TipoRepository repository, TypeExcelRepository excelRepository) {
         this.excelRepository = excelRepository;
         this.repository = repository;
     }
@@ -97,11 +97,11 @@ public class Tipo {
         return new addTipoResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
     }
 
-    public updateTipoResponse updateTipo(String username,int id, String oldName, String newName)  {
+    public updateTipoResponse updateTipo(String username, String oldName, String newName)  {
         if(enabledExcel)
             return updateTipoViaExcel(username,oldName, newName);
         else
-            return updateTipoViaDb(id,newName);
+            return null; //updateTipoViaDb(id,newName);
 
     }
 
@@ -125,11 +125,11 @@ public class Tipo {
 
     }
 
-    public deleteTipoResponse deleteTipo(int id,String username, String nome) {
+    public deleteTipoResponse deleteTipo(String username, String nome) {
         if(enabledExcel)
             return deleteTipoViaExcel(username, nome);
         else
-            return deleteTipoViaDb(id);
+            return null; //deleteTipoViaDb(id);
     }
 
     public deleteTipoResponse deleteTipoViaExcel(String username, String nome) {

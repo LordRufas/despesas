@@ -4,17 +4,9 @@ import com.petproject.despesas.Model.BaseRequest;
 
 public class TotaisByUserRequest extends BaseRequest {
 
-    private int id;
 
     private String username;
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
+    
 
     public String getUsername() {
         return username;

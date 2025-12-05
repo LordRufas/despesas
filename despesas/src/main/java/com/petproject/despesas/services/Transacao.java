@@ -11,7 +11,7 @@ import com.petproject.despesas.Model.Responses.deleteTransacaoResponse;
 import com.petproject.despesas.Model.Responses.getTransacaoResponse;
 import com.petproject.despesas.Model.Responses.updateTransacaoResponse;
 import com.petproject.despesas.Repository.database.TransacaoRepository;
-import com.petproject.despesas.Repository.excel.ExcelRepository;
+import com.petproject.despesas.Repository.excel.TransactionExcelRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -30,23 +30,23 @@ public class Transacao {
 
     private TransacaoRepository repository;
 
-    private ExcelRepository excelRepository;
+    private TransactionExcelRepository excelRepository;
 
     private String inputdatePattern = "yyyy-MM-dd HH:mm:ss";
 
     private String outputdatePattern = "dd-MM-yyyy";
 
     @Autowired
-    public Transacao(TransacaoRepository repository,ExcelRepository excelRepository) {
+    public Transacao(TransacaoRepository repository,TransactionExcelRepository excelRepository) {
         this.repository = repository;
         this.excelRepository = excelRepository;
     }
 
-    public getTransacaoResponse getTransacaoByUser(int userId,String username ,boolean receita) {
+    public getTransacaoResponse getTransacaoByUser(String username ,boolean receita) {
         if(enabledExcel)
             return getTransacaoByUserViaExcel(username ,receita);
         else
-            return getTransacaoByUserViaDb(userId, receita);
+            return null; //getTransacaoByUserViaDb(userId, receita);
     }
 
     public getTransacaoResponse getTransacaoByUserViaExcel(String username ,boolean receita) {
@@ -137,6 +137,7 @@ public class Transacao {
         return new getTransacaoResponse(0, "Success", transacoes);
     }
 
+    @Deprecated
     public updateTransacaoResponse updateTrancacao(int id, String date, int typeId, double value, boolean receita) {
             return updateTrancacaoViaDb(id, date, typeId, value, receita);
     }
@@ -230,11 +231,11 @@ public class Transacao {
         }
     }
 
-    public deleteTransacaoResponse deleteTransacao(int id,String username, String name,String data, double valor, String total, boolean receita) {
+    public deleteTransacaoResponse deleteTransacao(String username, String name,String data, double valor, String total, boolean receita) {
         if(enabledExcel)
             return deleteTransacaoViaExcel(username, name, data, valor, total,receita);
         else
-            return deleteTransacaoViaDb(id, receita);
+            return null; //deleteTransacaoViaDb(id, receita);
 
     }
 
@@ -274,11 +275,11 @@ public class Transacao {
         }
     }
 
-    public createTransacaoResponse createTransacao(int userId,String username, String date, int typeId, String nome, double value,String total, boolean receita) {
+    public createTransacaoResponse createTransacao(String username, String date, int typeId, String nome, double value,String total, boolean receita) {
         if(enabledExcel)
             return createTransacaoViaExcel( username, date, nome, value,total, receita);
         else
-            return createTransacaoViaDb(userId, date, typeId, value,  receita);
+            return null; //createTransacaoViaDb(userId, date, typeId, value,  receita);
     }
 
     public createTransacaoResponse createTransacaoViaExcel(String username, String date, String nome, double value,String total, boolean receita) {

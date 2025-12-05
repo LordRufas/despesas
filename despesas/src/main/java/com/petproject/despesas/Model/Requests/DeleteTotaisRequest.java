@@ -4,19 +4,11 @@ import com.petproject.despesas.Model.BaseRequest;
 
 public class DeleteTotaisRequest extends BaseRequest {
 
-    private int id;
 
     private String username;
 
     private String name;
 
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
 
     public String getUsername() {
         return username;

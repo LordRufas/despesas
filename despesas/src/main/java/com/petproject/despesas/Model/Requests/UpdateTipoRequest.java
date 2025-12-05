@@ -1,8 +1,7 @@
 package com.petproject.despesas.Model.Requests;
 
-public class updateTipoRequest {
+public class UpdateTipoRequest {
 
-    private int id;
     private String oldName;
     private String newName;
     private String username;
@@ -13,14 +12,6 @@ public class updateTipoRequest {
 
     public void setUsername(String username) {
         this.username = username;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public String getOldName() {

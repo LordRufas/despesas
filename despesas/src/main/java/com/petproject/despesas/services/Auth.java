@@ -5,7 +5,7 @@ import com.petproject.despesas.Dto.Generic.ExcelWriteResponse;
 import com.petproject.despesas.Dto.Generic.StoreProcedureResponse;
 import com.petproject.despesas.Model.Responses.LoginResponse;
 import com.petproject.despesas.Repository.database.AuthRepository;
-import com.petproject.despesas.Repository.excel.ExcelRepository;
+import com.petproject.despesas.Repository.excel.AuthExcelRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -21,10 +21,10 @@ public class Auth {
 
     private final AuthRepository repository;
 
-    private final ExcelRepository excelRepository;
+    private final AuthExcelRepository excelRepository;
 
     @Autowired
-    public Auth(AuthRepository repository, ExcelRepository excelRepository) {
+    public Auth(AuthRepository repository, AuthExcelRepository excelRepository) {
         this.repository = repository;
         this.excelRepository = excelRepository;
     }

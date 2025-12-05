@@ -39,7 +39,7 @@ public class TotaisController implements TotaisInterface{
 */
 
         return ResponseEntity.ok()
-                    .body( totais.getTotaisByUser(input.getId(), input.getUsername()));
+                    .body( totais.getTotaisByUser( input.getUsername()));
     }
 
     @PostMapping("/totais/addTotais")
@@ -56,34 +56,34 @@ public class TotaisController implements TotaisInterface{
     @PostMapping("/totais/updateValorTotal")
     @Override
     public ResponseEntity<UpdateTotaisResponse> updateValorTotal(HttpServletRequest request, HttpServletResponse response,@RequestBody  UpdateTotaisRequest input) {
-        if(input.getId() == 0 || input.getOldNome() == null){
+        if(input.getOldNome() == null){
             return ResponseEntity.badRequest()
                     .body(new UpdateTotaisResponse(missingInputsException));
         }
         return ResponseEntity.ok()
-                .body( totais.updateTotais(input.getUsername(),input.getId(), input.getOldNome(),input.getNewNome(), input.getValor()));
+                .body( totais.updateTotais(input.getUsername(), input.getOldNome(),input.getNewNome(), input.getValor()));
     }
 
     @PostMapping("/totais/updateNomeTotal")
     @Override
     public ResponseEntity<UpdateTotaisResponse> updateNomeTotal(HttpServletRequest request, HttpServletResponse response,@RequestBody  UpdateTotaisRequest input) {
-        if(input.getId() == 0 || input.getOldNome() == null){
+        if(input.getOldNome() == null){
             return ResponseEntity.badRequest()
                     .body(new UpdateTotaisResponse(missingInputsException));
         }
         return ResponseEntity.ok()
-                .body( totais.updateTotais(input.getUsername(),input.getId(),input.getOldNome(),input.getNewNome(), input.getValor()));
+                .body( totais.updateTotais(input.getUsername(),input.getOldNome(),input.getNewNome(), input.getValor()));
     }
 
     @PostMapping("/totais/deleteTotais")
     @Override
     public ResponseEntity<DeleteTotaisResponse> deleteTotais(HttpServletRequest request, HttpServletResponse response,@RequestBody  DeleteTotaisRequest input) {
-        if(input.getId() == 0){
+        if(input.getName() == ""){
             return ResponseEntity.badRequest()
                     .body(new DeleteTotaisResponse(missingInputsException));
         }
         return ResponseEntity.ok()
-                .body( totais.deleteTotais(input.getId(), input.getUsername(), input.getName()));
+                .body( totais.deleteTotais( input.getUsername(), input.getName()));
 
     }
 }

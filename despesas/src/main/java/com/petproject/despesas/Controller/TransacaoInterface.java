@@ -12,15 +12,15 @@ public interface TransacaoInterface {
 
     ResponseEntity<getTransacaoResponse> getTransacaoByUser(HttpServletRequest request, HttpServletResponse response, @RequestBody GetTransacaoRequest input);
 
-    ResponseEntity<updateTransacaoResponse> updateTrancacaoNome(HttpServletRequest request, HttpServletResponse response, @RequestBody UpdateTransacaoRequest input);
+   // ResponseEntity<updateTransacaoResponse> updateTransacao(HttpServletRequest request, HttpServletResponse response, @RequestBody UpdateTransacaoRequest input);
 
-    ResponseEntity<updateTransacaoResponse> updateTrancacao(HttpServletRequest request, HttpServletResponse response, @RequestBody UpdateTransacaoRequest input);
+    ResponseEntity<updateTransacaoResponse> updateTransacaoNome(HttpServletRequest request, HttpServletResponse response, @RequestBody UpdateTransacaoByNomeRequest input);
 
-    ResponseEntity<updateTransacaoResponse> updateTrancacaoData(HttpServletRequest request, HttpServletResponse response, @RequestBody UpdateTransacaoRequest input);
+    ResponseEntity<updateTransacaoResponse> updateTransacaoData(HttpServletRequest request, HttpServletResponse response, @RequestBody UpdateTransacaoByDataRequest input);
 
-    ResponseEntity<updateTransacaoResponse> updateTrancacaoValor(HttpServletRequest request, HttpServletResponse response, @RequestBody UpdateTransacaoRequest input);
+    ResponseEntity<updateTransacaoResponse> updateTransacaoValor(HttpServletRequest request, HttpServletResponse response, @RequestBody UpdateTransacaoByValorRequest input);
 
-    ResponseEntity<updateTransacaoResponse> updateTrancacaoTotal(HttpServletRequest request, HttpServletResponse response, @RequestBody UpdateTransacaoRequest input);
+    ResponseEntity<updateTransacaoResponse> updateTransacaoTotal(HttpServletRequest request, HttpServletResponse response, @RequestBody UpdateTransacaoByTotalRequest input);
 
     ResponseEntity<deleteTransacaoResponse> deleteTransacao(HttpServletRequest request, HttpServletResponse response, @RequestBody DeleteTransacaoRequest input);
 

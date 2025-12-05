@@ -11,7 +11,7 @@ import com.petproject.despesas.Model.Responses.DeleteTotaisResponse;
 import com.petproject.despesas.Model.Responses.TotaisByUserResponse;
 import com.petproject.despesas.Model.Responses.UpdateTotaisResponse;
 import com.petproject.despesas.Repository.database.TotaisRepository;
-import com.petproject.despesas.Repository.excel.ExcelRepository;
+import com.petproject.despesas.Repository.excel.TotalExcelRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -28,19 +28,19 @@ public class Totais {
 
     private final TotaisRepository repository;
 
-    private final ExcelRepository excelRepository;
+    private final TotalExcelRepository excelRepository;
 
     @Autowired
-    public Totais(TotaisRepository repository, ExcelRepository excelRepository) {
+    public Totais(TotaisRepository repository, TotalExcelRepository excelRepository) {
         this.repository = repository;
         this.excelRepository = excelRepository;
     }
 
-    public TotaisByUserResponse getTotaisByUser(int user_id, String username) {
+    public TotaisByUserResponse getTotaisByUser(String username) {
         if(enabledExcel)
             return getTotaisByUserViaExcel(username);
         else
-            return getTotaisByUserViaDb(user_id);
+            return null; // getTotaisByUserViaDb(user_id);
     }
 
     public TotaisByUserResponse getTotaisByUserViaExcel(String username){
@@ -130,11 +130,11 @@ public class Totais {
         }
     }
 
-    public UpdateTotaisResponse updateTotais(String username, int id,  String oldNome, String newNome, Double valor){
+    public UpdateTotaisResponse updateTotais(String username, String oldNome, String newNome, Double valor){
         if(enabledExcel)
             return updateTotaisViaExcel(username, oldNome, newNome, valor);
         else
-            return updateTotaisViaDb(id, oldNome, valor);
+            return null; //updateTotaisViaDb(id, oldNome, valor);
     }
 
     public UpdateTotaisResponse updateTotaisViaExcel(String username, String oldNome, String newNome, Double valor){
@@ -162,11 +162,11 @@ public class Totais {
         }
     }
 
-    public DeleteTotaisResponse deleteTotais(int id, String username, String name) {
+    public DeleteTotaisResponse deleteTotais(String username, String name) {
         if(enabledExcel)
             return deleteTotaisViaExcel(username, name);
         else
-            return deleteTotaisViaDb(id);
+            return null; //deleteTotaisViaDb(id);
 
     }
 

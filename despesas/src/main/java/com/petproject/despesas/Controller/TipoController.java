@@ -1,9 +1,9 @@
 package com.petproject.despesas.Controller;
 
 import com.petproject.despesas.Model.Requests.addTipoRequest;
-import com.petproject.despesas.Model.Requests.deleteTipoRequest;
+import com.petproject.despesas.Model.Requests.DeleteTipoRequest;
 import com.petproject.despesas.Model.Requests.getTipoRequest;
-import com.petproject.despesas.Model.Requests.updateTipoRequest;
+import com.petproject.despesas.Model.Requests.UpdateTipoRequest;
 import com.petproject.despesas.Model.Responses.addTipoResponse;
 import com.petproject.despesas.Model.Responses.deleteTipoResponse;
 import com.petproject.despesas.Model.Responses.getTipoResponse;
@@ -48,21 +48,21 @@ public class TipoController {
     }
 
     @PostMapping("tipo/update")
-    public ResponseEntity<updateTipoResponse> updateTipo(HttpServletRequest request, HttpServletResponse response, @RequestBody updateTipoRequest input){
+    public ResponseEntity<updateTipoResponse> updateTipo(HttpServletRequest request, HttpServletResponse response, @RequestBody UpdateTipoRequest input){
         if(input.getOldName() == null || input.getNewName() == null)
             return ResponseEntity.badRequest()
                     .body(new updateTipoResponse(missingInputsException));
         return ResponseEntity.ok()
-                .body(tipo.updateTipo(input.getUsername(),input.getId(), input.getOldName(), input.getNewName()));
+                .body(tipo.updateTipo(input.getUsername(), input.getOldName(), input.getNewName()));
     }
 
     @PostMapping("tipo/delete")
-    public ResponseEntity<deleteTipoResponse> deleteTipo(HttpServletRequest request, HttpServletResponse response, @RequestBody deleteTipoRequest input){
+    public ResponseEntity<deleteTipoResponse> deleteTipo(HttpServletRequest request, HttpServletResponse response, @RequestBody DeleteTipoRequest input){
         if(input.getNome() == null)
             return ResponseEntity.badRequest()
                     .body(new deleteTipoResponse(missingInputsException));
         return ResponseEntity.ok()
-                .body(tipo.deleteTipo(input.getId(),input.getUsername(),input.getNome()));
+                .body(tipo.deleteTipo(input.getUsername(),input.getNome()));
     }
 
 

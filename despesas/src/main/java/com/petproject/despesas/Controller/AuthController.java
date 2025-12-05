@@ -4,7 +4,7 @@ import com.petproject.despesas.Model.Requests.LoginRequest;
 import com.petproject.despesas.Model.Requests.UserRequest;
 import com.petproject.despesas.Model.Responses.LoginResponse;
 import com.petproject.despesas.Repository.database.AuthRepository;
-import com.petproject.despesas.Repository.excel.ExcelRepository;
+import com.petproject.despesas.Repository.excel.AuthExcelRepository;
 import com.petproject.despesas.Services.Auth;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -23,7 +23,7 @@ public class AuthController implements AuthInterface{
 
 
     @Autowired
-    public AuthController(AuthRepository repository, ExcelRepository excelRepository) {
+    public AuthController(AuthRepository repository, AuthExcelRepository excelRepository) {
         this.auth = new Auth(repository, excelRepository);
     }
 
