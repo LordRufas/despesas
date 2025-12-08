@@ -43,6 +43,11 @@ function doReturn() {
 }
 
 function searchTransactions() {
+    deleteFromTable("typeTable");
+    deleteFromTable("resumeTable");
+    let date = document.getElementById("transacaoCalendario").value.split("-");
+    let year = date[0];
+    let month = date[1];
  fetch('http://localhost:8080/transacao/byUserAndDate', {
         method: 'POST',
         credentials: 'include',
@@ -51,8 +56,8 @@ function searchTransactions() {
         },
         body: JSON.stringify({
             "username": getCookie("username"),
-        "month":11,
-        "year":2025
+        "month":Number(month),
+        "year":Number(year)
     })
 
     }).then(response => {
@@ -62,7 +67,7 @@ function searchTransactions() {
         if (data.statusCode !== 200 ) {
            alert("Ocorreu um erro: ", data.statusMessage);
         } else { 
-		return data;
+		addDataToTable(data);
 
         }
     }).catch(error => {
@@ -72,39 +77,65 @@ function searchTransactions() {
 }
 
 
-function searchDespesas() {
+function addDataToTable(data){
+ let table = document.getElementById("typeTable");
+ let resume = new Map();
+    for (const item of data.transacoes) {
+
+        let newRow = table.insertRow(-1);
+        let name = item.nome;
+        let value = item.valor;
+        let date = item.data;
+        let receita = item.receita;
+
+        let dateCell = newRow.insertCell(0);
+                let valueCell = newRow.insertCell(1);
+        let nameCell = newRow.insertCell(2);
+
+
+        let receitaCell = newRow.insertCell(3);
+
+        let newText = document.createTextNode(`${name}`);
+        nameCell.appendChild(newText);
+
+        newText = document.createTextNode(`${value}€`);
+        valueCell.appendChild(newText);
+
+        newText = document.createTextNode(`${date}`);
+        dateCell.appendChild(newText);
+
+        if(receita === true)
+        newText =  document.createTextNode("receita");
+        else
+        newText =  document.createTextNode("despesa");
+        receitaCell.appendChild(newText);
+
+        addToMap(name,value, resume);
+
+
+    }
+    table = document.getElementById("resumeTable");
+    for(const item of resume){
+        
+        let newRow = table.insertRow(-1);
+        let name = item[0];
+        let value = item[1];
+         let nameCell = newRow.insertCell(0);
+        let valueCell = newRow.insertCell(1);
+
+          let newText = document.createTextNode(`${name}`);
+        nameCell.appendChild(newText);
+
+        newText = document.createTextNode(`${value}€`);
+        valueCell.appendChild(newText);
+
+
+    }
+    sortTable(0, "typeTable", -1);
+    sortTable(1, "resumeTable", -1);
     
+
 }
-
-
-function searchReceitas() {
-     fetch('http://localhost:8080/transacao/byUser', {
-        method: 'POST',
-        credentials: 'include',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            "username": getCookie("username"),
-        "receita":true
-        })
-
-    }).then(response => {
-        return response.json();
-
-    }).then(data => {
-        if (data.statusCode !== 200) {
-           alert("Ocorreu um erro: ", data.statusMessage);
-        } else { 
-		
-            return data;
-        }
-    }).catch(error => {
-        console.error("Fetch failed:", error);
-        alert("Ocoreu um erro: ", error);
-    });
-}
-
 
 
 let sortDirection = {};
@@ -169,4 +200,22 @@ function isDateDMY(str) {
 function dateFromDMY(str) {
     const [d, m, y] = str.split("/").map(Number);
     return new Date(y, m - 1, d);
+}
+
+function deleteFromTable(table){
+    let t = document.getElementById(table);
+    let i = t.rows.length;
+    while(t.rows.length > 1){
+         i--;
+         t.deleteRow(i);
+    }
+}
+
+
+function addToMap(key, value,map) {
+    if (map.has(key)) {
+        map.set(key, map.get(key) + value);   // sum values
+    } else {
+        map.set(key, value);                  // create new entry
+    }
 }

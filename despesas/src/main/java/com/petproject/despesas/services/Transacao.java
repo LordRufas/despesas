@@ -371,6 +371,7 @@ public class Transacao {
                 transacao.setTotal((String)r.getCells().get(3).getData());
             else
                 transacao.setTotal("N/A");
+            transacao.setReceita(true);
 
 
             transacoes.add(transacao);
@@ -385,10 +386,11 @@ public class Transacao {
 
             if(r.getCells().get(0).getData() != null) {
                 LocalDateTime dateTime1 = LocalDateTime.parse((String)r.getCells().get(0).getData(), DateTimeFormatter.ofPattern(inputdatePattern));
+               System.out.println(dateTime1.getMonthValue() + " " +  Integer.parseInt(month) + " " +  String.valueOf(dateTime1.getYear()).equals(year));
                 if( dateTime1.getMonthValue() == Integer.parseInt(month) && String.valueOf(dateTime1.getYear()).equals(year))
                    transacao.setData(dateTime1.format(DateTimeFormatter.ofPattern(outputdatePattern)) );
                 else
-                    break;
+                    continue;
             } else
                 transacao.setData("");
 
@@ -406,6 +408,7 @@ public class Transacao {
                 transacao.setTotal((String)r.getCells().get(3).getData());
             else
                 transacao.setTotal("N/A");
+            transacao.setReceita(false);
 
 
             transacoes.add(transacao);

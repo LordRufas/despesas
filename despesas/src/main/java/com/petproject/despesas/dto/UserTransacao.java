@@ -14,6 +14,8 @@ public class UserTransacao {
 
     private String total;
 
+    private boolean receita;
+
     public String getTotal() {
         return total;
     }
@@ -58,4 +60,11 @@ public class UserTransacao {
         this.nome = nome;
     }
 
+    public boolean isReceita() {
+        return receita;
+    }
+
+    public void setReceita(boolean receita) {
+        this.receita = receita;
+    }
 }
