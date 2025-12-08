@@ -8,6 +8,10 @@ public class GetTransacaoRequest {
 
     private String username;
 
+    private String month;
+
+    private String year;
+
     public String getUsername() {
         return username;
     }
@@ -30,5 +34,21 @@ public class GetTransacaoRequest {
 
     public void setUserId(int userId) {
         this.userId = userId;
+    }
+
+    public String getMonth() {
+        return month;
+    }
+
+    public void setMonth(String month) {
+        this.month = month;
+    }
+
+    public String getYear() {
+        return year;
+    }
+
+    public void setYear(String year) {
+        this.year = year;
     }
 }

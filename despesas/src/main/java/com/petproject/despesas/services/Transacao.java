@@ -94,7 +94,7 @@ public class Transacao {
 
         }
 
-        return new getTransacaoResponse(0, "Success", transacoes);
+        return new getTransacaoResponse(200, "Success", transacoes);
 
     }
 
@@ -331,4 +331,87 @@ public class Transacao {
     }
 
 
+    public getTransacaoResponse getTransacaoByUserAndDate(String username, String month, String year) {
+        ExcelReadResponse receitas = excelRepository.getReceitaByUserViaExcel(username);
+
+        ExcelReadResponse despesas = excelRepository.getDespesaByUserViaExcel(username);
+
+        if(receitas.getStatusCode() != 200 || receitas.getStatusMessage() !="Success" || despesas.getStatusCode() != 200 || despesas.getStatusMessage() !="Success")
+            return new getTransacaoResponse(500, "NOK", null);
+
+        ArrayList<UserTransacao> transacoes = new ArrayList<>();
+
+
+        for(Row r : receitas.getRows()){
+
+            UserTransacao transacao = new UserTransacao();
+
+            transacao.setId(-1);
+
+            if(r.getCells().get(0).getData() != null) {
+                LocalDateTime dateTime1 = LocalDateTime.parse((String)r.getCells().get(0).getData(), DateTimeFormatter.ofPattern(inputdatePattern));
+                if( dateTime1.getMonthValue() == Integer.parseInt(month) && String.valueOf(dateTime1.getYear()).equals(year))
+                    transacao.setData(dateTime1.format(DateTimeFormatter.ofPattern(outputdatePattern)) );
+                else
+                    break;
+            } else
+                transacao.setData("");
+
+            if(r.getCells().get(1).getData() != null)
+                transacao.setNome((String)r.getCells().get(1).getData());
+            else
+                transacao.setNome("N/A");
+
+            if(r.getCells().get(2).getData() != null)
+                transacao.setValor(Double.parseDouble((String) r.getCells().get(2).getData()));
+            else
+                transacao.setValor(-1);
+
+            if(r.getCells().get(3).getData() != null)
+                transacao.setTotal((String)r.getCells().get(3).getData());
+            else
+                transacao.setTotal("N/A");
+
+
+            transacoes.add(transacao);
+
+        }
+
+        for(Row r : despesas.getRows()){
+
+            UserTransacao transacao = new UserTransacao();
+
+            transacao.setId(-1);
+
+            if(r.getCells().get(0).getData() != null) {
+                LocalDateTime dateTime1 = LocalDateTime.parse((String)r.getCells().get(0).getData(), DateTimeFormatter.ofPattern(inputdatePattern));
+                if( dateTime1.getMonthValue() == Integer.parseInt(month) && String.valueOf(dateTime1.getYear()).equals(year))
+                   transacao.setData(dateTime1.format(DateTimeFormatter.ofPattern(outputdatePattern)) );
+                else
+                    break;
+            } else
+                transacao.setData("");
+
+            if(r.getCells().get(1).getData() != null)
+                transacao.setNome((String)r.getCells().get(1).getData());
+            else
+                transacao.setNome("N/A");
+
+            if(r.getCells().get(2).getData() != null)
+                transacao.setValor(Double.parseDouble((String) r.getCells().get(2).getData()));
+            else
+                transacao.setValor(-1);
+
+            if(r.getCells().get(3).getData() != null)
+                transacao.setTotal((String)r.getCells().get(3).getData());
+            else
+                transacao.setTotal("N/A");
+
+
+            transacoes.add(transacao);
+
+        }
+
+        return new getTransacaoResponse(200, "Success", transacoes);
+    }
 }

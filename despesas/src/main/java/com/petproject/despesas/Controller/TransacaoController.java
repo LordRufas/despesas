@@ -27,6 +27,17 @@ public class TransacaoController implements TransacaoInterface{
     }
 
 
+    @PostMapping("/transacao/byUserAndDate")
+    @Override
+    public ResponseEntity<getTransacaoResponse> getTransacaoByUserAndDate(HttpServletRequest request, HttpServletResponse response,@RequestBody GetTransacaoRequest input) {
+        if(input.getUsername() == null){
+            return ResponseEntity.badRequest()
+                    .body(new getTransacaoResponse(missingInputsException));
+        }
+        return ResponseEntity.ok()
+                .body(transacao.getTransacaoByUserAndDate(input.getUsername(), input.getMonth(), input.getYear()));
+    }
+
     @PostMapping("/transacao/byUser")
     @Override
     public ResponseEntity<getTransacaoResponse> getTransacaoByUser(HttpServletRequest request, HttpServletResponse response,@RequestBody GetTransacaoRequest input) {

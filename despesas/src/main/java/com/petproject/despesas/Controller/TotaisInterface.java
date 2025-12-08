@@ -23,6 +23,8 @@ public interface TotaisInterface {
 
     ResponseEntity<UpdateTotaisResponse> updateNomeTotal(HttpServletRequest request, HttpServletResponse response, UpdateTotaisRequest input) ;
 
+    ResponseEntity<UpdateTotaisResponse> subtractValorTotal(HttpServletRequest request, HttpServletResponse response, UpdateTotaisRequest input) ;
+
     ResponseEntity<DeleteTotaisResponse> deleteTotais(HttpServletRequest request, HttpServletResponse response, DeleteTotaisRequest input) ;
 
 }

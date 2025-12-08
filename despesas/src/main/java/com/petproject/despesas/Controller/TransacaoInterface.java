@@ -12,7 +12,9 @@ public interface TransacaoInterface {
 
     ResponseEntity<getTransacaoResponse> getTransacaoByUser(HttpServletRequest request, HttpServletResponse response, @RequestBody GetTransacaoRequest input);
 
-   // ResponseEntity<updateTransacaoResponse> updateTransacao(HttpServletRequest request, HttpServletResponse response, @RequestBody UpdateTransacaoRequest input);
+    ResponseEntity<getTransacaoResponse> getTransacaoByUserAndDate(HttpServletRequest request, HttpServletResponse response, @RequestBody GetTransacaoRequest input);
+
+    // ResponseEntity<updateTransacaoResponse> updateTransacao(HttpServletRequest request, HttpServletResponse response, @RequestBody UpdateTransacaoRequest input);
 
     ResponseEntity<updateTransacaoResponse> updateTransacaoNome(HttpServletRequest request, HttpServletResponse response, @RequestBody UpdateTransacaoByNomeRequest input);
 

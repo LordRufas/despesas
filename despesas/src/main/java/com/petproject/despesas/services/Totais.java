@@ -130,6 +130,13 @@ public class Totais {
         }
     }
 
+    public UpdateTotaisResponse subtractTotais(String username, String oldNome, String newNome, Double valor){
+        if(enabledExcel)
+            return subtractTotaisViaExcel(username, oldNome, newNome, valor);
+        else
+            return null; //updateTotaisViaDb(id, oldNome, valor);
+    }
+
     public UpdateTotaisResponse updateTotais(String username, String oldNome, String newNome, Double valor){
         if(enabledExcel)
             return updateTotaisViaExcel(username, oldNome, newNome, valor);
@@ -142,8 +149,46 @@ public class Totais {
 
         if(newNome != null)
             response = excelRepository.updateNomeTotais(username, oldNome, newNome);
-        else
+        else{
+            Double currentValue = 0.0;
+            TotaisByUserResponse totais = getTotaisByUserViaExcel(username);
+            for(UserTotais total: totais.getUserTotais()){
+                if(total.getNome().equals(oldNome)){
+                    currentValue = total.getValor();
+                    break;
+                }
+
+            }
+            currentValue = currentValue + valor;
+            response = excelRepository.updateValorTotais(username, oldNome, currentValue);
+        }
+
+
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Success")) {
+            return new UpdateTotaisResponse(totaisUpdateSuccessfully);
+        } else {
+            return new UpdateTotaisResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
+        }
+    }
+
+    public UpdateTotaisResponse subtractTotaisViaExcel(String username, String oldNome, String newNome, Double valor){
+        ExcelWriteResponse response;
+
+        if(newNome != null)
+            response = excelRepository.updateNomeTotais(username, oldNome, newNome);
+        else{
+            Double currentValue = 0.0;
+            TotaisByUserResponse totais = getTotaisByUserViaExcel(username);
+            for(UserTotais total: totais.getUserTotais()){
+                if(total.getNome().equals(oldNome)){
+                    currentValue = total.getValor();
+                    break;
+                }
+
+            }
             response = excelRepository.updateValorTotais(username, oldNome, valor);
+        }
+
 
         if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Success")) {
             return new UpdateTotaisResponse(totaisUpdateSuccessfully);

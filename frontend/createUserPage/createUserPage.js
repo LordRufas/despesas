@@ -24,7 +24,6 @@ async function doCreateUser() {
     body: JSON.stringify({ username, password })
     
   }).then(response => {
-      // Get JSON body
     return response.json();
   
   }).then(data => {

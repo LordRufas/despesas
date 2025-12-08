@@ -6,9 +6,6 @@ window.addEventListener("pageshow", () => {
         sessionStorage.clear();
         
     }
-
-    // For debugging:
-    console.log("Navigation type:", navType);
 });
 
 window.onload=function(){
@@ -55,7 +52,6 @@ async function doLogin() {
     body: JSON.stringify({ username, password })
     
   }).then(response => {
-      // Get JSON body
     return response.json();
   
   }).then(data => {

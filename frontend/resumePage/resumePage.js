@@ -43,7 +43,66 @@ function doReturn() {
 }
 
 function searchTransactions() {
-    console.log("searchtransactions");
+ fetch('http://localhost:8080/transacao/byUserAndDate', {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            "username": getCookie("username"),
+        "month":11,
+        "year":2025
+    })
+
+    }).then(response => {
+        return response.json();
+
+    }).then(data => {
+        if (data.statusCode !== 200 ) {
+           alert("Ocorreu um erro: ", data.statusMessage);
+        } else { 
+		return data;
+
+        }
+    }).catch(error => {
+        console.error("Fetch failed:", error);
+        alert("Ocoreu um erro: ", error);
+    });
+}
+
+
+function searchDespesas() {
+    
+}
+
+
+function searchReceitas() {
+     fetch('http://localhost:8080/transacao/byUser', {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            "username": getCookie("username"),
+        "receita":true
+        })
+
+    }).then(response => {
+        return response.json();
+
+    }).then(data => {
+        if (data.statusCode !== 200) {
+           alert("Ocorreu um erro: ", data.statusMessage);
+        } else { 
+		
+            return data;
+        }
+    }).catch(error => {
+        console.error("Fetch failed:", error);
+        alert("Ocoreu um erro: ", error);
+    });
 }
 
 
@@ -56,10 +115,7 @@ function sortTable(columnIndex, tableName, direction) {
     const tbody = table.querySelector("tbody");
     const rows = Array.from(tbody.querySelectorAll("tr"));
 
-    // Toggle direction per column
     sortDirection[columnIndex] = !sortDirection[columnIndex];
-
-
 
     let multiplier = sortDirection[columnIndex] ? 1 : -1;
 
@@ -70,7 +126,6 @@ function sortTable(columnIndex, tableName, direction) {
         const A = a.children[columnIndex].innerText.trim().replaceAll('€', '').replaceAll(",", ".");
         const B = b.children[columnIndex].innerText.trim().replaceAll('€', '').replaceAll(",", ".");
 
-        // numeric comparison if both are numbers
         if (isNumber(A) && isNumber(B)) {
             return (Number(A) - Number(B)) * multiplier;
         }
@@ -85,11 +140,9 @@ function sortTable(columnIndex, tableName, direction) {
             return 0;
         }
 
-        // string comparison
         return A.localeCompare(B) * multiplier;
     });
 
-    // Add rows back into the table in new order
     sortedRows.forEach(row => tbody.appendChild(row));
 }
 

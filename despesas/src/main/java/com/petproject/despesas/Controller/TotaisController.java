@@ -64,6 +64,17 @@ public class TotaisController implements TotaisInterface{
                 .body( totais.updateTotais(input.getUsername(), input.getOldNome(),input.getNewNome(), input.getValor()));
     }
 
+    @PostMapping("/totais/subtractValorTotal")
+    @Override
+    public ResponseEntity<UpdateTotaisResponse> subtractValorTotal(HttpServletRequest request, HttpServletResponse response,@RequestBody  UpdateTotaisRequest input) {
+        if(input.getOldNome() == null){
+            return ResponseEntity.badRequest()
+                    .body(new UpdateTotaisResponse(missingInputsException));
+        }
+        return ResponseEntity.ok()
+                .body( totais.subtractTotais(input.getUsername(), input.getOldNome(),input.getNewNome(), input.getValor()));
+    }
+
     @PostMapping("/totais/updateNomeTotal")
     @Override
     public ResponseEntity<UpdateTotaisResponse> updateNomeTotal(HttpServletRequest request, HttpServletResponse response,@RequestBody  UpdateTotaisRequest input) {
