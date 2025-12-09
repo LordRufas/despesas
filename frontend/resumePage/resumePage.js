@@ -72,7 +72,7 @@ function searchTransactions() {
         }
     }).catch(error => {
         console.error("Fetch failed:", error);
-        alert("Ocoreu um erro: ", error);
+        alert("Ocorreu um erro: ", error);
     });
 }
 
@@ -138,13 +138,16 @@ function addDataToTable(data){
 }
 
 
+
 let sortDirection = {};
 
 function sortTable(columnIndex, tableName, direction) {
 
     const table = document.getElementById(tableName);
     const tbody = table.querySelector("tbody");
-    const rows = Array.from(tbody.querySelectorAll("tr"));
+    let rows = [];
+    for(let i = 1;i<table.rows.length;i++)
+     rows.push(table.rows[i]);
 
     sortDirection[columnIndex] = !sortDirection[columnIndex];
 

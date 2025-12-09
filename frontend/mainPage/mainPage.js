@@ -66,7 +66,7 @@ function getTypesByUser(username) {
         }
     }).catch(error => {
         console.error("Fetch failed:", error);
-        alert("Ocoreu um erro: ", error);
+        alert("Ocorreu um erro: ", error);
     });
 
 }
@@ -93,7 +93,7 @@ function getTotaisByUser(username) {
         }
     }).catch(error => {
         console.error("Fetch failed:", error);
-        alert("Ocoreu um erro: ", error);
+        alert("Ocorreu um erro: ", error);
     });
 }
 
@@ -111,6 +111,7 @@ function addUserTotal(data) {
         let valueCell = newRow.insertCell(1);
 
         let delCell = newRow.insertCell(2);
+
         let btn = document.createElement("button");
 
         btn.onclick = function() {
@@ -131,7 +132,6 @@ function addUserTotal(data) {
         };
         btn.hidden = true;
         delCell.appendChild(btn);
-
         let newText = document.createTextNode(`${name}`);
         nameCell.appendChild(newText);
 
@@ -144,7 +144,7 @@ function addUserTotal(data) {
 
 
     }
-    sortTable(0, "totaisTable", 1);
+   sortTable(0, "totaisTable", 1);
 
     sortComboBox(combobox);
 }
@@ -190,7 +190,7 @@ function addUserType(data) {
 
 
     }
-    sortTable(0, "transactionTypeTable", 1);
+   sortTable(0, "transactionTypeTable", 1);
 
     sortComboBox(combobox);
 }
@@ -233,7 +233,7 @@ function addTotal(){
         }
     }).catch(error => {
         console.error("Fetch failed:", error);
-        alert("Ocoreu um erro: ", error);
+        alert("Ocorreu um erro: ", error);
     });
 }
 
@@ -328,7 +328,7 @@ function addTransaction() {
         }
     }).catch(error => {
         console.error("Fetch failed:", error);
-        alert("Ocoreu um erro: ", error);
+        alert("Ocorreu um erro: ", error);
     });
         
         
@@ -425,7 +425,7 @@ function addType(){
         }
     }).catch(error => {
         console.error("Fetch failed:", error);
-        alert("Ocoreu um erro: ", error);
+        alert("Ocorreu um erro: ", error);
     });
 
     }
@@ -519,7 +519,7 @@ function addToTotal(value, total) {
         }
     }).catch(error => {
         console.error("Fetch failed:", error);
-        alert("Ocoreu um erro: ", error);
+        alert("Ocorreu um erro: ", error);
     });
   
 }
@@ -548,21 +548,21 @@ function sortTable(columnIndex, tableName, direction) {
 
     const table = document.getElementById(tableName);
     const tbody = table.querySelector("tbody");
-    const rows = Array.from(tbody.querySelectorAll("tr"));
+    let rows = [];
+    for(let i = 1;i<table.rows.length;i++)
+     rows.push(table.rows[i]);
 
-    
     sortDirection[columnIndex] = !sortDirection[columnIndex];
 
     let multiplier = sortDirection[columnIndex] ? 1 : -1;
 
     if (direction !== undefined)
-        multiplier = direction;
+        multiplier = 1;
 
     const sortedRows = rows.sort((a, b) => {
         const A = a.children[columnIndex].innerText.trim().replaceAll('€', '').replaceAll(",", ".");
         const B = b.children[columnIndex].innerText.trim().replaceAll('€', '').replaceAll(",", ".");
 
-        
         if (isNumber(A) && isNumber(B)) {
             return (Number(A) - Number(B)) * multiplier;
         }
@@ -577,11 +577,9 @@ function sortTable(columnIndex, tableName, direction) {
             return 0;
         }
 
-       
         return A.localeCompare(B) * multiplier;
     });
 
-    
     sortedRows.forEach(row => tbody.appendChild(row));
 }
 
@@ -675,7 +673,7 @@ function deleteTotal(button){
         }
     }).catch(error => {
         console.error("Fetch failed:", error);
-        alert("Ocoreu um erro: ", error);
+        alert("Ocorreu um erro: ", error);
     });
     
 
@@ -714,7 +712,7 @@ function deleteTransaction(button){
         }
     }).catch(error => {
         console.error("Fetch failed:", error);
-        alert("Ocoreu um erro: ", error);
+        alert("Ocorreu um erro: ", error);
     });
     
 
@@ -745,7 +743,7 @@ function deleteType(button){
         }
     }).catch(error => {
         console.error("Fetch failed:", error);
-        alert("Ocoreu um erro: ", error);
+        alert("Ocorreu um erro: ", error);
     });
     
 
@@ -845,7 +843,7 @@ function updateTotaisValue(total, value){
         }
     }).catch(error => {
         console.error("Fetch failed:", error);
-        alert("Ocoreu um erro: ", error);
+        alert("Ocorreu um erro: ", error);
     });
 	 row.cells[j + 1].textContent = `${newTotal}€`;
       break;
@@ -855,3 +853,6 @@ function updateTotaisValue(total, value){
 }
 
 
+function editCell(button){
+console.log("cenas");
+}
