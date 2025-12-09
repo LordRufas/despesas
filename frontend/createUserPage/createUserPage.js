@@ -8,42 +8,44 @@ async function doCreateUser() {
     warningMessage.hidden = true;
     errorMessage.hidden = true;
 
-    
-    if(username == "" || password == ""){
-      warningMessage.hidden = false;
-      warningMessage.textContent = "campos invalidos";
-      return;
+
+    if (username == "" || password == "") {
+        warningMessage.hidden = false;
+        warningMessage.textContent = "campos invalidos";
+        return;
     }
 
-   fetch('http://localhost:8080/createUser', {
-    method: 'POST',
-    credentials: 'include',
-    headers: {
-        'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({ username, password })
-    
-  }).then(response => {
-    return response.json();
-  
-  }).then(data => {
-     if(data.statusCode!== 200){
-        warningMessage.textContent = data.statusMessage;
-        warningMessage.hidden = false;
-      }
-      else{
-        sessionStorage.setItem("userCreated", true);
-        window.location.href = "../loginPage/loginPage.html";
-      }
-  }).catch(error => {
-     errorMessage.textContent =  error;
-     errorMessage.hidden = false;
-     console.error("Fetch failed:", error);
-  });
+    fetch('http://localhost:8080/createUser', {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            username,
+            password
+        })
+
+    }).then(response => {
+        return response.json();
+
+    }).then(data => {
+        if (data.statusCode !== 200) {
+            warningMessage.textContent = data.statusMessage;
+            warningMessage.hidden = false;
+        } else {
+            sessionStorage.setItem("userCreated", true);
+            window.location.href = "../loginPage/loginPage.html";
+        }
+    }).catch(error => {
+        errorMessage.textContent = error;
+        errorMessage.hidden = false;
+        console.error("Fetch failed:", error);
+    });
 }
 
 async function doGoBack() {
-        sessionStorage.setItem("userCreated", false);
-        window.location.href = "../loginPage/loginPage.html";
+    sessionStorage.setItem("userCreated", false);
+    window.location.href = "../loginPage/loginPage.html";
 
 }

@@ -42,13 +42,17 @@ function doReturn() {
     window.location.href = "../mainPage/mainPage.html";
 }
 
+function goToAdminPage() {
+    window.location.href = "../adminPage/adminPage.html";
+}
+
 function searchTransactions() {
     deleteFromTable("typeTable");
     deleteFromTable("resumeTable");
     let date = document.getElementById("transacaoCalendario").value.split("-");
     let year = date[0];
     let month = date[1];
- fetch('http://localhost:8080/transacao/byUserAndDate', {
+    fetch('http://localhost:8080/transacao/byUserAndDate', {
         method: 'POST',
         credentials: 'include',
         headers: {
@@ -56,18 +60,18 @@ function searchTransactions() {
         },
         body: JSON.stringify({
             "username": getCookie("username"),
-        "month":Number(month),
-        "year":Number(year)
-    })
+            "month": Number(month),
+            "year": Number(year)
+        })
 
     }).then(response => {
         return response.json();
 
     }).then(data => {
-        if (data.statusCode !== 200 ) {
-           alert("Ocorreu um erro: ", data.statusMessage);
-        } else { 
-		addDataToTable(data);
+        if (data.statusCode !== 200) {
+            alert("Ocorreu um erro: ", data.statusMessage);
+        } else {
+            addDataToTable(data);
 
         }
     }).catch(error => {
@@ -77,9 +81,9 @@ function searchTransactions() {
 }
 
 
-function addDataToTable(data){
- let table = document.getElementById("typeTable");
- let resume = new Map();
+function addDataToTable(data) {
+    let table = document.getElementById("typeTable");
+    let resume = new Map();
     for (const item of data.transacoes) {
 
         let newRow = table.insertRow(-1);
@@ -89,7 +93,7 @@ function addDataToTable(data){
         let receita = item.receita;
 
         let dateCell = newRow.insertCell(0);
-                let valueCell = newRow.insertCell(1);
+        let valueCell = newRow.insertCell(1);
         let nameCell = newRow.insertCell(2);
 
 
@@ -104,26 +108,26 @@ function addDataToTable(data){
         newText = document.createTextNode(`${date}`);
         dateCell.appendChild(newText);
 
-        if(receita === true)
-        newText =  document.createTextNode("receita");
+        if (receita === true)
+            newText = document.createTextNode("receita");
         else
-        newText =  document.createTextNode("despesa");
+            newText = document.createTextNode("despesa");
         receitaCell.appendChild(newText);
 
-        addToMap(name,value, resume);
+        addToMap(name, value, resume);
 
 
     }
     table = document.getElementById("resumeTable");
-    for(const item of resume){
-        
+    for (const item of resume) {
+
         let newRow = table.insertRow(-1);
         let name = item[0];
         let value = item[1];
-         let nameCell = newRow.insertCell(0);
+        let nameCell = newRow.insertCell(0);
         let valueCell = newRow.insertCell(1);
 
-          let newText = document.createTextNode(`${name}`);
+        let newText = document.createTextNode(`${name}`);
         nameCell.appendChild(newText);
 
         newText = document.createTextNode(`${value}€`);
@@ -133,7 +137,7 @@ function addDataToTable(data){
     }
     sortTable(0, "typeTable", -1);
     sortTable(1, "resumeTable", -1);
-    
+
 
 }
 
@@ -146,8 +150,8 @@ function sortTable(columnIndex, tableName, direction) {
     const table = document.getElementById(tableName);
     const tbody = table.querySelector("tbody");
     let rows = [];
-    for(let i = 1;i<table.rows.length;i++)
-     rows.push(table.rows[i]);
+    for (let i = 1; i < table.rows.length; i++)
+        rows.push(table.rows[i]);
 
     sortDirection[columnIndex] = !sortDirection[columnIndex];
 
@@ -205,20 +209,20 @@ function dateFromDMY(str) {
     return new Date(y, m - 1, d);
 }
 
-function deleteFromTable(table){
+function deleteFromTable(table) {
     let t = document.getElementById(table);
     let i = t.rows.length;
-    while(t.rows.length > 1){
-         i--;
-         t.deleteRow(i);
+    while (t.rows.length > 1) {
+        i--;
+        t.deleteRow(i);
     }
 }
 
 
-function addToMap(key, value,map) {
+function addToMap(key, value, map) {
     if (map.has(key)) {
-        map.set(key, map.get(key) + value);   // sum values
+        map.set(key, map.get(key) + value); // sum values
     } else {
-        map.set(key, value);                  // create new entry
+        map.set(key, value); // create new entry
     }
 }

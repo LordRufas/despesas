@@ -11,7 +11,8 @@
       <header class="headers">
          <p id="welcomeUsername" >Bem vind@ </p>
          <div class="headerButtonDiv">
-            <button class="headerButton" id="resumoButton" onclick="doReturn()">Voltar a trás</button>
+            <button class="headerButton" id="resumoButton" onclick="doReturn()">Pagina principal</button>
+            <button class="headerButton" id="adminButton" onclick="goToAdminPage()">Editar valores</button>
             <button class="headerButton" id="logoutButton" onclick="doLogout()">Logout</button>
          </div>
       </header>
@@ -29,7 +30,7 @@
                               <th onclick="sortTable(0, 'typeTable')">Data</th>
                               <th onclick="sortTable(1, 'typeTable')">Valor</th>
                               <th onclick="sortTable(2, 'typeTable')">tipo de despesa</th>
-                              <th>+/-</th>
+                              <th onclick="sortTable(3, 'typeTable')">+/-</th>
                            </tr>
                         </thead>
                         <tbody>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Despesas</title>
+      <link rel="icon" href="../img/icon.jpg">
+      <link rel="stylesheet" href="adminPage.css">
+   </head>
+   <body>
+      <header class="headers">
+         <p id="welcomeUsername" >Bem vind@ </p>
+         <div class="headerButtonDiv">
+            <button class="headerButton" id="adminButton" onclick="goToMainPage()">Pagina principal</button>
+            <button class="headerButton" id="resumoButton" onclick="checkTransactions()">Ver transações passadas</button>
+            <button class="headerButton" id="logoutButton" onclick="doLogout()">Logout</button>
+         </div>
+      </header>
+      <main>
+         <div id="mainDiv">
+            <div id="dataDiv">
+               <div id="totaisDiv">
+                  <h2>Totais atuais</h2>
+                  <div class="tableDiv">
+                     <table id="totaisTable">
+                        <thead>
+                           <tr>
+                              <th onclick="sortTable(0, 'totaisTable')">Nome</th>
+                              <th onclick="sortTable(1, 'totaisTable')">Valor</th>
+                              <th></th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                     </table>
+                  </div>
+                  <div id="changeTotaisDiv" hidden>
+                     <input class="textBox" placeholder="nome novo" id="totalTextBox"></input>
+                     <input class="textBox" type="number" placeholder="valor novo" id="totalNumberBox"></input>
+                     <button onclick="changeRow(this)" class="editButton" id="totalButton">Confirmar</button>
+
+                  </div>
+               </div>
+            </div>
+            <div id="transactionTypeDiv">
+               <h2>Tipo de transação disponiveis</h2>
+               <div class="tableDiv">
+                  <table id="transactionTypeTable">
+                     <thead>
+                        <tr onclick="sortTable(0, 'transactionTypeTable')">
+                           <th>Nome</th>
+                           <th></th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                     </tbody>
+                  </table>
+               </div>
+                  <div id="changeTypeDiv" hidden>
+                     <input class="textBox" placeholder="nome novo" id="typeTextBox"></input>
+                     <button onclick="changeRow(this)" class="editButton" id="typeButton">Confirmar</button>
+
+                  </div>
+            </div>
+         </div>
+      </main>
+      <script type="text/javascript" src="adminPage.js"></script>
+   </body>
+</html>

@@ -44,6 +44,10 @@ function checkTransactions() {
     window.location.href = "../resumePage/resumePage.html";
 }
 
+function goToAdminPage() {
+    window.location.href = "../adminPage/adminPage.html";
+}
+
 function getTypesByUser(username) {
     fetch('http://localhost:8080/tipo/get', {
         method: 'POST',
@@ -115,7 +119,7 @@ function addUserTotal(data) {
         let btn = document.createElement("button");
 
         btn.onclick = function() {
-            confirmDel(btn); 
+            confirmDel(btn);
         };
 
         btn.className = "delButton";
@@ -128,7 +132,7 @@ function addUserTotal(data) {
         btn.textContent = "V";
 
         btn.onclick = function() {
-            delRow(btn); 
+            delRow(btn);
         };
         btn.hidden = true;
         delCell.appendChild(btn);
@@ -144,7 +148,7 @@ function addUserTotal(data) {
 
 
     }
-   sortTable(0, "totaisTable", 1);
+    sortTable(0, "totaisTable", 1);
 
     sortComboBox(combobox);
 }
@@ -163,92 +167,6 @@ function addUserType(data) {
         let btn = document.createElement("button");
 
         btn.onclick = function() {
-            confirmDel(btn); 
-        };
-
-        btn.className = "delButton";
-        delCell.appendChild(btn);
-        btn.textContent = "X";
-
-        btn = document.createElement("button");
-
-        btn.className = "confirmButton";
-        btn.textContent = "V";
-
-        btn.onclick = function() {
-            delRow(btn); 
-        };
-        btn.hidden = true;
-        delCell.appendChild(btn);
-
-        let newText = document.createTextNode(`${name}`);
-        nameCell.appendChild(newText);
-
-        const newOption = document.createElement('option');
-        newOption.text = name;
-        combobox.appendChild(newOption);
-
-
-    }
-   sortTable(0, "transactionTypeTable", 1);
-
-    sortComboBox(combobox);
-}
-
-function addTotal(){
-
-    let table = document.getElementById("totaisTable");
-
-    let name = document.getElementById("totaisNameInput").value;
-    let value = document.getElementById("totaisValueInput").value;
-
-
-    if (valueExistsInTable(name, "totaisTable")) {
-        alert("Nome já existe")
-    } else if (name === "" || value === "") {
-        alert("Os campos têm que estar preenchidos");
-    } else {
-
-  fetch('http://localhost:8080/totais/addTotais', {
-        method: 'POST',
-        credentials: 'include',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            "username": getCookie("username"),
-        "nome": name,
-        "valor":value
-        })
-
-    }).then(response => {
-        return response.json();
-
-    }).then(data => {
-        if (data.statusCode !== 200 || data.statusMessage !=="Total adicionado com sucesso") {
-           alert("Ocorreu um erro: ", data.statusMessage);
-        } else { 
-		addTotalOnTable(table, name, value);
-
-        }
-    }).catch(error => {
-        console.error("Fetch failed:", error);
-        alert("Ocorreu um erro: ", error);
-    });
-}
-
-}
-
-function addTotalOnTable(table,name,value) {
-            let newRow = table.insertRow(-1);
-
-        let nameCell = newRow.insertCell(0);
-        let valueCell = newRow.insertCell(1);
-
-        let delCell = newRow.insertCell(2);
-        let btn = document.createElement("button");
-
-        btn.onclick = function() {
             confirmDel(btn);
         };
 
@@ -262,7 +180,7 @@ function addTotalOnTable(table,name,value) {
         btn.textContent = "V";
 
         btn.onclick = function() {
-            delRow(btn); 
+            delRow(btn);
         };
         btn.hidden = true;
         delCell.appendChild(btn);
@@ -270,15 +188,101 @@ function addTotalOnTable(table,name,value) {
         let newText = document.createTextNode(`${name}`);
         nameCell.appendChild(newText);
 
-        newText = document.createTextNode(`${value}€`);
-        valueCell.appendChild(newText);
-        let combobox = document.getElementById("transactionTotalInputCombobox");
         const newOption = document.createElement('option');
         newOption.text = name;
         combobox.appendChild(newOption);
-        sortTable(0, "totaisTable", 1);
 
-        sortComboBox(combobox);
+
+    }
+    sortTable(0, "transactionTypeTable", 1);
+
+    sortComboBox(combobox);
+}
+
+function addTotal() {
+
+    let table = document.getElementById("totaisTable");
+
+    let name = document.getElementById("totaisNameInput").value;
+    let value = document.getElementById("totaisValueInput").value;
+
+
+    if (valueExistsInTable(name, "totaisTable")) {
+        alert("Nome já existe")
+    } else if (name === "" || value === "") {
+        alert("Os campos têm que estar preenchidos");
+    } else {
+
+        fetch('http://localhost:8080/totais/addTotais', {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                "username": getCookie("username"),
+                "nome": name,
+                "valor": value
+            })
+
+        }).then(response => {
+            return response.json();
+
+        }).then(data => {
+            if (data.statusCode !== 200 || data.statusMessage !== "Total adicionado com sucesso") {
+                alert("Ocorreu um erro: ", data.statusMessage);
+            } else {
+                addTotalOnTable(table, name, value);
+
+            }
+        }).catch(error => {
+            console.error("Fetch failed:", error);
+            alert("Ocorreu um erro: ", error);
+        });
+    }
+
+}
+
+function addTotalOnTable(table, name, value) {
+    let newRow = table.insertRow(-1);
+
+    let nameCell = newRow.insertCell(0);
+    let valueCell = newRow.insertCell(1);
+
+    let delCell = newRow.insertCell(2);
+    let btn = document.createElement("button");
+
+    btn.onclick = function() {
+        confirmDel(btn);
+    };
+
+    btn.className = "delButton";
+    delCell.appendChild(btn);
+    btn.textContent = "X";
+
+    btn = document.createElement("button");
+
+    btn.className = "confirmButton";
+    btn.textContent = "V";
+
+    btn.onclick = function() {
+        delRow(btn);
+    };
+    btn.hidden = true;
+    delCell.appendChild(btn);
+
+    let newText = document.createTextNode(`${name}`);
+    nameCell.appendChild(newText);
+
+    newText = document.createTextNode(`${value}€`);
+    valueCell.appendChild(newText);
+    let combobox = document.getElementById("transactionTotalInputCombobox");
+    const newOption = document.createElement('option');
+    newOption.text = name;
+    combobox.appendChild(newOption);
+    sortTable(0, "totaisTable", 1);
+
+    sortComboBox(combobox);
 
 }
 
@@ -292,105 +296,104 @@ function addTransaction() {
     let expense = document.getElementById("transactionTypeInputCheckbox");
     let total = document.getElementById("transactionTotalInputCombobox").value;
 
-        
- if (date === "" || value === "") {
+
+    if (date === "" || value === "") {
         alert("Os campos têm que estar preenchidos")
-    }
-    else{
-         fetch('http://localhost:8080/transacao/createTransacao', {
-        method: 'POST',
-        credentials: 'include',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            "username": getCookie("username"),
-  "date": date + " 00:00:00",
-  "value":value,
-  "receita":expense.checked  ,
-  "total":total,
-  "nome":type
-        })
+    } else {
+        fetch('http://localhost:8080/transacao/createTransacao', {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                "username": getCookie("username"),
+                "date": date + " 00:00:00",
+                "value": value,
+                "receita": expense.checked,
+                "total": total,
+                "nome": type
+            })
 
-    }).then(response => {
-        return response.json();
+        }).then(response => {
+            return response.json();
 
-    }).then(data => {
-        if (data.statusCode !== 200) {
-           alert("Ocorreu um erro: ", data.statusMessage);
-        } else { 
-            if(expense.checked)
-		 addToTotal(value, total);
-        else
-            updateTotaisValue(total, value);
-         addTransactionOnTable(table, date, value, type, expense, total);
+        }).then(data => {
+            if (data.statusCode !== 200) {
+                alert("Ocorreu um erro: ", data.statusMessage);
+            } else {
+                if (expense.checked)
+                    addToTotal(value, total);
+                else
+                    updateTotaisValue(total, value);
+                addTransactionOnTable(table, date, value, type, expense, total);
 
-        }
-    }).catch(error => {
-        console.error("Fetch failed:", error);
-        alert("Ocorreu um erro: ", error);
-    });
-        
-        
+            }
+        }).catch(error => {
+            console.error("Fetch failed:", error);
+            alert("Ocorreu um erro: ", error);
+        });
+
+
     }
 }
 
 function addTransactionOnTable(table, date, value, type, expense, total) {
 
-        let newRow = table.insertRow(-1);
+    let newRow = table.insertRow(-1);
 
-        let dateCell = newRow.insertCell(0);
-        let valueCell = newRow.insertCell(1);
-        let typeCell = newRow.insertCell(2);
-        let expenseCell = newRow.insertCell(3);
-        let totalCell = newRow.insertCell(4);
-         let delCell = newRow.insertCell(5);
-        let btn = document.createElement("button");
+    let dateCell = newRow.insertCell(0);
+    let valueCell = newRow.insertCell(1);
+    let typeCell = newRow.insertCell(2);
+    let expenseCell = newRow.insertCell(3);
+    let totalCell = newRow.insertCell(4);
+    let delCell = newRow.insertCell(5);
+    let btn = document.createElement("button");
 
-        btn.onclick = function() {
-            confirmDel(btn); 
-        };
+    btn.onclick = function() {
+        confirmDel(btn);
+    };
 
-        btn.className = "delButton";
-        btn.textContent = "X";
-        delCell.appendChild(btn);
+    btn.className = "delButton";
+    btn.textContent = "X";
+    delCell.appendChild(btn);
 
-        btn = document.createElement("button");
+    btn = document.createElement("button");
 
-        btn.className = "confirmButton";
-        btn.textContent = "V";
+    btn.className = "confirmButton";
+    btn.textContent = "V";
 
-        btn.onclick = function() {
-            delRow(btn); 
-        };
-        btn.hidden = true;
-        delCell.appendChild(btn);
+    btn.onclick = function() {
+        delRow(btn);
+    };
+    btn.hidden = true;
+    delCell.appendChild(btn);
 
-        let correctDate = convertDate(date);
-        let newText = document.createTextNode(`${correctDate}`);
-        dateCell.appendChild(newText);
+    let correctDate = convertDate(date);
+    let newText = document.createTextNode(`${correctDate}`);
+    dateCell.appendChild(newText);
 
-        newText = document.createTextNode(`${value}€`);
-        valueCell.appendChild(newText);
+    newText = document.createTextNode(`${value}€`);
+    valueCell.appendChild(newText);
 
-        newText = document.createTextNode(`${type}`);
-        typeCell.appendChild(newText);
+    newText = document.createTextNode(`${type}`);
+    typeCell.appendChild(newText);
 
-        if (!expense.checked)
-            newText = document.createTextNode(`despesa`);
-        else
-            newText = document.createTextNode(`receita`);
-        expenseCell.appendChild(newText);
-        newText = document.createTextNode(`${total}`)
-        totalCell.appendChild(newText);
-        
-        sortTable(0, "transacaoTable", -1);
+    if (!expense.checked)
+        newText = document.createTextNode(`despesa`);
+    else
+        newText = document.createTextNode(`receita`);
+    expenseCell.appendChild(newText);
+    newText = document.createTextNode(`${total}`)
+    totalCell.appendChild(newText);
+
+    sortTable(0, "transacaoTable", -1);
 
 }
 
-function addType(){
+function addType() {
 
-     
+
     let table = document.getElementById("transactionTypeTable");
 
     let name = document.getElementById("tiposNameInput").value;
@@ -402,73 +405,73 @@ function addType(){
         alert("Os campos têm que estar preenchidos")
     } else {
 
-     fetch('http://localhost:8080/tipo/add', {
-        method: 'POST',
-        credentials: 'include',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            "username": getCookie("username"),
-        "nome": name
-        })
+        fetch('http://localhost:8080/tipo/add', {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                "username": getCookie("username"),
+                "nome": name
+            })
 
-    }).then(response => {
-        return response.json();
+        }).then(response => {
+            return response.json();
 
-    }).then(data => {
-        if (data.statusCode !== 200 || data.statusMessage !=="Tipo adicionado com sucesso") {
-           alert("Ocorreu um erro: ", data.statusMessage);
-        } else { 
-		addTypeOnTable(table, name);
+        }).then(data => {
+            if (data.statusCode !== 200 || data.statusMessage !== "Tipo adicionado com sucesso") {
+                alert("Ocorreu um erro: ", data.statusMessage);
+            } else {
+                addTypeOnTable(table, name);
 
-        }
-    }).catch(error => {
-        console.error("Fetch failed:", error);
-        alert("Ocorreu um erro: ", error);
-    });
+            }
+        }).catch(error => {
+            console.error("Fetch failed:", error);
+            alert("Ocorreu um erro: ", error);
+        });
 
     }
 }
 
 
 function addTypeOnTable(table, name) {
-   
-        let newRow = table.insertRow(-1);
 
-        let nameCell = newRow.insertCell(0);
+    let newRow = table.insertRow(-1);
 
-        let delCell = newRow.insertCell(1);
-        let btn = document.createElement("button");
+    let nameCell = newRow.insertCell(0);
 
-        btn.onclick = function() {
-            confirmDel(btn); 
-        };
+    let delCell = newRow.insertCell(1);
+    let btn = document.createElement("button");
 
-        btn.className = "delButton";
-        btn.textContent = "X";
-        delCell.appendChild(btn);
+    btn.onclick = function() {
+        confirmDel(btn);
+    };
 
-        btn = document.createElement("button");
+    btn.className = "delButton";
+    btn.textContent = "X";
+    delCell.appendChild(btn);
 
-        btn.className = "confirmButton";
-        btn.textContent = "V";
+    btn = document.createElement("button");
 
-        btn.onclick = function() {
-            delRow(btn);
-        };
-        btn.hidden = true;
-        delCell.appendChild(btn);
-        let newText = document.createTextNode(`${name}`);
-        nameCell.appendChild(newText);
-        let combobox = document.getElementById("transactionTypeInputCombobox");
-        const newOption = document.createElement('option');
-        newOption.text = name;
+    btn.className = "confirmButton";
+    btn.textContent = "V";
 
-        
-        combobox.appendChild(newOption);
-        sortTable(0, "transactionTypeTable", 1);
-        sortComboBox(combobox);
+    btn.onclick = function() {
+        delRow(btn);
+    };
+    btn.hidden = true;
+    delCell.appendChild(btn);
+    let newText = document.createTextNode(`${name}`);
+    nameCell.appendChild(newText);
+    let combobox = document.getElementById("transactionTypeInputCombobox");
+    const newOption = document.createElement('option');
+    newOption.text = name;
+
+
+    combobox.appendChild(newOption);
+    sortTable(0, "transactionTypeTable", 1);
+    sortComboBox(combobox);
 
 }
 
@@ -495,7 +498,7 @@ function convertDate(date) {
 
 function addToTotal(value, total) {
 
-      fetch('http://localhost:8080/totais/updateValorTotal', {
+    fetch('http://localhost:8080/totais/updateValorTotal', {
         method: 'POST',
         credentials: 'include',
         headers: {
@@ -503,8 +506,8 @@ function addToTotal(value, total) {
         },
         body: JSON.stringify({
             "username": getCookie("username"),
-        "oldNome": total,
-        "valor":value
+            "oldNome": total,
+            "valor": value
         })
 
     }).then(response => {
@@ -513,34 +516,34 @@ function addToTotal(value, total) {
     }).then(data => {
         if (data.statusCode !== 200) {
             console.log("NOK");
-        } else { 
-		addToTotalOnTable(value, total)
+        } else {
+            addToTotalOnTable(value, total)
 
         }
     }).catch(error => {
         console.error("Fetch failed:", error);
         alert("Ocorreu um erro: ", error);
     });
-  
+
 }
 
-function addToTotalOnTable(value, total){
+function addToTotalOnTable(value, total) {
 
-     let table = document.getElementById("totaisTable");
-        for (let i = 1; i < table.rows.length; i++) {
+    let table = document.getElementById("totaisTable");
+    for (let i = 1; i < table.rows.length; i++) {
         let row = table.rows[i];
         for (let j = 0; j < row.cells.length; j++) {
             if (row.cells[j].textContent === total) {
-  
-    let newTotal = Number(row.cells[j + 1].textContent.replaceAll('€', '')) + +Number(value);
-	 row.cells[j + 1].textContent = `${newTotal}€`;
-      break;
-	  }
-	  }
-	  }
+
+                let newTotal = Number(row.cells[j + 1].textContent.replaceAll('€', '')) + +Number(value);
+                row.cells[j + 1].textContent = `${newTotal}€`;
+                break;
+            }
+        }
+    }
 }
 
-	  
+
 
 let sortDirection = {};
 
@@ -549,8 +552,8 @@ function sortTable(columnIndex, tableName, direction) {
     const table = document.getElementById(tableName);
     const tbody = table.querySelector("tbody");
     let rows = [];
-    for(let i = 1;i<table.rows.length;i++)
-     rows.push(table.rows[i]);
+    for (let i = 1; i < table.rows.length; i++)
+        rows.push(table.rows[i]);
 
     sortDirection[columnIndex] = !sortDirection[columnIndex];
 
@@ -608,9 +611,9 @@ function dateFromDMY(str) {
     return new Date(y, m - 1, d);
 }
 
-function getCorrectDate(date){
+function getCorrectDate(date) {
     let currectDate = date.split("/");
-    return currectDate[2]+ "-" + currectDate[1]+ "-" + currectDate[0]+ " 00:00:00" ;
+    return currectDate[2] + "-" + currectDate[1] + "-" + currectDate[0] + " 00:00:00";
 }
 
 function confirmDel(button) {
@@ -632,9 +635,9 @@ function confirmDel(button) {
     row.cells[index].children[1].hidden = false;
 }
 
-function delRow(button){
+function delRow(button) {
     let table = button.closest("table");
-      switch (table.id) {
+    switch (table.id) {
         case 'totaisTable':
             deleteTotal(button);
             break;
@@ -647,10 +650,10 @@ function delRow(button){
     }
 }
 
-function deleteTotal(button){
+function deleteTotal(button) {
     let row = button.closest("tr");
 
-     fetch('http://localhost:8080/totais/deleteTotais', {
+    fetch('http://localhost:8080/totais/deleteTotais', {
         method: 'POST',
         credentials: 'include',
         headers: {
@@ -658,30 +661,30 @@ function deleteTotal(button){
         },
         body: JSON.stringify({
             "username": getCookie("username"),
-        "name": row.cells[0].textContent
+            "name": row.cells[0].textContent
         })
 
     }).then(response => {
         return response.json();
 
     }).then(data => {
-        if (data.statusCode !== 200 ) {
-           alert("Ocorreu um erro: ", data.statusMessage);
-        } else { 
-		delRowOnTable(button);
+        if (data.statusCode !== 200) {
+            alert("Ocorreu um erro: ", data.statusMessage);
+        } else {
+            delRowOnTable(button);
 
         }
     }).catch(error => {
         console.error("Fetch failed:", error);
         alert("Ocorreu um erro: ", error);
     });
-    
+
 
 }
 
-function deleteTransaction(button){
+function deleteTransaction(button) {
     let row = button.closest("tr");
-     fetch('http://localhost:8080/transacao/deleteTransacao', {
+    fetch('http://localhost:8080/transacao/deleteTransacao', {
         method: 'POST',
         credentials: 'include',
         headers: {
@@ -689,12 +692,12 @@ function deleteTransaction(button){
         },
         body: JSON.stringify({
             "username": getCookie("username"),
-        "name": row.cells[2].textContent,
-        "data":getCorrectDate(row.cells[0].textContent),
-        "valor":row.cells[1].textContent.replace('€',''),
-        "total": row.cells[4].textContent,
-        "receita": row.cells[3].textContent === "receita",
-        "id": -1
+            "name": row.cells[2].textContent,
+            "data": getCorrectDate(row.cells[0].textContent),
+            "valor": row.cells[1].textContent.replace('€', ''),
+            "total": row.cells[4].textContent,
+            "receita": row.cells[3].textContent === "receita",
+            "id": -1
 
         })
 
@@ -702,11 +705,11 @@ function deleteTransaction(button){
         return response.json();
 
     }).then(data => {
-        if (data.statusCode !== 200 ) {
-           alert("Ocorreu um erro: ", data.statusMessage);
-        } else { 
-        updateTotaisValue(row.cells[4].textContent,row.cells[1].textContent.replace('€',''))
-		delRowOnTable(button);
+        if (data.statusCode !== 200) {
+            alert("Ocorreu um erro: ", data.statusMessage);
+        } else {
+            updateTotaisValue(row.cells[4].textContent, row.cells[1].textContent.replace('€', ''))
+            delRowOnTable(button);
 
 
         }
@@ -714,13 +717,13 @@ function deleteTransaction(button){
         console.error("Fetch failed:", error);
         alert("Ocorreu um erro: ", error);
     });
-    
+
 
 }
 
-function deleteType(button){
-     let row = button.closest("tr");
-     fetch('http://localhost:8080/tipo/delete', {
+function deleteType(button) {
+    let row = button.closest("tr");
+    fetch('http://localhost:8080/tipo/delete', {
         method: 'POST',
         credentials: 'include',
         headers: {
@@ -728,24 +731,24 @@ function deleteType(button){
         },
         body: JSON.stringify({
             "username": getCookie("username"),
-        "nome": row.cells[0].textContent
+            "nome": row.cells[0].textContent
         })
 
     }).then(response => {
         return response.json();
 
     }).then(data => {
-        if (data.statusCode !== 200 ) {
-           alert("Ocorreu um erro: ", data.statusMessage);
-        } else { 
-		delRowOnTable(button);
+        if (data.statusCode !== 200) {
+            alert("Ocorreu um erro: ", data.statusMessage);
+        } else {
+            delRowOnTable(button);
 
         }
     }).catch(error => {
         console.error("Fetch failed:", error);
         alert("Ocorreu um erro: ", error);
     });
-    
+
 
 }
 
@@ -756,11 +759,10 @@ function delRowOnTable(button) {
     let table = button.closest("table");
     table.deleteRow(row.rowIndex);
     sortTable(0, table.id);
-    if (table.id === 'totaisTable'){
+    if (table.id === 'totaisTable') {
         updateTotais();
         updateTotaisValue();
-    }
-    else
+    } else
         updateType();
 }
 
@@ -811,48 +813,48 @@ function sortComboBox(combobox) {
 
 
 
-function updateTotaisValue(total, value){
+function updateTotaisValue(total, value) {
 
-     let table = document.getElementById("totaisTable");
-        for (let i = 1; i < table.rows.length; i++) {
+    let table = document.getElementById("totaisTable");
+    for (let i = 1; i < table.rows.length; i++) {
         let row = table.rows[i];
         for (let j = 0; j < row.cells.length; j++) {
             if (row.cells[j].textContent === total) {
-  
-    let newTotal = Number(row.cells[j + 1].textContent.replaceAll('€', '')) - Number(value);
-     fetch('http://localhost:8080/totais/subtractValorTotal', {
-        method: 'POST',
-        credentials: 'include',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            "username": getCookie("username"),
-        "oldNome": total,
-        "valor":newTotal
-        })
 
-    }).then(response => {
-        return response.json();
+                let newTotal = Number(row.cells[j + 1].textContent.replaceAll('€', '')) - Number(value);
+                fetch('http://localhost:8080/totais/subtractValorTotal', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        "username": getCookie("username"),
+                        "oldNome": total,
+                        "valor": newTotal
+                    })
 
-    }).then(data => {
-        if (data.statusCode !== 200) {
-            console.log("NOK");
-        } else { 
+                }).then(response => {
+                    return response.json();
 
+                }).then(data => {
+                    if (data.statusCode !== 200) {
+                        console.log("NOK");
+                    } else {
+
+                    }
+                }).catch(error => {
+                    console.error("Fetch failed:", error);
+                    alert("Ocorreu um erro: ", error);
+                });
+                row.cells[j + 1].textContent = `${newTotal}€`;
+                break;
+            }
         }
-    }).catch(error => {
-        console.error("Fetch failed:", error);
-        alert("Ocorreu um erro: ", error);
-    });
-	 row.cells[j + 1].textContent = `${newTotal}€`;
-      break;
-	  }
-	  }
-	  }
+    }
 }
 
 
-function editCell(button){
-console.log("cenas");
+function editCell(button) {
+    console.log("cenas");
 }
