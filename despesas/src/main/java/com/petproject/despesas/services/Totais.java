@@ -137,6 +137,13 @@ public class Totais {
             return null; //updateTotaisViaDb(id, oldNome, valor);
     }
 
+    public UpdateTotaisResponse changeTotais(String username, String oldNome, String newNome, Double valor){
+        if(enabledExcel)
+            return changeTotaisViaExcel(username, oldNome, newNome, valor);
+        else
+            return null; //updateTotaisViaDb(id, oldNome, valor);
+    }
+
     public UpdateTotaisResponse updateTotais(String username, String oldNome, String newNome, Double valor){
         if(enabledExcel)
             return updateTotaisViaExcel(username, oldNome, newNome, valor);
@@ -186,6 +193,23 @@ public class Totais {
                 }
 
             }
+            response = excelRepository.updateValorTotais(username, oldNome, valor);
+        }
+
+
+        if (response.getStatusCode() == 200 && response.getStatusMessage().equals("Success")) {
+            return new UpdateTotaisResponse(totaisUpdateSuccessfully);
+        } else {
+            return new UpdateTotaisResponse(new Exceptions(response.getStatusCode(), response.getStatusMessage()));
+        }
+    }
+
+    public UpdateTotaisResponse changeTotaisViaExcel(String username, String oldNome, String newNome, Double valor){
+        ExcelWriteResponse response;
+
+        if(newNome != null)
+            response = excelRepository.updateNomeTotais(username, oldNome, newNome);
+        else{
             response = excelRepository.updateValorTotais(username, oldNome, valor);
         }
 

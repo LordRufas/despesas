@@ -48,7 +48,10 @@ function goToAdminPage() {
 
 function searchTransactions() {
     deleteFromTable("typeTable");
-    deleteFromTable("resumeTable");
+    deleteFromTable("despesasTable");
+    deleteFromTable("receitasTable");
+    let warning = document.getElementById("warningMessage");
+    warning.hidden = true;
     let date = document.getElementById("transacaoCalendario").value.split("-");
     let year = date[0];
     let month = date[1];
@@ -70,20 +73,22 @@ function searchTransactions() {
     }).then(data => {
         if (data.statusCode !== 200) {
             alert("Ocorreu um erro: ", data.statusMessage);
-        } else {
+        } else if(data.transacoes.length === 0){
+            warning.hidden = false;
+        }else{
             addDataToTable(data);
-
         }
     }).catch(error => {
         console.error("Fetch failed:", error);
-        alert("Ocorreu um erro: ", error);
+        alert("Ocorreu um erro: " + error);
     });
 }
 
 
 function addDataToTable(data) {
     let table = document.getElementById("typeTable");
-    let resume = new Map();
+    let receitas = new Map();
+    let despesas = new Map();
     for (const item of data.transacoes) {
 
         let newRow = table.insertRow(-1);
@@ -108,18 +113,37 @@ function addDataToTable(data) {
         newText = document.createTextNode(`${date}`);
         dateCell.appendChild(newText);
 
-        if (receita === true)
+        if (receita === true){
             newText = document.createTextNode("receita");
-        else
+            addToMap(name, value, receitas);
+        }
+        else{
             newText = document.createTextNode("despesa");
+            addToMap(name, value, despesas);
+        }
         receitaCell.appendChild(newText);
-
-        addToMap(name, value, resume);
 
 
     }
-    table = document.getElementById("resumeTable");
-    for (const item of resume) {
+    table = document.getElementById("despesasTable");
+    for (const item of despesas) {
+
+        let newRow = table.insertRow(-1);
+        let name = item[0];
+        let value = item[1];
+        let nameCell = newRow.insertCell(0);
+        let valueCell = newRow.insertCell(1);
+
+        let newText = document.createTextNode(`${name}`);
+        nameCell.appendChild(newText);
+
+        newText = document.createTextNode(`${value}€`);
+        valueCell.appendChild(newText);
+
+
+    }
+     table = document.getElementById("receitasTable");
+    for (const item of receitas) {
 
         let newRow = table.insertRow(-1);
         let name = item[0];
@@ -136,7 +160,8 @@ function addDataToTable(data) {
 
     }
     sortTable(0, "typeTable", -1);
-    sortTable(1, "resumeTable", -1);
+    sortTable(1, "despesasTable", -1);
+    sortTable(1, "receitasTable", -1);
 
 
 }

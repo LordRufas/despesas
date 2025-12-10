@@ -342,7 +342,7 @@ public class Transacao {
         ArrayList<UserTransacao> transacoes = new ArrayList<>();
 
 
-        for(Row r : receitas.getRows()){
+       for(Row r : receitas.getRows()){
 
             UserTransacao transacao = new UserTransacao();
 
@@ -353,7 +353,7 @@ public class Transacao {
                 if( dateTime1.getMonthValue() == Integer.parseInt(month) && String.valueOf(dateTime1.getYear()).equals(year))
                     transacao.setData(dateTime1.format(DateTimeFormatter.ofPattern(outputdatePattern)) );
                 else
-                    break;
+                    continue;
             } else
                 transacao.setData("");
 
@@ -377,7 +377,6 @@ public class Transacao {
             transacoes.add(transacao);
 
         }
-
         for(Row r : despesas.getRows()){
 
             UserTransacao transacao = new UserTransacao();

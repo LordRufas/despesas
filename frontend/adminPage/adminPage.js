@@ -35,7 +35,7 @@ function getTypesByUser(username) {
         }
     }).catch(error => {
         console.error("Fetch failed:", error);
-        alert("Ocorreu um erro: ", error);
+        alert("Ocorreu um erro: " + error);
     });
 
 }
@@ -62,7 +62,7 @@ function getTotaisByUser(username) {
         }
     }).catch(error => {
         console.error("Fetch failed:", error);
-        alert("Ocorreu um erro: ", error);
+        alert("Ocorreu um erro: " + error);
     });
 }
 
@@ -253,8 +253,8 @@ function addToMap(key, value, map) {
     }
 }
 
-function changeData(button){
-     let row = button.closest("tr");
+function changeData(button) {
+    let row = button.closest("tr");
     let table = button.closest("table");
     let index = -1;
     switch (table.id) {
@@ -267,73 +267,211 @@ function changeData(button){
     }
 }
 
-function changeTransactionType(row){
+function changeTransactionType(row) {
     let div = document.getElementById("changeTypeDiv");
-    div.hidden= false;
+    div.hidden = false;
     let textbox = document.getElementById("typeTextBox");
-    textbox.placeholder= row.cells[0].textContent ;
-    
+    textbox.placeholder = row.cells[0].textContent;
+
 }
 
-function changeTotais(row){
+function changeTotais(row) {
     let div = document.getElementById("changeTotaisDiv");
-    div.hidden= false;
+    div.hidden = false;
     let textbox = document.getElementById("totalTextBox");
-    textbox.placeholder= row.cells[0].textContent ;
+    textbox.placeholder = row.cells[0].textContent;
     let numberBox = document.getElementById("totalNumberBox");
-    numberBox.placeholder= row.cells[1].textContent;
+    numberBox.placeholder = row.cells[1].textContent;
 }
 
-function changeRow(button){
+function changeRow(button) {
     let id = button.id;
-    if(id ==='totalButton'){
+    if (id === 'totalButton') {
         let oldText = document.getElementById("totalTextBox").placeholder;
         let oldNumber = document.getElementById("totalNumberBox").placeholder;
         let newText = document.getElementById("totalTextBox").value;
         let newNumber = document.getElementById("totalNumberBox").value;
 
-        if(newText === '' || newNumber === '')
+        if (newText === '' || newNumber === '')
             alert("Os campos têm que estar preenchidos");
-        else if(valueExistsInTable(newText, 'totaisTable')){
+        else if (valueExistsInTable(newText, 'totaisTable') && newNumber === oldNumber) {
             alert("O nome já existe");
-        }
-        else{
-            let row = getRow(oldText, 'totaisTable')
-            row.cells[0].textContent = newText;
-            row.cells[1].textContent = newNumber + '€';
+        } else {
+            if (oldText === newText && newNumber !== oldNumber) {
+                fetch('http://localhost:8080/totais/changeValorTotal', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        "username": getCookie("username"),
+                        "oldNome": oldText,
+                        "valor": newNumber
+                    })
 
-            let div = document.getElementById("changeTotaisDiv");
-            div.hidden= true;
-            let textbox = document.getElementById("totalTextBox");
-            textbox.placeholder= '' ;
-            textbox.value= '' ;
-            let numberBox = document.getElementById("totalNumberBox");
-            numberBox.placeholder= '';
-            numberBox.value=''
+                }).then(response => {
+                    return response.json();
+
+                }).then(data => {
+                    if (data.statusCode !== 200) {
+                        alert("Ocorreu um erro: " + data.statusMessage);
+                    } else {
+
+                        updateTotaisTable(oldText, newText, newNumber);
+                    }
+                }).catch(error => {
+                    console.error("Fetch failed:", error);
+                    alert("Ocorreu um erro: " + error);
+                });
+
+            } else if (oldText !== newText && newNumber.replace('€','') === oldNumber.replace('€','')) {
+                fetch('http://localhost:8080/totais/updateNomeTotal', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        "username": getCookie("username"),
+                        "oldNome": oldText,
+                        "newNome": newText,
+                        "valor": oldNumber.replace('€','')
+                    })
+
+                }).then(response => {
+                    return response.json();
+
+                }).then(data => {
+                    if (data.statusCode !== 200) {
+                        alert("Ocorreu um erro: " + data.statusMessage);
+                    } else {
+
+                        updateTotaisTable(oldText, newText, newNumber);
+                    }
+                }).catch(error => {
+                    console.error("Fetch failed:", error);
+                    alert("Ocorreu um erro: " + error);
+                });
+
+            } else if (oldText !== newText && newNumber !== oldNumber) {
+                fetch('http://localhost:8080/totais/updateNomeTotal', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        "username": getCookie("username"),
+                        "oldNome": oldText,
+                        "newNome": newText,
+                        "valor": oldNumber.replace('€','')
+                    })
+
+                }).then(response => {
+                    return response.json();
+
+                }).then(data => {
+                    if (data.statusCode !== 200) {
+                        alert("Ocorreu um erro: " + data.statusMessage);
+                    } else {
+
+                        fetch('http://localhost:8080/totais/changeValorTotal', {
+                            method: 'POST',
+                            credentials: 'include',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                "username": getCookie("username"),
+                                "oldNome": newText,
+                                "valor": newNumber.replace('€','')
+                            })
+
+                        }).then(response => {
+                            return response.json();
+
+                        }).then(data => {
+                            if (data.statusCode !== 200) {
+                                alert("Ocorreu um erro: " + data.statusMessage);
+                            } else {
+
+                                updateTotaisTable(oldText, newText, newNumber);
+                            }
+                        }).catch(error => {
+                            console.error("Fetch failed:", error);
+                            alert("Ocorreu um erro: " + error);
+                        });
+                    }
+                }).catch(error => {
+                    console.error("Fetch failed:", error);
+                    alert("Ocorreu um erro: " + error);
+                });
+            }
+
         }
-    }
-    else{
+    } else {
         let oldText = document.getElementById("typeTextBox").placeholder;
         let newText = document.getElementById("typeTextBox").value;
-        if(newText === '')
+        if (newText === '')
             alert("Os campos têm que estar preenchidos");
-         else if(valueExistsInTable(newText, 'transactionTypeTable')){
+        else if (valueExistsInTable(newText, 'transactionTypeTable')) {
             alert("O nome já existe");
-        }
-        else{
-            let row = getRow(oldText, 'transactionTypeTable')
-            row.cells[0].textContent = newText;
-            let div = document.getElementById("changeTypeDiv");
-            div.hidden= true;
-            let textbox = document.getElementById("typeTextBox");
-            textbox.placeholder= '' ;
-            textbox.value= '' ;
+        } else {
+            fetch('http://localhost:8080/tipo/update', {
+                method: 'POST',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    "username": getCookie("username"),
+                    "oldName": oldText,
+                    "newName": newText
+                })
+
+            }).then(response => {
+                return response.json();
+
+            }).then(data => {
+                if (data.statusCode !== 200) {
+                    alert("Ocorreu um erro: " + data.statusMessage);
+                } else {
+                    let row = getRow(oldText, 'transactionTypeTable')
+                    row.cells[0].textContent = newText;
+                    let div = document.getElementById("changeTypeDiv");
+                    div.hidden = true;
+                    let textbox = document.getElementById("typeTextBox");
+                    textbox.placeholder = '';
+                    textbox.value = '';
+
+                }
+            }).catch(error => {
+                console.error("Fetch failed:", error);
+                alert("Ocorreu um erro: " + error);
+            });
 
         }
     }
-   
 
 
+
+}
+
+function updateTotaisTable(oldText, newText, newNumber) {
+
+    let row = getRow(oldText, 'totaisTable')
+    row.cells[0].textContent = newText;
+    row.cells[1].textContent = newNumber + '€';
+
+    let div = document.getElementById("changeTotaisDiv");
+    div.hidden = true;
+    let textbox = document.getElementById("totalTextBox");
+    textbox.placeholder = '';
+    textbox.value = '';
+    let numberBox = document.getElementById("totalNumberBox");
+    numberBox.placeholder = '';
+    numberBox.value = ''
 }
 
 
@@ -349,14 +487,14 @@ function valueExistsInTable(value, tableName) {
     }
 }
 
-function getRow(name, tableName){
-let table = document.getElementById(`${tableName}`);
+function getRow(name, tableName) {
+    let table = document.getElementById(`${tableName}`);
     for (let i = 1; i < table.rows.length; i++) {
         let row = table.rows[i];
-            if (row.cells[0].textContent === name) {
-                return row;
-            }
-    
+        if (row.cells[0].textContent === name) {
+            return row;
+        }
+
     }
 }
 

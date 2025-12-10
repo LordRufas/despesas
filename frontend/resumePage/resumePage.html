@@ -23,6 +23,7 @@
                   <input type="month" id="transacaoCalendario" name="transacaoCalendario" min="2018-03" value="2025-11" />                
                   <button id ="searchButton" class="secundaryButton" onclick="searchTransactions()">Pesquisar</button>
                   <p></p>
+                  <a id="warningMessage" hidden>Não existe dados nesse intervalo de tempo</a>
                   <div class ="tableDiv">
                      <table id="typeTable">
                         <thead>
@@ -39,20 +40,42 @@
                   </div>
                </div>
             </div>
-            <div id="graficDiv">
-               <h2>Resumo das transações exibidas</h2>
-               <div class="tableDiv">
-                  <table id = "resumeTable">
-                     <thead>
-                        <tr>
-                           <th onclick="sortTable(0, 'resumeTable')">Valor total</th>
-                           <th onclick="sortTable(1, 'resumeTable')">tipo de transação</th>
-                        </tr>
-                     </thead>
-                     <tbody>
-                     </tbody>
-                  </table>
+            <div id="resumodiv">
+               <div id="resumoHeaderdiv">
+               <h3>resumo das transações</h3>
+            </div>
+            <div id="subresumediv">
+                  <div id="despesasDiv">
+                  <h3>Despesas</h3>
+                  <div class="tableDiv">
+                     <table id = "despesasTable">
+                        <thead>
+                           <tr>
+                              <th onclick="sortTable(0, 'despesasTable')">Valor total</th>
+                              <th onclick="sortTable(1, 'despesasTable')">tipo de despesa</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                     </table>
+                  </div>
                </div>
+               <div id="receitasDiv">
+                  <h3>Receitas</h3>
+                  <div class="tableDiv">
+                     <table id = "receitasTable">
+                        <thead>
+                           <tr>
+                              <th onclick="sortTable(0, 'receitasTable')">Valor total</th>
+                              <th onclick="sortTable(1, 'receitasTable')">tipo de receita</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+            </div>
             </div>
          </div>
       </main>

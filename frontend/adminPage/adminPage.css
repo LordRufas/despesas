@@ -9,6 +9,7 @@
  h2{
      color: var(--primary-button-color) 
 }
+
  .tableDiv{
      max-height: 300px;
     /* visible table height */

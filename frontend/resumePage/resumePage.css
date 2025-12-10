@@ -6,7 +6,7 @@
  body{
      background-image: url('../img/main_page_background.jpeg');
 }
- h2{
+ h2,h3{
      color: var(--primary-button-color) 
 }
  .tableDiv{
@@ -142,18 +142,13 @@
      color: var(--primary-button-color);
 }
 /*main div with the body elements*/
- #mainDiv {
-     display: flex;
-    /* enable flexbox */
-     flex-direction: row;
-    /* horizontal stacking */
-     gap: 10px;
-    /* spacing between divs */
-     flex-wrap: wrap;
-    /* allows wrapping to next line if screen is small */
-     flex: 1;
-    /* each div takes equal space */
-     min-width: 250px;
+ #mainDiv{
+  display: flex;
+  justify-content: center; /* centers items horizontally */
+  align-items: center;     /* centers items vertically (optional) */
+  gap: 15px;  
+   flex-direction: center;
+  
 }
 /*button to save the changes on the backend*/
  #transacaoButtonsDiv{
@@ -164,17 +159,42 @@
 }
 /*transation div*/
  #transacaoDiv{
-     flex: 0 0 64%;
+     flex: 0 0 58%;
 }
  #transacaoDiv .secundaryButton{
      display: inline-block;
 }
- div#transacaoDiv {
-     margin-top: auto;
+#resumediv .h3{
+    display: inline-block;
+}
+ div#transacaoDiv{
      padding-left: 10px;
 }
- div#graficDiv {
-     margin-left: auto;
-     padding-right: 80px;
+
+div#subresumediv{
+    display: flex;
+    gap:10px;
+}
+div#despesasDiv h3, div#receitasDiv h3 {
+     display: flex;
+  justify-content: center; /* horizontal */
+  align-items: center;     /* vertical */
+  height: 20px; 
+}
+
+div#resumoHeaderdiv{
+   display: flex;
+  justify-content: center; /* horizontal */
+  align-items: center;     /* vertical */
+  height: 20px;           /* example */
+}
+ div#resumediv {
+  text-align: center;
+}
+
+
+
+#warningMessage{
+    color: darkgoldenrod;
 }
  
