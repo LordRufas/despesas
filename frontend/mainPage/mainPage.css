@@ -167,13 +167,13 @@
     /* enable flexbox */
      flex-direction: row;
     /* horizontal stacking */
-     gap: 10px;
+     gap: 7px;
     /* spacing between divs */
      flex-wrap: wrap;
     /* allows wrapping to next line if screen is small */
      flex: 1;
     /* each div takes equal space */
-     min-width: 250px;
+     min-width: 200px;
 }
 /*button to save the changes on the backend*/
  #transacaoButtonsDiv{

@@ -22,8 +22,8 @@
                <div>
                   <input type="month" id="transacaoCalendario" name="transacaoCalendario" min="2018-03" value="2025-11" />                
                   <button id ="searchButton" class="secundaryButton" onclick="searchTransactions()">Pesquisar</button>
-                  <p></p>
-                  <a id="warningMessage" hidden>Não existe dados nesse intervalo de tempo</a>
+                   <a id="warningMessage" hidden>Não existe dados nesse intervalo de tempo</a>
+                  <h3>Lista de transações passadas</h3>
                   <div class ="tableDiv">
                      <table id="typeTable">
                         <thead>
@@ -31,7 +31,8 @@
                               <th onclick="sortTable(0, 'typeTable')">Data</th>
                               <th onclick="sortTable(1, 'typeTable')">Valor</th>
                               <th onclick="sortTable(2, 'typeTable')">tipo de despesa</th>
-                              <th onclick="sortTable(3, 'typeTable')">+/-</th>
+                              <th onclick="sortTable(3, 'typeTable')">total associado</th>
+                              <th onclick="sortTable(4, 'typeTable')">+/-</th>
                            </tr>
                         </thead>
                         <tbody>
@@ -42,9 +43,10 @@
             </div>
             <div id="resumodiv">
                <div id="resumoHeaderdiv">
+                  
                <h3>resumo das transações</h3>
-            </div>
-            <div id="subresumediv">
+               </div>
+             <div id="subresumediv">
                   <div id="despesasDiv">
                   <h3>Despesas</h3>
                   <div class="tableDiv">

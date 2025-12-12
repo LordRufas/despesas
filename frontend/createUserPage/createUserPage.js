@@ -22,8 +22,8 @@ async function doCreateUser() {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-            username,
-            password
+            "username": username,
+            "password": password
         })
 
     }).then(response => {
@@ -40,7 +40,7 @@ async function doCreateUser() {
     }).catch(error => {
         errorMessage.textContent = error;
         errorMessage.hidden = false;
-        console.error("Fetch failed:", error);
+        console.error("Fetch failed:" + error);
     });
 }
 

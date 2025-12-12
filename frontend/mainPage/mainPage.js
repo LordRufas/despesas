@@ -5,7 +5,7 @@ window.onload = function() {
 function getInitialData() {
     const p = document.getElementById("welcomeUsername");
 
-    const username = getCookie("username");
+    const username = sessionStorage.getItem("username");
     p.textContent = `Bem vind@ ${username}`;
 
     getTotaisByUser(username);
@@ -13,14 +13,8 @@ function getInitialData() {
 }
 
 function getCookie(name) {
-    const cookies = document.cookie.split("; ");
-    for (let cookie of cookies) {
-        const [key, value] = cookie.split("=");
-        if (key === name) {
-            return decodeURIComponent(value);
-        }
-    }
-    return null;
+    
+    return sessionStorage.getItem("username");
 }
 
 function doLogout() {
@@ -232,7 +226,10 @@ function addTotal() {
             if (data.statusCode !== 200 || data.statusMessage !== "Total adicionado com sucesso") {
                 alert("Ocorreu um erro: " + data.statusMessage);
             } else {
+                document.getElementById("totaisNameInput").value = null;
+                document.getElementById("totaisValueInput").value = null
                 addTotalOnTable(table, name, value);
+                
 
             }
         }).catch(error => {
@@ -326,7 +323,10 @@ function addTransaction() {
                     addToTotal(value, total);
                 else
                     updateTotaisValue(total, value);
+
                 addTransactionOnTable(table, date, value, type, expense, total);
+                document.getElementById("transactionTypeInputDate").value = null;
+                document.getElementById("transactionTypeInputValue").value = null;
 
             }
         }).catch(error => {
@@ -424,7 +424,7 @@ function addType() {
                 alert("Ocorreu um erro: " + data.statusMessage);
             } else {
                 addTypeOnTable(table, name);
-
+                document.getElementById("tiposNameInput").value = null;
             }
         }).catch(error => {
             console.error("Fetch failed:", error);
@@ -708,7 +708,11 @@ function deleteTransaction(button) {
         if (data.statusCode !== 200) {
             alert("Ocorreu um erro: " + data.statusMessage);
         } else {
-            updateTotaisValue(row.cells[4].textContent, row.cells[1].textContent.replace('€', ''))
+            if(row.cells[3].textContent==="despesa")
+                addToTotal( row.cells[1].textContent.replace('€', ''),row.cells[4].textContent)
+            else
+                updateTotaisValue(row.cells[4].textContent,row.cells[1].textContent.replace('€', ''));
+        
             delRowOnTable(button);
 
 
@@ -758,7 +762,6 @@ function delRowOnTable(button) {
     let row = button.closest("tr");
     let table = button.closest("table");
     table.deleteRow(row.rowIndex);
-    sortTable(0, table.id);
     if (table.id === 'totaisTable') {
         updateTotais();
         updateTotaisValue();

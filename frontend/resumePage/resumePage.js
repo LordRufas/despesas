@@ -5,21 +5,15 @@ window.onload = function() {
 function getInitialData() {
     const p = document.getElementById("welcomeUsername");
 
-    const username = getCookie("username");
+    const username = sessionStorage.getItem("username");
     p.textContent = `Bem vind@ ${username}`;
 
 }
 
 
 function getCookie(name) {
-    const cookies = document.cookie.split("; ");
-    for (let cookie of cookies) {
-        const [key, value] = cookie.split("=");
-        if (key === name) {
-            return decodeURIComponent(value);
-        }
-    }
-    return null;
+    
+    return sessionStorage.getItem("username");
 }
 
 function doLogout() {
@@ -95,14 +89,16 @@ function addDataToTable(data) {
         let name = item.nome;
         let value = item.valor;
         let date = item.data;
+        let total = item.total;
         let receita = item.receita;
 
         let dateCell = newRow.insertCell(0);
         let valueCell = newRow.insertCell(1);
         let nameCell = newRow.insertCell(2);
+        let totalCell = newRow.insertCell(3);
 
 
-        let receitaCell = newRow.insertCell(3);
+        let receitaCell = newRow.insertCell(4);
 
         let newText = document.createTextNode(`${name}`);
         nameCell.appendChild(newText);
@@ -112,6 +108,9 @@ function addDataToTable(data) {
 
         newText = document.createTextNode(`${date}`);
         dateCell.appendChild(newText);
+
+        newText = document.createTextNode(`${total}`);
+        totalCell.appendChild(newText);
 
         if (receita === true){
             newText = document.createTextNode("receita");

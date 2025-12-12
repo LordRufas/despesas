@@ -61,7 +61,7 @@ async function doLogin() {
             warningMessage.textContent = data.statusMessage;
             warningMessage.hidden = false;
         } else {
-            document.cookie = `username=${username};path=/; max-age=86400; SameSite=Lax`;
+            sessionStorage.setItem("username", username);
             window.location.href = "../mainPage/mainPage.html"
         }
     }).catch(error => {

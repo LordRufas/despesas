@@ -14,8 +14,9 @@ import org.springframework.web.bind.annotation.*;
 
 import static com.petproject.despesas.Exceptions.Exceptions.*;
 
+
+
 @RestController
-@CrossOrigin(origins = "http://127.0.0.1:5500", allowCredentials = "true")
 public class AuthController implements AuthInterface{
 
     @Autowired

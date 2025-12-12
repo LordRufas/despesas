@@ -5,7 +5,7 @@ window.onload = function() {
 function getInitialData() {
     const p = document.getElementById("welcomeUsername");
 
-    const username = getCookie("username");
+    const username = sessionStorage.getItem("username");
     p.textContent = `Bem vind@ ${username}`;
 
     getTotaisByUser(username);
@@ -138,15 +138,10 @@ function addUserType(data) {
 
 
 function getCookie(name) {
-    const cookies = document.cookie.split("; ");
-    for (let cookie of cookies) {
-        const [key, value] = cookie.split("=");
-        if (key === name) {
-            return decodeURIComponent(value);
-        }
-    }
-    return null;
+    
+    return sessionStorage.getItem("username");
 }
+
 
 function doLogout() {
     const cookies = document.cookie.split("; ");

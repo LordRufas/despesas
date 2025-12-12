@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 import static com.petproject.despesas.Exceptions.Exceptions.*;
 
 @RestController
-@CrossOrigin(origins = "http://127.0.0.1:5500", allowCredentials = "true")
+@CrossOrigin(origins = "*")
 public class TotaisController implements TotaisInterface{
 
     @Autowired
@@ -53,6 +53,7 @@ public class TotaisController implements TotaisInterface{
                 .body( totais.addTotais(input.getUsername(), input.getNome(), input.getValor()));
     }
 
+    //addValorTotal
     @PostMapping("/totais/updateValorTotal")
     @Override
     public ResponseEntity<UpdateTotaisResponse> updateValorTotal(HttpServletRequest request, HttpServletResponse response,@RequestBody  UpdateTotaisRequest input) {
