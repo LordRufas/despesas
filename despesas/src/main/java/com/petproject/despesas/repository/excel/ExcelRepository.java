@@ -21,8 +21,8 @@ import static com.petproject.despesas.Util.Utilities.ConvertResponseToRows;
 @Component
 public class ExcelRepository {
 
-    public final String templateFilePath = "src/main/resources/templates/Template.xlsx";
-    public final String excelPath = "src/main/resources/excelFiles/";
+    public final String templateFilePath = "workspace/despesas/src/main/resources/templates/Template.xlsx";
+    public final String excelPath = "workspace/despesas/src/main/resources/excelFiles/";
 
 
     /*
@@ -33,7 +33,7 @@ public class ExcelRepository {
     *
     * */
     public boolean doesTheFileExist(String name){
-        String path = "src/main/resources/excelFiles/" + name + ".xlsx";
+        String path = excelPath + name + ".xlsx";
         File file = new File(path);
         return file.exists();
     }
