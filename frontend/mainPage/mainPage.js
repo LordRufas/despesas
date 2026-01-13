@@ -271,7 +271,7 @@ function addTotalOnTable(table, name, value) {
     let newText = document.createTextNode(`${name}`);
     nameCell.appendChild(newText);
 
-    newText = document.createTextNode(`${value}€`);
+    newText = document.createTextNode(`${Number(value).toFixed(2)}€`);
     valueCell.appendChild(newText);
     let combobox = document.getElementById("transactionTotalInputCombobox");
     const newOption = document.createElement('option');
@@ -325,7 +325,6 @@ function addTransaction() {
                     updateTotaisValue(total, value);
 
                 addTransactionOnTable(table, date, value, type, expense, total);
-                document.getElementById("transactionTypeInputDate").value = null;
                 document.getElementById("transactionTypeInputValue").value = null;
 
             }
@@ -373,7 +372,7 @@ function addTransactionOnTable(table, date, value, type, expense, total) {
     let newText = document.createTextNode(`${correctDate}`);
     dateCell.appendChild(newText);
 
-    newText = document.createTextNode(`${value}€`);
+    newText = document.createTextNode(`${Number(value).toFixed(2)}€`);
     valueCell.appendChild(newText);
 
     newText = document.createTextNode(`${type}`);
@@ -386,6 +385,13 @@ function addTransactionOnTable(table, date, value, type, expense, total) {
     expenseCell.appendChild(newText);
     newText = document.createTextNode(`${total}`)
     totalCell.appendChild(newText);
+
+
+    let dateInput = document.getElementById("transactionTypeInputDate");
+
+
+    dateInput.value = `${date.split('-')[0]}-${date.split('-')[1]}-${date.split('-')[2]}`; //yyyy-mm-dd
+
 
     sortTable(0, "transacaoTable", -1);
 
@@ -546,6 +552,7 @@ function addToTotalOnTable(value, total) {
 
 
 let sortDirection = {};
+let hardDirection = 1;
 
 function sortTable(columnIndex, tableName, direction) {
 
@@ -559,8 +566,12 @@ function sortTable(columnIndex, tableName, direction) {
 
     let multiplier = sortDirection[columnIndex] ? 1 : -1;
 
-    if (direction !== undefined)
-        multiplier = 1;
+    if (direction === undefined){
+        multiplier = hardDirection;
+        hardDirection = hardDirection * -1;
+    }
+    else
+       multiplier = direction; 
 
     const sortedRows = rows.sort((a, b) => {
         const A = a.children[columnIndex].innerText.trim().replaceAll('€', '').replaceAll(",", ".");
@@ -824,7 +835,7 @@ function updateTotaisValue(total, value) {
         for (let j = 0; j < row.cells.length; j++) {
             if (row.cells[j].textContent === total) {
 
-                let newTotal = Number(row.cells[j + 1].textContent.replaceAll('€', '')) - Number(value);
+                let newTotal = Number(row.cells[j + 1].textContent.replaceAll('€', '')) - Number(value).toFixed(2);
                 fetch('http://localhost:8080/totais/subtractValorTotal', {
                     method: 'POST',
                     credentials: 'include',
@@ -850,14 +861,9 @@ function updateTotaisValue(total, value) {
                     console.error("Fetch failed:", error);
                     alert("Ocorreu um erro: " +  error);
                 });
-                row.cells[j + 1].textContent = `${newTotal}€`;
+                row.cells[j + 1].textContent = `${Number(newTotal).toFixed(2)}€`;
                 break;
             }
         }
     }
-}
-
-
-function editCell(button) {
-    console.log("cenas");
 }

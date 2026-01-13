@@ -287,12 +287,16 @@ function changeRow(button) {
         let newText = document.getElementById("totalTextBox").value;
         let newNumber = document.getElementById("totalNumberBox").value;
 
-        if (newText === '' || newNumber === '')
+        if (newText === '' && newNumber === '')
             alert("Os campos têm que estar preenchidos");
-        else if (valueExistsInTable(newText, 'totaisTable') && newNumber === oldNumber) {
+        else if (oldText === newText && newNumber === oldNumber) {
+            alert("Os dados são iguais");
+        } else if(oldText !== newText && valueExistsInTable(newText, 'totaisTable') ){
             alert("O nome já existe");
-        } else {
+        }else {
             if (oldText === newText && newNumber !== oldNumber) {
+                if(newNumber === "")
+                    newNumber = oldNumber;
                 fetch('http://localhost:8080/totais/changeValorTotal', {
                     method: 'POST',
                     credentials: 'include',
@@ -302,7 +306,7 @@ function changeRow(button) {
                     body: JSON.stringify({
                         "username": getCookie("username"),
                         "oldNome": oldText,
-                        "valor": newNumber
+                        "valor": newNumber.replace('€','')
                     })
 
                 }).then(response => {
@@ -321,6 +325,10 @@ function changeRow(button) {
                 });
 
             } else if (oldText !== newText && newNumber.replace('€','') === oldNumber.replace('€','')) {
+                if(newText === "")
+                    newText = oldText;
+                if(newText === "")
+                    newText = oldText;
                 fetch('http://localhost:8080/totais/updateNomeTotal', {
                     method: 'POST',
                     credentials: 'include',
@@ -350,6 +358,8 @@ function changeRow(button) {
                 });
 
             } else if (oldText !== newText && newNumber !== oldNumber) {
+                 if(newText === "")
+                    newText = oldText;
                 fetch('http://localhost:8080/totais/updateNomeTotal', {
                     method: 'POST',
                     credentials: 'include',
@@ -370,7 +380,8 @@ function changeRow(button) {
                     if (data.statusCode !== 200) {
                         alert("Ocorreu um erro: " + data.statusMessage);
                     } else {
-
+                         if(newNumber === "")
+                            newNumber = oldNumber;
                         fetch('http://localhost:8080/totais/changeValorTotal', {
                             method: 'POST',
                             credentials: 'include',
@@ -457,7 +468,7 @@ function updateTotaisTable(oldText, newText, newNumber) {
 
     let row = getRow(oldText, 'totaisTable')
     row.cells[0].textContent = newText;
-    row.cells[1].textContent = newNumber + '€';
+    row.cells[1].textContent = Number(newNumber.replace('€','')).toFixed(2) + '€';
 
     let div = document.getElementById("changeTotaisDiv");
     div.hidden = true;

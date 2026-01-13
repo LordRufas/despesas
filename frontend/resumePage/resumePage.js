@@ -73,7 +73,6 @@ function searchTransactions() {
             addDataToTable(data);
         }
     }).catch(error => {
-        console.error("Fetch failed:", error);
         alert("Ocorreu um erro: " + error);
     });
 }
